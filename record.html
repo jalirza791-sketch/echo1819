@@ -16,6 +16,8 @@ h1{font-size:clamp(28px,7vw,46px);margin:10px 0}
 p{color:var(--muted);overflow-wrap:anywhere}
 .info{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}
 .label{color:var(--gold);font-size:13px}
+.source-link{display:inline-block;color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:5px 15px;text-decoration:none;overflow-wrap:anywhere}
+.source-link:hover{background:#d8b87920}
 .back{display:inline-block;margin-top:25px;padding:10px 20px;border:1px solid var(--gold);border-radius:25px;color:var(--gold);text-decoration:none}
 .message{text-align:center;padding:35px;color:var(--muted)}
 footer{text-align:center;color:#7f899d;padding:25px}
@@ -95,11 +97,34 @@ async function loadRecord() {
       content.appendChild(info);
     }
 
-    if (record.source) {
+    if (record.source || record.source_url) {
       const info = document.createElement("div");
       info.className = "info";
+
       addText(info,"div","label","منبع ثبت‌شده");
-      addText(info,"p","",record.source);
+
+      if (record.source) {
+        addText(info,"p","",record.source);
+      }
+
+      if (record.source_url) {
+        try {
+          const url = new URL(record.source_url);
+
+          if (url.protocol === "https:") {
+            const link = document.createElement("a");
+            link.className = "source-link";
+            link.href = url.href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "مشاهده منبع اصلی ↗";
+            info.appendChild(link);
+          }
+        } catch {
+          // لینک نامعتبر نمایش داده نمی‌شود.
+        }
+      }
+
       content.appendChild(info);
     }
 
