@@ -4,203 +4,361 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ECHO1819 | پژواک نام‌ها</title>
+<meta name="theme-color" content="#090b12">
+<title>ECHO1819 | کهکشان یادمان</title>
 <style>
-:root{color-scheme:dark;--bg:#090b12;--panel:#121724;--line:#283247;--muted:#aab3c5;--gold:#d8b879;--white:#f4f1e9}
+:root{
+ --bg:#070912;--panel:#111827;--line:#29344b;
+ --gold:#dfc18a;--white:#f4f1e9;--muted:#aab3c5;
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 50% -10%,#25314b 0,transparent 42%),var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
-header{min-height:72vh;display:grid;place-items:center;text-align:center;padding:50px 20px;position:relative;overflow:hidden}
-header:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff9 1px,transparent 1px);background-size:45px 45px;opacity:.22;mask-image:linear-gradient(#000,transparent)}
-.hero{position:relative;max-width:780px}
-.eyebrow{color:var(--gold);letter-spacing:4px;font-size:13px}
-h1{font-size:clamp(48px,10vw,94px);letter-spacing:5px;margin:12px 0;color:#f6e8c9}
-h2{font-size:27px;margin:0 0 16px}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:radial-gradient(ellipse at 50% 0,#202b45 0,transparent 48%),var(--bg);
+ color:var(--white);font-family:Tahoma,Arial,sans-serif;line-height:1.9
+}
+header{text-align:center;padding:55px 18px 20px}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}
+h1{font-size:clamp(43px,10vw,82px);margin:8px 0;color:#f4dfb6;letter-spacing:4px}
+header p{color:var(--muted);margin:0 auto;max-width:650px}
+.btn{
+ display:inline-block;margin:20px 5px 0;padding:10px 22px;
+ border:1px solid var(--gold);border-radius:30px;color:var(--gold);
+ text-decoration:none
+}
+.wrap{max-width:1100px;margin:auto;padding:20px}
+.section{
+ margin:24px 0;padding:24px;background:#111827d9;
+ border:1px solid var(--line);border-radius:18px
+}
+h2{font-size:23px;margin:0 0 12px}
 p{color:var(--muted)}
-.hero p{font-size:18px}
-.btn{display:inline-block;margin-top:22px;padding:12px 24px;border:1px solid var(--gold);border-radius:30px;color:var(--gold);text-decoration:none}
-.wrap{max-width:1050px;margin:auto;padding:28px 20px 70px}
-.section{margin:30px 0;padding:28px;background:#111725d9;border:1px solid var(--line);border-radius:18px}
-.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.tile{background:#0d1320;border:1px solid var(--line);border-radius:14px;padding:18px}
-.date{color:var(--gold);font-size:13px}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
-.controls input,.controls select{background:#090f1a;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--white);font:inherit;min-width:180px}
-.records{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.record{border:1px solid var(--line);background:#0c1320;border-radius:14px;padding:18px;overflow-wrap:anywhere}
-.record h3{margin:0 0 6px}
-.tag{display:inline-block;border:1px solid #6b604b;color:var(--gold);border-radius:20px;padding:2px 9px;font-size:12px}
-.note{font-size:13px;border-right:3px solid var(--gold);padding-right:12px}
-.message{grid-column:1/-1;text-align:center;padding:25px;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+.galaxy-box{
+ position:relative;height:520px;max-height:75vh;min-height:350px;
+ overflow:hidden;border:1px solid #303b55;border-radius:18px;
+ background:radial-gradient(ellipse at center,#17223b 0,#080c18 60%,#050711 100%);
+ touch-action:none
+}
+canvas{width:100%;height:100%;display:block;cursor:grab}
+canvas:active{cursor:grabbing}
+.galaxy-hint{
+ position:absolute;bottom:12px;left:12px;right:12px;
+ text-align:center;color:#c3c9d6;font-size:12px;pointer-events:none;
+ text-shadow:0 1px 5px #000
+}
+.galaxy-count{
+ position:absolute;top:12px;right:12px;color:var(--gold);
+ background:#080d19c9;border:1px solid #38435b;
+ border-radius:20px;padding:5px 12px;font-size:12px
+}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+input{
+ flex:1;min-width:180px;background:#090f1a;border:1px solid var(--line);
+ border-radius:10px;padding:12px;color:white;font:inherit
+}
+.records{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.record{
+ display:block;text-decoration:none;color:inherit;background:#0b1220;
+ border:1px solid var(--line);border-radius:13px;padding:16px;
+ overflow-wrap:anywhere;transition:.2s
+}
+.record:hover{border-color:var(--gold);transform:translateY(-2px)}
+.record h3{margin:0 0 5px}
 .record small{color:var(--gold)}
-.record-link{display:block;color:inherit;text-decoration:none;transition:.2s}
-.record-link:hover{border-color:var(--gold);transform:translateY(-3px)}
-footer{text-align:center;color:#7f899d;padding:25px;border-top:1px solid var(--line)}
-@media(max-width:600px){.section{padding:20px}header{min-height:62vh}}
+.tag{display:inline-block;color:var(--gold);border:1px solid #65583e;border-radius:20px;padding:2px 9px;font-size:12px}
+.message{grid-column:1/-1;text-align:center;padding:24px;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+.note{border-right:3px solid var(--gold);padding-right:12px;font-size:13px}
+footer{text-align:center;color:#778197;padding:25px;border-top:1px solid var(--line)}
+@media(max-width:600px){
+ .section{padding:17px}.galaxy-box{height:440px;min-height:340px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="hero">
-<div class="eyebrow">یادمان ۱۸ و ۱۹ دی</div>
-<h1>ECHO1819</h1>
-<h2>پژواک نام‌هایی که نباید فراموش شوند</h2>
-<p>فضایی برای ثبت روایت‌ها، یادها و اسناد؛ با احترام به حقیقت و حرمت انسان‌ها.</p>
-<a class="btn" href="#archive">ورود به یادمان</a>
-</div>
+ <div class="eyebrow">یادمان ۱۸ و ۱۹ دی</div>
+ <h1>ECHO1819</h1>
+ <h2>کهکشان نام‌ها</h2>
+ <p>هر ستاره، یک پرونده؛ هر نام، بخشی از حافظه‌ای که باید با احترام حفظ شود.</p>
+ <a class="btn" href="#galaxy">ورود به کهکشان</a>
+ <a class="btn" href="#archive">آرشیو نام‌ها</a>
 </header>
 
 <main class="wrap">
+
 <section class="section">
-<h2>درباره این یادمان</h2>
-<p>این پروژه با هدف نگهداری روایت‌ها و منابع مرتبط با روزهای ۱۸ و ۱۹ دی شکل گرفته است. اطلاعات باید با منبع معتبر بررسی شوند؛ موارد تأییدنشده به‌عنوان واقعیت منتشر نمی‌شوند.</p>
+ <h2>کهکشان یادمان</h2>
+ <p>ستاره‌های روشن نشان‌دهنده پرونده‌های منتشرشده در آرشیو هستند. برای مشاهده پرونده، روی ستاره بزن.</p>
+ <div class="galaxy-box" id="galaxy">
+  <canvas id="space" aria-label="کهکشان تعاملی پرونده‌های یادمان"></canvas>
+  <div class="galaxy-count" id="count">در حال دریافت...</div>
+  <div class="galaxy-hint">برای چرخاندن بکش · برای مشاهده پرونده روی ستاره بزن</div>
+ </div>
 </section>
 
 <section class="section">
-<h2>گاه‌شمار</h2>
-<div class="timeline">
-<div class="tile">
-<div class="date">۱۸ دی ۱۴۰۴</div>
-<h3>روز نخست</h3>
-<p>روایت‌ها و اسناد این روز پس از بررسی منابع در این بخش ثبت می‌شوند.</p>
-</div>
-<div class="tile">
-<div class="date">۱۹ دی ۱۴۰۴</div>
-<h3>روز دوم</h3>
-<p>اطلاعات مستند و قابل ارجاع به‌تدریج به آرشیو افزوده خواهد شد.</p>
-</div>
-</div>
+ <h2>درباره یادمان</h2>
+ <p>این پروژه برای نگهداری روایت‌ها و اسناد مرتبط با رویدادهای مورد بررسی ساخته شده است. اطلاعات تأییدنشده نباید به‌عنوان واقعیت قطعی منتشر شوند.</p>
 </section>
 
 <section class="section" id="archive">
-<h2>دیوار یادمان</h2>
-<p>پرونده‌های منتشرشده از آرشیو اصلی در این بخش نمایش داده می‌شوند.</p>
-<div class="controls">
-<input id="q" placeholder="جست‌وجو در نام یا اطلاعات..." aria-label="جست‌وجو">
-<select id="filter" aria-label="فیلتر وضعیت">
-<option value="all">همه پرونده‌ها</option>
-<option value="verified">منتشرشده</option>
-</select>
-</div>
-<div id="records" class="records">
-<div class="message">در حال دریافت اطلاعات آرشیو...</div>
-</div>
+ <h2>دیوار یادمان</h2>
+ <p>جست‌وجو در پرونده‌های منتشرشده:</p>
+ <div class="controls">
+  <input id="q" placeholder="نام یا اطلاعات را جست‌وجو کن..." aria-label="جست‌وجو">
+ </div>
+ <div id="records" class="records">
+  <div class="message">در حال دریافت آرشیو...</div>
+ </div>
 </section>
 
 <section class="section">
-<h2>اصول ثبت اطلاعات</h2>
-<p class="note">نام، تصویر یا روایت هیچ فردی نباید بدون منبع قابل بررسی و ملاحظه حریم خصوصی منتشر شود. انتشار یک پرونده در سایت به‌تنهایی به معنای تأیید مستقل صحت تمام جزئیات آن نیست.</p>
+ <h2>اصول ثبت اطلاعات</h2>
+ <p class="note">نام، تصویر یا روایت هیچ فردی بدون منبع قابل بررسی و ملاحظه حریم خصوصی منتشر نمی‌شود. نمایش یک پرونده به‌تنهایی به معنای تأیید مستقل تمام جزئیات آن نیست.</p>
 </section>
+
 </main>
 
-<footer>
-ECHO1819 · یادآوری با احترام، ثبت با مسئولیت
-</footer>
+<footer>ECHO1819 · یادآوری با احترام، ثبت با مسئولیت</footer>
 
 <script>
-const q = document.getElementById("q");
-const filter = document.getElementById("filter");
-const records = document.getElementById("records");
-let memorials = [];
+const canvas=document.getElementById("space");
+const ctx=canvas.getContext("2d");
+const records=document.getElementById("records");
+const query=document.getElementById("q");
+const count=document.getElementById("count");
 
-function makeElement(tag, className, text) {
-  const el = document.createElement(tag);
-  if (className) el.className = className;
-  if (text !== undefined) el.textContent = text;
-  return el;
+let memorials=[];
+let stars=[];
+let rotation=0;
+let tilt=0;
+let zoom=1;
+let dragging=false;
+let moved=false;
+let lastX=0,lastY=0;
+let selected=[];
+let width=0,height=0;
+let animation;
+
+function resize(){
+ const rect=canvas.getBoundingClientRect();
+ const dpr=Math.min(devicePixelRatio||1,2);
+ width=rect.width;height=rect.height;
+ canvas.width=width*dpr;
+ canvas.height=height*dpr;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ createStars();
+ draw();
 }
 
-function renderRecords() {
-  const term = q.value.trim().toLowerCase();
-
-  const filtered = memorials.filter(item => {
-    const searchable = [
-      item.name,
-      item.description,
-      item.event_date,
-      item.source
-    ].filter(Boolean).join(" ").toLowerCase();
-
-    return searchable.includes(term);
+function createStars(){
+ stars=[];
+ for(let i=0;i<170;i++){
+  stars.push({
+   x:Math.random()*width,
+   y:Math.random()*height,
+   r:Math.random()*1.3+.25,
+   a:Math.random()*.6+.2
   });
+ }
+}
 
-  records.replaceChildren();
+function positionStar(item,index,total){
+ const angle=index*2.39996+rotation;
+ const radius=45+Math.sqrt(index+1)*27;
+ const spread=Math.min(width,height)*.38;
+ const x=Math.cos(angle)*Math.min(radius,spread);
+ const z=Math.sin(angle)*Math.min(radius,spread);
+ const y=Math.sin(angle*1.7+tilt)*radius*.35;
+ const perspective=3.2/(3.2+z/Math.max(width,height));
+ return {
+  x:width/2+x*perspective*zoom,
+  y:height/2+y*perspective*zoom,
+  r:Math.max(3,5*perspective*zoom),
+  item
+ };
+}
 
-  if (!filtered.length) {
-    records.appendChild(makeElement(
-      "div",
-      "message",
-      memorials.length
-        ? "پرونده‌ای با این جست‌وجو پیدا نشد."
-        : "هنوز پرونده منتشرشده‌ای در آرشیو وجود ندارد."
-    ));
-    return;
+function draw(){
+ ctx.clearRect(0,0,width,height);
+
+ stars.forEach(s=>{
+  ctx.beginPath();
+  ctx.fillStyle=`rgba(220,226,245,${s.a})`;
+  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  ctx.fill();
+ });
+
+ // خطوط تزئینی کهکشان
+ ctx.save();
+ ctx.translate(width/2,height/2);
+ ctx.rotate(rotation*.12);
+ ctx.strokeStyle="rgba(210,190,145,.09)";
+ ctx.lineWidth=1;
+ for(let i=0;i<3;i++){
+  ctx.beginPath();
+  ctx.ellipse(0,0,90+i*65,35+i*24,tilt*.1,0,Math.PI*2);
+  ctx.stroke();
+ }
+ ctx.restore();
+
+ selected=memorials.map((item,index)=>
+  positionStar(item,index,memorials.length)
+ );
+
+ selected.forEach((s,index)=>{
+  const pulse=1+Math.sin(Date.now()/650+index)*.12;
+  ctx.beginPath();
+  ctx.fillStyle="rgba(225,190,125,.13)";
+  ctx.arc(s.x,s.y,s.r*3.8*pulse,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.fillStyle="#f4d9a4";
+  ctx.shadowColor="#e4bd77";
+  ctx.shadowBlur=14;
+  ctx.arc(s.x,s.y,s.r*pulse,0,Math.PI*2);
+  ctx.fill();
+  ctx.shadowBlur=0;
+ });
+
+ animation=requestAnimationFrame(draw);
+}
+
+function renderRecords(){
+ const term=query.value.trim().toLowerCase();
+ const filtered=memorials.filter(item=>{
+  const value=[
+   item.name,item.description,item.event_date,item.source
+  ].filter(Boolean).join(" ").toLowerCase();
+  return value.includes(term);
+ });
+
+ records.replaceChildren();
+
+ if(!filtered.length){
+  const msg=document.createElement("div");
+  msg.className="message";
+  msg.textContent=memorials.length
+   ?"پرونده‌ای پیدا نشد."
+   :"هنوز پرونده منتشرشده‌ای وجود ندارد.";
+  records.appendChild(msg);
+  return;
+ }
+
+ filtered.forEach(item=>{
+  const card=document.createElement("a");
+  card.className="record";
+  card.href="record.html?id="+encodeURIComponent(item.id);
+
+  const title=document.createElement("h3");
+  title.textContent=item.name||"بدون نام";
+  card.appendChild(title);
+
+  if(item.event_date){
+   const date=document.createElement("small");
+   date.textContent="تاریخ: "+item.event_date;
+   card.appendChild(date);
   }
 
-  filtered.forEach(item => {
-    const card = makeElement("a", "record record-link");
-    card.href = "record.html?id=" + encodeURIComponent(item.id);
+  if(item.description){
+   const desc=document.createElement("p");
+   desc.textContent=item.description;
+   card.appendChild(desc);
+  }
 
-    card.appendChild(makeElement("h3", "", item.name || "بدون نام"));
+  if(item.source){
+   const source=document.createElement("p");
+   source.textContent="منبع: "+item.source;
+   card.appendChild(source);
+  }
 
-    if (item.event_date) {
-      card.appendChild(makeElement("small", "", "تاریخ: " + item.event_date));
-    }
-
-    if (item.description) {
-      card.appendChild(makeElement("p", "", item.description));
-    }
-
-    if (item.source) {
-      card.appendChild(makeElement("p", "", "منبع: " + item.source));
-    }
-
-    card.appendChild(makeElement("span", "tag", "مشاهده پرونده"));
-
-    records.appendChild(card);
-  });
+  const tag=document.createElement("span");
+  tag.className="tag";
+  tag.textContent="مشاهده پرونده";
+  card.appendChild(tag);
+  records.appendChild(card);
+ });
 }
 
-async function loadMemorials() {
-  records.replaceChildren(
-    makeElement("div", "message", "در حال دریافت اطلاعات آرشیو...")
+function pointerDown(e){
+ dragging=true;moved=false;
+ lastX=e.clientX;lastY=e.clientY;
+ canvas.setPointerCapture(e.pointerId);
+}
+function pointerMove(e){
+ if(!dragging)return;
+ const dx=e.clientX-lastX;
+ const dy=e.clientY-lastY;
+ if(Math.abs(dx)+Math.abs(dy)>3)moved=true;
+ rotation+=dx*.006;
+ tilt+=dy*.004;
+ lastX=e.clientX;lastY=e.clientY;
+}
+function pointerUp(e){
+ if(!dragging)return;
+ dragging=false;
+ if(moved)return;
+
+ const rect=canvas.getBoundingClientRect();
+ const x=e.clientX-rect.left;
+ const y=e.clientY-rect.top;
+ let nearest=null;
+ let distance=30;
+
+ selected.forEach(s=>{
+  const d=Math.hypot(s.x-x,s.y-y);
+  if(d<distance){distance=d;nearest=s;}
+ });
+
+ if(nearest){
+  location.href="record.html?id="+encodeURIComponent(nearest.item.id);
+ }
+}
+
+canvas.addEventListener("pointerdown",pointerDown);
+canvas.addEventListener("pointermove",pointerMove);
+canvas.addEventListener("pointerup",pointerUp);
+canvas.addEventListener("pointercancel",()=>dragging=false);
+canvas.addEventListener("wheel",e=>{
+ e.preventDefault();
+ zoom=Math.max(.65,Math.min(1.8,zoom+(e.deltaY<0?.08:-.08)));
+},{passive:false});
+
+query.addEventListener("input",renderRecords);
+
+async function loadMemorials(){
+ try{
+  const response=await fetch("/api/memorials",{cache:"no-store"});
+  if(!response.ok)throw new Error("API error");
+  const data=await response.json();
+
+  if(!data.success||!Array.isArray(data.memorials)){
+   throw new Error("Invalid data");
+  }
+
+  memorials=data.memorials.filter(
+   item=>Number(item.approved)===1
   );
 
-  try {
-    const response = await fetch("/api/memorials", {
-      method: "GET",
-      cache: "no-store"
-    });
+  count.textContent=memorials.length+" پرونده منتشرشده";
+  renderRecords();
+  draw();
 
-    if (!response.ok) throw new Error("خطا در دریافت اطلاعات");
-
-    const data = await response.json();
-
-    if (!data.success || !Array.isArray(data.memorials)) {
-      throw new Error("پاسخ سرور معتبر نیست");
-    }
-
-    memorials = data.memorials.filter(
-      item => Number(item.approved) === 1
-    );
-
-    renderRecords();
-
-  } catch (error) {
-    records.replaceChildren(
-      makeElement(
-        "div",
-        "message",
-        "دریافت اطلاعات ناموفق بود. لطفاً صفحه را دوباره بارگذاری کنید."
-      )
-    );
-  }
+ }catch(error){
+  count.textContent="اتصال ناموفق";
+  records.replaceChildren();
+  const msg=document.createElement("div");
+  msg.className="message";
+  msg.textContent="دریافت آرشیو ناموفق بود. صفحه را دوباره بارگذاری کنید.";
+  records.appendChild(msg);
+ }
 }
 
-q.addEventListener("input", renderRecords);
-filter.addEventListener("change", renderRecords);
+window.addEventListener("resize",resize);
+resize();
 loadMemorials();
 </script>
-
 </body>
 </html>
