@@ -10,14 +10,17 @@
 body{margin:0;padding:20px;font-family:Tahoma,sans-serif;background:#080d1b;color:white}
 header{text-align:center;padding:25px}
 h1{color:#d7bd80}
-main{max-width:750px;margin:auto}
-.card{background:#111a2d;border:1px solid #293650;border-radius:16px;padding:22px;margin-bottom:20px}
+main{max-width:800px;margin:auto}
+.card,.item{background:#111a2d;border:1px solid #293650;border-radius:16px;padding:20px;margin-bottom:18px}
 input,textarea{width:100%;padding:13px;margin:9px 0;border-radius:8px;border:1px solid #46536c;background:#080d1b;color:white;font:inherit}
-button{padding:12px 20px;border:0;border-radius:8px;background:#d7bd80;color:#101522;font-weight:bold;cursor:pointer}
+button{padding:11px 15px;border:0;border-radius:8px;background:#d7bd80;color:#101522;font-weight:bold;cursor:pointer;margin:4px}
+.danger{background:#a94444;color:white}
+.approve{background:#347b59;color:white}
+.secondary{background:#43516b;color:white}
 .note{color:#aebbd0;line-height:2}
 .hidden{display:none}
-.item{border-bottom:1px solid #293650;padding:15px 0;line-height:2}
-.status{color:#d7bd80}
+.status{color:#d7bd80;margin:10px 0}
+.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
 #message{line-height:2;color:#d7bd80}
 </style>
 </head>
@@ -32,29 +35,30 @@ button{padding:12px 20px;border:0;border-radius:8px;background:#d7bd80;color:#10
 <h2>ورود مدیر</h2>
 <form id="loginForm">
 <input id="password" type="password" placeholder="رمز مدیریت" required>
-<button type="submit">ورود به پنل</button>
+<button type="submit">ورود</button>
 </form>
 <p id="loginMessage"></p>
 </section>
 
 <div id="panel" class="hidden">
 <section class="card">
-<h2>ثبت یادبود جدید</h2>
-<p class="note">اطلاعات باید دقیق و دارای منبع قابل بررسی باشند.</p>
+<h2 id="formTitle">ثبت یادبود جدید</h2>
 <form id="memorialForm">
-<input id="name" maxlength="150" placeholder="نام یا عنوان یادبود" required>
+<input id="name" maxlength="150" placeholder="نام یا عنوان" required>
 <input id="eventDate" maxlength="30" placeholder="تاریخ رویداد">
-<textarea id="description" maxlength="3000" rows="5" placeholder="شرح یادبود"></textarea>
-<input id="source" maxlength="1000" placeholder="لینک یا مشخصات منبع معتبر" required>
-<button type="submit">ثبت یادبود</button>
+<textarea id="description" maxlength="3000" rows="4" placeholder="شرح یادبود"></textarea>
+<input id="source" maxlength="1000" placeholder="لینک منبع معتبر" required>
+<button type="submit" id="saveButton">ثبت یادبود</button>
+<button type="button" class="secondary hidden" id="cancelEdit">لغو ویرایش</button>
 </form>
 <p id="formMessage"></p>
 </section>
 
 <section class="card">
-<h2>فهرست یادبودها</h2>
-<button id="refresh">به‌روزرسانی فهرست</button>
-<div id="records" class="note">در حال دریافت اطلاعات...</div>
+<h2>مدیریت یادبودها</h2>
+<input id="search" placeholder="جست‌وجوی نام یادبود...">
+<button id="refresh" class="secondary">به‌روزرسانی</button>
+<div id="records">در حال دریافت...</div>
 </section>
 </div>
 </main>
@@ -62,12 +66,26 @@ button{padding:12px 20px;border:0;border-radius:8px;background:#d7bd80;color:#10
 <script>
 const login=document.getElementById("login");
 const panel=document.getElementById("panel");
+const records=document.getElementById("records");
+let editingId=null;
+let allRecords=[];
+
+async function api(url,options={}){
+const response=await fetch(url,{
+...options,
+credentials:"same-origin",
+cache:"no-store",
+headers:{"Content-Type":"application/json",...(options.headers||{})}
+});
+const data=await response.json();
+if(!response.ok)throw new Error(data.error||"درخواست ناموفق بود");
+return data;
+}
 
 async function checkLogin(){
 try{
-const r=await fetch("/api/admin-check",{credentials:"same-origin",cache:"no-store"});
-const d=await r.json();
-if(r.ok && d.authenticated){
+const d=await api("/api/admin-check");
+if(d.authenticated){
 login.classList.add("hidden");
 panel.classList.remove("hidden");
 loadMemorials();
@@ -83,26 +101,87 @@ e.preventDefault();
 const msg=document.getElementById("loginMessage");
 msg.textContent="در حال بررسی...";
 try{
-const r=await fetch("/api/admin-login",{
+await api("/api/admin-login",{
 method:"POST",
-credentials:"same-origin",
-headers:{"Content-Type":"application/json"},
 body:JSON.stringify({password:document.getElementById("password").value})
 });
-const d=await r.json();
-if(r.ok && d.success){
 document.getElementById("password").value="";
 await checkLogin();
-}else{
-msg.textContent=d.error || "ورود ناموفق بود";
-}
-}catch(e){msg.textContent="خطا در اتصال";}
+}catch(err){msg.textContent=err.message;}
 });
+
+function safe(v){
+return String(v||"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+async function loadMemorials(){
+records.textContent="در حال دریافت...";
+try{
+const d=await api("/api/admin/memorials");
+allRecords=d.memorials||[];
+renderRecords();
+}catch(e){records.textContent=e.message;}
+}
+
+function renderRecords(){
+const term=document.getElementById("search").value.trim().toLowerCase();
+const filtered=allRecords.filter(m=>
+String(m.name||"").toLowerCase().includes(term)
+);
+if(!filtered.length){
+records.textContent="موردی پیدا نشد.";
+return;
+}
+records.innerHTML=filtered.map(m=>{
+const status=m.status|| (Number(m.approved)===1?"approved":"pending");
+const statusText=status==="approved"?"تأیید شده":status==="rejected"?"رد شده":"در انتظار تأیید";
+return `
+<article class="item">
+<h3>${safe(m.name)}</h3>
+<div>تاریخ: ${safe(m.event_date)}</div>
+<p>${safe(m.description)}</p>
+<p>منبع: ${safe(m.source)}</p>
+<div class="status">وضعیت: ${statusText}</div>
+<div class="actions">
+<button onclick="editRecord(${Number(m.id)})">✏️ ویرایش</button>
+<button class="approve" onclick="changeStatus(${Number(m.id)},'approve')">تأیید</button>
+<button class="secondary" onclick="changeStatus(${Number(m.id)},'reject')">رد</button>
+<button class="danger" onclick="deleteRecord(${Number(m.id)})">حذف</button>
+</div>
+</article>`;
+}).join("");
+}
+
+function editRecord(id){
+const m=allRecords.find(x=>Number(x.id)===id);
+if(!m)return;
+editingId=id;
+document.getElementById("name").value=m.name||"";
+document.getElementById("eventDate").value=m.event_date||"";
+document.getElementById("description").value=m.description||"";
+document.getElementById("source").value=m.source||"";
+document.getElementById("formTitle").textContent="ویرایش یادبود";
+document.getElementById("saveButton").textContent="ذخیره ویرایش";
+document.getElementById("cancelEdit").classList.remove("hidden");
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function resetForm(){
+editingId=null;
+document.getElementById("memorialForm").reset();
+document.getElementById("formTitle").textContent="ثبت یادبود جدید";
+document.getElementById("saveButton").textContent="ثبت یادبود";
+document.getElementById("cancelEdit").classList.add("hidden");
+}
+
+document.getElementById("cancelEdit").addEventListener("click",resetForm);
 
 document.getElementById("memorialForm").addEventListener("submit",async e=>{
 e.preventDefault();
 const msg=document.getElementById("formMessage");
-msg.textContent="در حال ثبت...";
+msg.textContent="در حال ذخیره...";
 const data={
 name:document.getElementById("name").value,
 event_date:document.getElementById("eventDate").value,
@@ -110,56 +189,42 @@ description:document.getElementById("description").value,
 source:document.getElementById("source").value
 };
 try{
-const r=await fetch("/api/admin/memorials",{
-method:"POST",
-credentials:"same-origin",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify(data)
+if(editingId){
+await api("/api/admin/memorial/"+editingId,{
+method:"PATCH",body:JSON.stringify(data)
 });
-const d=await r.json();
-if(r.ok && d.success){
-msg.textContent="یادبود با موفقیت ثبت شد و در انتظار بررسی است.";
-e.target.reset();
-loadMemorials();
+msg.textContent="ویرایش ذخیره شد؛ یادبود دوباره در انتظار بررسی است.";
 }else{
-msg.textContent=d.error || "ثبت انجام نشد";
+await api("/api/admin/memorials",{
+method:"POST",body:JSON.stringify(data)
+});
+msg.textContent="یادبود ثبت شد و در انتظار بررسی است.";
 }
-}catch(e){msg.textContent="خطا در اتصال به سرور";}
+resetForm();
+await loadMemorials();
+}catch(err){msg.textContent=err.message;}
 });
 
-function safe(value){
-return String(value || "").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-}
-
-async function loadMemorials(){
-const box=document.getElementById("records");
-box.textContent="در حال دریافت...";
+async function changeStatus(id,action){
+const label=action==="approve"?"تأیید":"رد";
+if(!confirm("از "+label+" این یادبود مطمئنی؟"))return;
 try{
-const r=await fetch("/api/admin/memorials",{
-credentials:"same-origin",cache:"no-store"
+await api("/api/admin/memorial/"+id,{
+method:"POST",body:JSON.stringify({action})
 });
-const d=await r.json();
-if(!r.ok || !d.success) throw new Error();
-if(!d.memorials.length){
-box.textContent="هنوز یادبودی ثبت نشده است.";
-return;
-}
-box.innerHTML=d.memorials.map(m=>`
-<div class="item">
-<strong>${safe(m.name)}</strong>
-<div>${safe(m.event_date)}</div>
-<div>${safe(m.description)}</div>
-<div>منبع: ${safe(m.source)}</div>
-<div class="status">${Number(m.approved)===1?"تأیید شده":"در انتظار تأیید"}</div>
-</div>
-`).join("");
-}catch(e){
-box.textContent="دریافت اطلاعات ناموفق بود. دوباره تلاش کن.";
-}
+await loadMemorials();
+}catch(e){alert(e.message);}
 }
 
+async function deleteRecord(id){
+if(!confirm("این یادبود برای همیشه حذف شود؟"))return;
+try{
+await api("/api/admin/memorial/"+id,{method:"DELETE"});
+await loadMemorials();
+}catch(e){alert(e.message);}
+}
+
+document.getElementById("search").addEventListener("input",renderRecords);
 document.getElementById("refresh").addEventListener("click",loadMemorials);
 checkLogin();
 </script>
