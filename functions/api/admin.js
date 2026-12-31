@@ -1,11 +1,23 @@
 async function isAdmin(request, env) {
   try {
+    if (!env.SESSION_SECRET) return false;
+
     const cookie = request.headers.get("Cookie") || "";
     const match = cookie.match(/(?:^|;\s*)echo_admin=([^;]+)/);
 
-    if (!match || !env.SESSION_SECRET) return false;
+    if (!match) return false;
 
     const token = decodeURIComponent(match[1]);
+    const parts = token.split(".");
+
+    if (parts.length !== 2) return false;
+
+    const expires = Number(parts[0]);
+    const signatureText = parts[1];
+
+    if (!Number.isSafeInteger(expires)) return false;
+    if (expires <= Math.floor(Date.now() / 1000)) return false;
+
     const encoder = new TextEncoder();
 
     const key = await crypto.subtle.importKey(
@@ -13,20 +25,28 @@ async function isAdmin(request, env) {
       encoder.encode(env.SESSION_SECRET),
       { name: "HMAC", hash: "SHA-256" },
       false,
-      ["sign"]
+      ["verify"]
     );
 
-    const signature = await crypto.subtle.sign(
+    const base64 = signatureText
+      .replace(/-/g, "+")
+      .replace(/_/g, "/");
+
+    const padded = base64 + "=".repeat((4 - base64.length % 4) % 4);
+
+    const binary = atob(padded);
+    const signature = Uint8Array.from(
+      binary,
+      char => char.charCodeAt(0)
+    );
+
+    return await crypto.subtle.verify(
       "HMAC",
       key,
-      encoder.encode("ECHO1819_ADMIN")
+      signature,
+      encoder.encode(String(expires))
     );
 
-    const expected = btoa(
-      String.fromCharCode(...new Uint8Array(signature))
-    );
-
-    return token === expected;
   } catch {
     return false;
   }
@@ -34,14 +54,9 @@ async function isAdmin(request, env) {
 
 export async function onRequestGet({ request, env }) {
   try {
-    const authorized = await isAdmin(request, env);
-
-    if (!authorized) {
+    if (!(await isAdmin(request, env))) {
       return Response.json(
-        {
-          success: false,
-          error: "دسترسی غیرمجاز است"
-        },
+        { success: false, error: "ابتدا وارد حساب مدیر شوید." },
         { status: 401 }
       );
     }
