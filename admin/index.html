@@ -4,128 +4,164 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ECHO1819 | پنل مدیریت</title>
+<title>ECHO1819 | مدیریت</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;padding:20px;
-font-family:Tahoma,sans-serif;
-background:#080d1b;color:white
-}
-header{text-align:center;padding:30px}
-h1{color:#d7bd80;letter-spacing:3px}
-main{max-width:700px;margin:25px auto}
-.card{
-background:#111a2d;border:1px solid #293650;
-border-radius:16px;padding:24px;margin-bottom:20px
-}
-input,textarea{
-width:100%;padding:14px;margin:10px 0;
-border-radius:9px;border:1px solid #46536c;
-background:#080d1b;color:white;font:inherit
-}
-button{
-padding:13px 22px;border:0;border-radius:9px;
-background:#d7bd80;color:#101522;
-font-weight:bold;cursor:pointer
-}
+body{margin:0;padding:20px;font-family:Tahoma,sans-serif;background:#080d1b;color:white}
+header{text-align:center;padding:25px}
+h1{color:#d7bd80}
+main{max-width:750px;margin:auto}
+.card{background:#111a2d;border:1px solid #293650;border-radius:16px;padding:22px;margin-bottom:20px}
+input,textarea{width:100%;padding:13px;margin:9px 0;border-radius:8px;border:1px solid #46536c;background:#080d1b;color:white;font:inherit}
+button{padding:12px 20px;border:0;border-radius:8px;background:#d7bd80;color:#101522;font-weight:bold;cursor:pointer}
 .note{color:#aebbd0;line-height:2}
 .hidden{display:none}
+.item{border-bottom:1px solid #293650;padding:15px 0;line-height:2}
+.status{color:#d7bd80}
 #message{line-height:2;color:#d7bd80}
 </style>
 </head>
 <body>
-
 <header>
 <h1>ECHO1819</h1>
 <p>مرکز مدیریت یادبودها</p>
 </header>
-
 <main>
 
 <section class="card" id="login">
 <h2>ورود مدیر</h2>
-<p class="note">رمز مدیریت را وارد کنید.</p>
 <form id="loginForm">
-<input id="password" type="password"
-placeholder="رمز مدیریت" required
-autocomplete="current-password">
+<input id="password" type="password" placeholder="رمز مدیریت" required>
 <button type="submit">ورود به پنل</button>
 </form>
-<p id="message"></p>
+<p id="loginMessage"></p>
 </section>
 
-<section class="card hidden" id="dashboard">
-<h2>پنل مدیریت</h2>
-<p class="note">ورود مدیر تأیید شد.</p>
-<p>به مرکز مدیریت ECHO1819 خوش آمدید.</p>
-<p class="note">
-ثبت و تأیید یادبودها هنوز به API مدیریتی متصل نشده است.
-</p>
-<button id="logout">خروج</button>
+<div id="panel" class="hidden">
+<section class="card">
+<h2>ثبت یادبود جدید</h2>
+<p class="note">اطلاعات باید دقیق و دارای منبع قابل بررسی باشند.</p>
+<form id="memorialForm">
+<input id="name" maxlength="150" placeholder="نام یا عنوان یادبود" required>
+<input id="eventDate" maxlength="30" placeholder="تاریخ رویداد">
+<textarea id="description" maxlength="3000" rows="5" placeholder="شرح یادبود"></textarea>
+<input id="source" maxlength="1000" placeholder="لینک یا مشخصات منبع معتبر" required>
+<button type="submit">ثبت یادبود</button>
+</form>
+<p id="formMessage"></p>
 </section>
 
+<section class="card">
+<h2>فهرست یادبودها</h2>
+<button id="refresh">به‌روزرسانی فهرست</button>
+<div id="records" class="note">در حال دریافت اطلاعات...</div>
+</section>
+</div>
 </main>
 
 <script>
 const login=document.getElementById("login");
-const dashboard=document.getElementById("dashboard");
-const message=document.getElementById("message");
+const panel=document.getElementById("panel");
 
 async function checkLogin(){
 try{
-const r=await fetch("/api/admin-check",{
-credentials:"same-origin",
-cache:"no-store"
-});
+const r=await fetch("/api/admin-check",{credentials:"same-origin",cache:"no-store"});
 const d=await r.json();
-
 if(r.ok && d.authenticated){
 login.classList.add("hidden");
-dashboard.classList.remove("hidden");
+panel.classList.remove("hidden");
+loadMemorials();
 return;
 }
 }catch(e){}
-
 login.classList.remove("hidden");
-dashboard.classList.add("hidden");
+panel.classList.add("hidden");
 }
 
-document.getElementById("loginForm")
-.addEventListener("submit",async e=>{
+document.getElementById("loginForm").addEventListener("submit",async e=>{
 e.preventDefault();
-message.textContent="در حال بررسی...";
-
+const msg=document.getElementById("loginMessage");
+msg.textContent="در حال بررسی...";
 try{
 const r=await fetch("/api/admin-login",{
 method:"POST",
 credentials:"same-origin",
 headers:{"Content-Type":"application/json"},
-body:JSON.stringify({
-password:document.getElementById("password").value
-})
+body:JSON.stringify({password:document.getElementById("password").value})
 });
-
 const d=await r.json();
-
 if(r.ok && d.success){
 document.getElementById("password").value="";
 await checkLogin();
 }else{
-message.textContent=d.error || "ورود ناموفق بود.";
+msg.textContent=d.error || "ورود ناموفق بود";
 }
+}catch(e){msg.textContent="خطا در اتصال";}
+});
+
+document.getElementById("memorialForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const msg=document.getElementById("formMessage");
+msg.textContent="در حال ثبت...";
+const data={
+name:document.getElementById("name").value,
+event_date:document.getElementById("eventDate").value,
+description:document.getElementById("description").value,
+source:document.getElementById("source").value
+};
+try{
+const r=await fetch("/api/admin/memorials",{
+method:"POST",
+credentials:"same-origin",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data)
+});
+const d=await r.json();
+if(r.ok && d.success){
+msg.textContent="یادبود با موفقیت ثبت شد و در انتظار بررسی است.";
+e.target.reset();
+loadMemorials();
+}else{
+msg.textContent=d.error || "ثبت انجام نشد";
+}
+}catch(e){msg.textContent="خطا در اتصال به سرور";}
+});
+
+function safe(value){
+return String(value || "").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+async function loadMemorials(){
+const box=document.getElementById("records");
+box.textContent="در حال دریافت...";
+try{
+const r=await fetch("/api/admin/memorials",{
+credentials:"same-origin",cache:"no-store"
+});
+const d=await r.json();
+if(!r.ok || !d.success) throw new Error();
+if(!d.memorials.length){
+box.textContent="هنوز یادبودی ثبت نشده است.";
+return;
+}
+box.innerHTML=d.memorials.map(m=>`
+<div class="item">
+<strong>${safe(m.name)}</strong>
+<div>${safe(m.event_date)}</div>
+<div>${safe(m.description)}</div>
+<div>منبع: ${safe(m.source)}</div>
+<div class="status">${Number(m.approved)===1?"تأیید شده":"در انتظار تأیید"}</div>
+</div>
+`).join("");
 }catch(e){
-message.textContent="خطا در اتصال به سرور.";
+box.textContent="دریافت اطلاعات ناموفق بود. دوباره تلاش کن.";
 }
-});
+}
 
-document.getElementById("logout")
-.addEventListener("click",()=>{
-message.textContent="برای خروج کامل باید نشست در سرور باطل شود.";
-});
-
+document.getElementById("refresh").addEventListener("click",loadMemorials);
 checkLogin();
 </script>
-
 </body>
 </html>
