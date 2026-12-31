@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>پنل مدیریت ECHO1819</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Tahoma, sans-serif;
+      background: #080d1b;
+      color: #fff;
+      padding: 25px;
+    }
+    header {
+      text-align: center;
+      padding: 30px 10px;
+      border-bottom: 1px solid #29334b;
+    }
+    h1 { color: #d7bd80; }
+    main {
+      max-width: 700px;
+      margin: 35px auto;
+    }
+    .card {
+      background: #111a2d;
+      border: 1px solid #293650;
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 13px;
+      margin: 9px 0;
+      border-radius: 8px;
+      border: 1px solid #46536c;
+      background: #080d1b;
+      color: white;
+      font: inherit;
+    }
+    button {
+      padding: 13px 22px;
+      border: 0;
+      border-radius: 8px;
+      background: #d7bd80;
+      color: #101522;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .note { color: #aebbd0; line-height: 2; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ECHO1819</h1>
+    <p>مرکز مدیریت یادبودها</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>مدیریت یادبودها</h2>
+      <p class="note">
+        این نسخه، ظاهر اولیه پنل است.
+        برای ثبت و تأیید واقعی، ابتدا باید ورود مدیران و مجوزهای سرور فعال شوند.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>ثبت یادبود جدید</h2>
+      <input placeholder="نام یا عنوان یادبود">
+      <input placeholder="تاریخ رویداد">
+      <textarea rows="5" placeholder="شرح و منبع معتبر"></textarea>
+      <button onclick="alert('ثبت واقعی پس از فعال‌سازی دسترسی مدیران انجام می‌شود.')">
+        ثبت یادبود
+      </button>
+    </section>
+  </main>
+</body>
+</html>
