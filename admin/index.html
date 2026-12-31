@@ -1,81 +1,131 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>پنل مدیریت ECHO1819</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Tahoma, sans-serif;
-      background: #080d1b;
-      color: #fff;
-      padding: 25px;
-    }
-    header {
-      text-align: center;
-      padding: 30px 10px;
-      border-bottom: 1px solid #29334b;
-    }
-    h1 { color: #d7bd80; }
-    main {
-      max-width: 700px;
-      margin: 35px auto;
-    }
-    .card {
-      background: #111a2d;
-      border: 1px solid #293650;
-      border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 20px;
-    }
-    input, textarea {
-      width: 100%;
-      padding: 13px;
-      margin: 9px 0;
-      border-radius: 8px;
-      border: 1px solid #46536c;
-      background: #080d1b;
-      color: white;
-      font: inherit;
-    }
-    button {
-      padding: 13px 22px;
-      border: 0;
-      border-radius: 8px;
-      background: #d7bd80;
-      color: #101522;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .note { color: #aebbd0; line-height: 2; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECHO1819 | پنل مدیریت</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;padding:20px;
+font-family:Tahoma,sans-serif;
+background:#080d1b;color:white
+}
+header{text-align:center;padding:30px}
+h1{color:#d7bd80;letter-spacing:3px}
+main{max-width:700px;margin:25px auto}
+.card{
+background:#111a2d;border:1px solid #293650;
+border-radius:16px;padding:24px;margin-bottom:20px
+}
+input,textarea{
+width:100%;padding:14px;margin:10px 0;
+border-radius:9px;border:1px solid #46536c;
+background:#080d1b;color:white;font:inherit
+}
+button{
+padding:13px 22px;border:0;border-radius:9px;
+background:#d7bd80;color:#101522;
+font-weight:bold;cursor:pointer
+}
+.note{color:#aebbd0;line-height:2}
+.hidden{display:none}
+#message{line-height:2;color:#d7bd80}
+</style>
 </head>
 <body>
-  <header>
-    <h1>ECHO1819</h1>
-    <p>مرکز مدیریت یادبودها</p>
-  </header>
 
-  <main>
-    <section class="card">
-      <h2>مدیریت یادبودها</h2>
-      <p class="note">
-        این نسخه، ظاهر اولیه پنل است.
-        برای ثبت و تأیید واقعی، ابتدا باید ورود مدیران و مجوزهای سرور فعال شوند.
-      </p>
-    </section>
+<header>
+<h1>ECHO1819</h1>
+<p>مرکز مدیریت یادبودها</p>
+</header>
 
-    <section class="card">
-      <h2>ثبت یادبود جدید</h2>
-      <input placeholder="نام یا عنوان یادبود">
-      <input placeholder="تاریخ رویداد">
-      <textarea rows="5" placeholder="شرح و منبع معتبر"></textarea>
-      <button onclick="alert('ثبت واقعی پس از فعال‌سازی دسترسی مدیران انجام می‌شود.')">
-        ثبت یادبود
-      </button>
-    </section>
-  </main>
+<main>
+
+<section class="card" id="login">
+<h2>ورود مدیر</h2>
+<p class="note">رمز مدیریت را وارد کنید.</p>
+<form id="loginForm">
+<input id="password" type="password"
+placeholder="رمز مدیریت" required
+autocomplete="current-password">
+<button type="submit">ورود به پنل</button>
+</form>
+<p id="message"></p>
+</section>
+
+<section class="card hidden" id="dashboard">
+<h2>پنل مدیریت</h2>
+<p class="note">ورود مدیر تأیید شد.</p>
+<p>به مرکز مدیریت ECHO1819 خوش آمدید.</p>
+<p class="note">
+ثبت و تأیید یادبودها هنوز به API مدیریتی متصل نشده است.
+</p>
+<button id="logout">خروج</button>
+</section>
+
+</main>
+
+<script>
+const login=document.getElementById("login");
+const dashboard=document.getElementById("dashboard");
+const message=document.getElementById("message");
+
+async function checkLogin(){
+try{
+const r=await fetch("/api/admin-check",{
+credentials:"same-origin",
+cache:"no-store"
+});
+const d=await r.json();
+
+if(r.ok && d.authenticated){
+login.classList.add("hidden");
+dashboard.classList.remove("hidden");
+return;
+}
+}catch(e){}
+
+login.classList.remove("hidden");
+dashboard.classList.add("hidden");
+}
+
+document.getElementById("loginForm")
+.addEventListener("submit",async e=>{
+e.preventDefault();
+message.textContent="در حال بررسی...";
+
+try{
+const r=await fetch("/api/admin-login",{
+method:"POST",
+credentials:"same-origin",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+password:document.getElementById("password").value
+})
+});
+
+const d=await r.json();
+
+if(r.ok && d.success){
+document.getElementById("password").value="";
+await checkLogin();
+}else{
+message.textContent=d.error || "ورود ناموفق بود.";
+}
+}catch(e){
+message.textContent="خطا در اتصال به سرور.";
+}
+});
+
+document.getElementById("logout")
+.addEventListener("click",()=>{
+message.textContent="برای خروج کامل باید نشست در سرور باطل شود.";
+});
+
+checkLogin();
+</script>
+
 </body>
 </html>
