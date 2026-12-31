@@ -81,7 +81,6 @@ p{color:var(--muted)}
 }
 .galaxy-box{
  position:relative;
- height:560px;
  height:min(560px,76svh);
  min-height:350px;
  overflow:hidden;
@@ -208,6 +207,16 @@ canvas:active{cursor:grabbing}
 }
 .record h3{margin:0 0 5px}
 .record small{color:var(--gold)}
+.record-image{
+ width:100%;
+ height:180px;
+ object-fit:cover;
+ display:block;
+ border-radius:10px;
+ margin-bottom:12px;
+ border:1px solid var(--line);
+ background:#080d19;
+}
 .tag{
  display:inline-block;
  color:var(--gold);
@@ -278,6 +287,16 @@ footer{
 .modal-card h2{color:#f2d9a8;margin-top:12px}
 .modal-card p{overflow-wrap:anywhere}
 .modal-card a{color:var(--gold)}
+.modal-image{
+ display:none;
+ width:100%;
+ max-height:320px;
+ object-fit:contain;
+ border-radius:12px;
+ margin:15px 0;
+ background:#080d19;
+ border:1px solid var(--line);
+}
 .modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .modal-actions a{
  border:1px solid var(--gold);
@@ -341,10 +360,7 @@ button:focus-visible,a:focus-visible{
 
  <div class="galaxy-box" id="galaxy">
   <canvas id="space" aria-label="کهکشان تعاملی یادمان"></canvas>
-
-  <div class="galaxy-count" id="count" aria-live="polite">
-   در حال دریافت...
-  </div>
+  <div class="galaxy-count" id="count" aria-live="polite">در حال دریافت...</div>
 
   <div class="zoom-controls">
    <button type="button" id="zoomIn" aria-label="بزرگ‌نمایی">+</button>
@@ -390,6 +406,7 @@ button:focus-visible,a:focus-visible{
    <button class="close" id="closeModal" aria-label="بستن">×</button>
   </div>
   <h2 id="modalName"></h2>
+  <img id="modalImage" class="modal-image" alt="تصویر پرونده">
   <p id="modalDate"></p>
   <p id="modalDescription"></p>
   <p id="modalSource"></p>
@@ -413,6 +430,7 @@ const modalName=document.getElementById("modalName");
 const modalDate=document.getElementById("modalDate");
 const modalDescription=document.getElementById("modalDescription");
 const modalSource=document.getElementById("modalSource");
+const modalImage=document.getElementById("modalImage");
 const fullRecord=document.getElementById("fullRecord");
 
 const zoomIn=document.getElementById("zoomIn");
@@ -435,6 +453,17 @@ let lastDraw=0;
 const reducedMotion=window.matchMedia(
  "(prefers-reduced-motion: reduce)"
 );
+
+function safeImageURL(value){
+ if(typeof value!=="string"||!value.trim())return "";
+
+ try{
+  const url=new URL(value.trim());
+  return url.protocol==="https:"?url.href:"";
+ }catch{
+  return "";
+ }
+}
 
 function resize(){
  const rect=canvas.getBoundingClientRect();
@@ -626,13 +655,27 @@ canvas.addEventListener("wheel",e=>{
 
 function showMemorial(item){
  modalName.textContent=item.name||"بدون نام";
+
  modalDate.textContent=item.event_date
   ?"تاریخ: "+item.event_date:"";
+
  modalDescription.textContent=item.description
   ||"توضیحی برای این پرونده ثبت نشده است.";
+
  modalSource.textContent=item.source
   ?"منبع ثبت‌شده: "+item.source
   :"منبع در این پرونده ثبت نشده است.";
+
+ const imageURL=safeImageURL(item.image_url);
+
+ modalImage.removeAttribute("src");
+ modalImage.style.display="none";
+
+ if(imageURL){
+  modalImage.src=imageURL;
+  modalImage.alt="تصویر مربوط به "+(item.name||"پرونده");
+  modalImage.style.display="block";
+ }
 
  fullRecord.href="record.html?id="+encodeURIComponent(item.id);
  modal.classList.add("show");
@@ -799,6 +842,18 @@ function renderRecords(){
   const card=document.createElement("a");
   card.className="record";
   card.href="record.html?id="+encodeURIComponent(item.id);
+
+  const imageURL=safeImageURL(item.image_url);
+
+  if(imageURL){
+   const img=document.createElement("img");
+   img.className="record-image";
+   img.src=imageURL;
+   img.alt="تصویر "+(item.name||"پرونده");
+   img.loading="lazy";
+   img.referrerPolicy="no-referrer";
+   card.appendChild(img);
+  }
 
   const title=document.createElement("h3");
   title.textContent=item.name||"بدون نام";
