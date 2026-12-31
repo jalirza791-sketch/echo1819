@@ -22,6 +22,7 @@ button{padding:11px 15px;border:0;border-radius:8px;background:#d7bd80;color:#10
 .status{color:#d7bd80;margin:10px 0}
 .actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
 #message{line-height:2;color:#d7bd80}
+a{color:#d7bd80;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -30,7 +31,6 @@ button{padding:11px 15px;border:0;border-radius:8px;background:#d7bd80;color:#10
 <p>مرکز مدیریت یادبودها</p>
 </header>
 <main>
-
 <section class="card" id="login">
 <h2>ورود مدیر</h2>
 <form id="loginForm">
@@ -47,7 +47,8 @@ button{padding:11px 15px;border:0;border-radius:8px;background:#d7bd80;color:#10
 <input id="name" maxlength="150" placeholder="نام یا عنوان" required>
 <input id="eventDate" maxlength="30" placeholder="تاریخ رویداد">
 <textarea id="description" maxlength="3000" rows="4" placeholder="شرح یادبود"></textarea>
-<input id="source" maxlength="1000" placeholder="لینک منبع معتبر" required>
+<input id="source" maxlength="1000" placeholder="نام منبع معتبر" required>
+<input id="sourceUrl" type="url" maxlength="2000" placeholder="لینک مستقیم منبع (https://...)">
 <button type="submit" id="saveButton">ثبت یادبود</button>
 <button type="button" class="secondary hidden" id="cancelEdit">لغو ویرایش</button>
 </form>
@@ -135,14 +136,18 @@ records.textContent="موردی پیدا نشد.";
 return;
 }
 records.innerHTML=filtered.map(m=>{
-const status=m.status|| (Number(m.approved)===1?"approved":"pending");
+const status=m.status||(Number(m.approved)===1?"approved":"pending");
 const statusText=status==="approved"?"تأیید شده":status==="rejected"?"رد شده":"در انتظار تأیید";
+const sourceLink=m.source_url
+?`<p>لینک منبع: <a href="${safe(m.source_url)}" target="_blank" rel="noopener noreferrer">مشاهده منبع</a></p>`
+:"";
 return `
 <article class="item">
 <h3>${safe(m.name)}</h3>
 <div>تاریخ: ${safe(m.event_date)}</div>
 <p>${safe(m.description)}</p>
 <p>منبع: ${safe(m.source)}</p>
+${sourceLink}
 <div class="status">وضعیت: ${statusText}</div>
 <div class="actions">
 <button onclick="editRecord(${Number(m.id)})">✏️ ویرایش</button>
@@ -162,6 +167,7 @@ document.getElementById("name").value=m.name||"";
 document.getElementById("eventDate").value=m.event_date||"";
 document.getElementById("description").value=m.description||"";
 document.getElementById("source").value=m.source||"";
+document.getElementById("sourceUrl").value=m.source_url||"";
 document.getElementById("formTitle").textContent="ویرایش یادبود";
 document.getElementById("saveButton").textContent="ذخیره ویرایش";
 document.getElementById("cancelEdit").classList.remove("hidden");
@@ -186,8 +192,18 @@ const data={
 name:document.getElementById("name").value,
 event_date:document.getElementById("eventDate").value,
 description:document.getElementById("description").value,
-source:document.getElementById("source").value
+source:document.getElementById("source").value,
+source_url:document.getElementById("sourceUrl").value
 };
+if(data.source_url){
+try{
+const url=new URL(data.source_url);
+if(url.protocol!=="https:")throw new Error();
+}catch{
+msg.textContent="لینک منبع باید با https شروع شود.";
+return;
+}
+}
 try{
 if(editingId){
 await api("/api/admin/memorial/"+editingId,{
