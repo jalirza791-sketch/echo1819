@@ -478,6 +478,29 @@ header{
 }
 @media(prefers-reduced-motion:reduce){body:before{animation:none}}
 
+
+/* حمایت و همیاری */
+.support-section{
+ position:relative;overflow:hidden;
+ border:1px solid #a88b5b88;
+ background:radial-gradient(ellipse at 85% 0%,rgba(205,171,111,.13),transparent 42%),linear-gradient(145deg,#171b29,#090e19 78%);
+}
+.support-section:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(115deg,transparent 35%,rgba(222,193,138,.035) 50%,transparent 65%);
+}
+.support-heading{text-align:center;position:relative}
+.support-heading .support-symbol{font-size:34px;color:#dfc18a}
+.support-heading h2{color:#f2dfbb}
+.support-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.support-point{padding:15px;border:1px solid #4b4b52;border-radius:13px;background:#080e1acc}
+.support-point b{display:block;color:#e7d2aa;margin-bottom:5px}
+.support-point p{font-size:12px;margin:0;color:#b7bfd0}
+.support-status{padding:15px;border:1px dashed #b69a69;border-radius:12px;background:#d8bd8b0d;text-align:center}
+.support-status b{color:#f0d8aa}
+.support-status p{font-size:12px;margin:5px 0 0}
+@media(max-width:650px){.support-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -615,6 +638,33 @@ header{
 <section class="section">
  <h2>اصول ثبت اطلاعات</h2>
  <p class="note">نام، تصویر یا روایت هیچ فردی بدون منبع قابل بررسی و ملاحظه حریم خصوصی منتشر نمی‌شود. نمایش یک پرونده به‌تنهایی به معنای تأیید مستقل تمام جزئیات آن نیست.</p>
+</section>
+
+
+<section class="section support-section" id="support">
+ <div class="support-heading">
+  <div class="support-symbol" aria-hidden="true">♡</div>
+  <h2>همراه شو؛ برای کمک به نیازمندان</h2>
+  <p class="note">حمایت داوطلبانه و شفاف، با حفظ کرامت و حریم خصوصی دریافت‌کنندگان</p>
+ </div>
+ <div class="support-grid">
+  <div class="support-point">
+   <b>هدف کمک‌ها</b>
+   <p>بخشی از کمک‌های دریافتی، پس از هماهنگی و بررسی، برای پشتیبانی از افراد نیازمند اختصاص می‌یابد.</p>
+  </div>
+  <div class="support-point">
+   <b>شفافیت مالی</b>
+   <p>مبلغ دریافتی، هزینه‌ها و مبالغ اختصاص‌یافته باید همراه با رسید قابل بررسی گزارش شوند.</p>
+  </div>
+  <div class="support-point">
+   <b>حفظ احترام</b>
+   <p>اطلاعات و تصاویر افراد دریافت‌کننده کمک بدون رضایت و ضرورت منتشر نخواهد شد.</p>
+  </div>
+ </div>
+ <div class="support-status" role="status">
+  <b>درگاه دریافت کمک هنوز فعال نیست</b>
+  <p>پس از تأیید مسئول بزرگسال، مشخص‌شدن حساب رسمی و آماده‌شدن روش گزارش‌دهی، اطلاعات پرداخت در همین بخش منتشر می‌شود. لطفاً فعلاً هیچ مبلغی به حساب شخصی واریز نکنید.</p>
+ </div>
 </section>
 
 </main>
