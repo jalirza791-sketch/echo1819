@@ -87,6 +87,13 @@ audio{width:100%;display:block;min-height:42px}
   <div class="player-wrap" id="playerWrap">
    <div class="empty" id="playerEmpty"><strong>آرشیو آمادهٔ پخش است.</strong><br>هنوز فایل صوتیِ دارای مجوز به فهرست سایت اضافه نشده؛ به همین دلیل پخش زنده یا آهنگ ساختگی نمایش داده نمی‌شود.</div>
    <audio id="audio" controls preload="none" hidden></audio>
+   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px">
+    <label for="sleepTimer" style="font-size:11px;color:#c9b58f">خاموشی زمان‌دار برای پخش آرشیو ECHO</label>
+    <select id="sleepTimer" style="background:#0a1120;border:1px solid #46516b;border-radius:10px;padding:9px 12px;color:#f2dfbd;font:inherit;font-size:12px">
+     <option value="0">خاموش</option><option value="15">۱۵ دقیقه</option><option value="30">۳۰ دقیقه</option><option value="45">۴۵ دقیقه</option><option value="60">۶۰ دقیقه</option>
+    </select>
+   </div>
+   <p id="sleepStatus" class="subtitle" role="status" style="font-size:10px;margin:8px 0 0">این زمان‌سنج فقط فایل‌های صوتیِ پخش‌شده در آرشیو ECHO را متوقف می‌کند؛ کنترل پخش‌کنندهٔ سایت‌های دیگر در اختیار ما نیست.</p>
   </div>
  </section>
 
@@ -189,6 +196,17 @@ audio{width:100%;display:block;min-height:42px}
  $('shareTop').addEventListener('click',share);
  $('shareMain').addEventListener('click',share);
  $('copyLink').addEventListener('click',async()=>{try{await copy();$('shareStatus').textContent='پیوند رادیو کپی شد.';}catch(e){$('shareStatus').textContent='کپی خودکار ممکن نشد؛ نشانی صفحه را از نوار مرورگر کپی کن.';}});
+ let sleepTimeout=null;
+ $('sleepTimer').addEventListener('change',()=>{
+  if(sleepTimeout){clearTimeout(sleepTimeout);sleepTimeout=null;}
+  const minutes=Number($('sleepTimer').value);
+  if(!minutes){$('sleepStatus').textContent='خاموشی زمان‌دار غیرفعال است.';return;}
+  $('sleepStatus').textContent='پخش آرشیو ECHO پس از '+minutes+' دقیقه متوقف می‌شود.';
+  sleepTimeout=setTimeout(()=>{
+   $('audio').pause();$('sleepTimer').value='0';sleepTimeout=null;
+   $('sleepStatus').textContent='زمان تعیین‌شده تمام شد؛ پخش آرشیو متوقف شد.';
+  },minutes*60*1000);
+ });
  
  // Only play audio entries explicitly added to playlist.json.
  fetch('./playlist.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('playlist unavailable');return r.json();}).then(data=>{
