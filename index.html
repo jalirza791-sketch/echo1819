@@ -845,10 +845,10 @@ const radioDescription=document.getElementById("radio-current-description");
 const radioTag=document.getElementById("radio-current-tag");
 const radioList=document.getElementById("radio-list");
 const radioViews={
- all:["آرشیو صوتی","همه روایت‌ها در یک‌جا","فهرست کامل صداهای ثبت‌شده."],
- memorial:["صدای جاویدنام","نام و یاد","روایت‌ها و صداهای عمومی مرتبط با جاویدنامان."],
- family:["صدای خانواده","روایت خانواده‌ها","صداهای خانواده‌هایی که با انتشار عمومی موافقت کرده‌اند."],
- message:["پیام‌های صوتی","پیام یادبود","پیام‌های صوتی عمومی و مجاز برای یادمان."],
+ all:["آرشیو صوتی","همه روایت‌ها در یک‌جا","یک فیلم آرشیوی در دسترس است؛ مجموعه با فایل‌های عمومی و مجاز تکمیل می‌شود."],
+ memorial:["صدای جاویدنام","نام و یاد","در حال حاضر فایل صوتی مستقل و تأییدشده‌ای برای این بخش ثبت نشده است."],
+ family:["صدای خانواده","روایت خانواده‌ها","فایل‌های خانواده‌ها فقط پس از تأیید رضایت روشن برای انتشار عمومی اضافه می‌شوند."],
+ message:["پیام‌های صوتی","پیام یادبود","در حال حاضر پیام صوتی عمومی و دارای اجازهٔ انتشار در این بخش ثبت نشده است."],
  sources:["روایت‌های مستند","صداهای ثبت‌شده در منابع اصلی","یک فیلم آرشیوی از منبع اصلی؛ برای روایت‌های جداگانه، فقط فایل‌های عمومی و دارای اجازه اضافه می‌شوند."]
 };
 // فایل‌ها فقط پس از دریافت منبع مستقیم و اطمینان از اجازهٔ انتشار به این فهرست افزوده می‌شوند.
@@ -1187,6 +1187,7 @@ function showMemorial(item){
  const imageURL=safeImageURL(item.image_url);
 
  modalImage.removeAttribute("src");
+ modalImage.onerror=()=>{modalImage.style.display="none";};
  modalImage.style.display="none";
 
  if(imageURL){
@@ -1279,7 +1280,7 @@ function renderRecords(){
   if(imageURL){
    const img=document.createElement("img");img.className="record-image";img.src=imageURL;
    img.alt="تصویر مربوط به "+(item.name||"پرونده یادمان");img.loading="lazy";img.decoding="async";
-   img.referrerPolicy="no-referrer";card.appendChild(img);
+   img.referrerPolicy="no-referrer";img.addEventListener("error",()=>{img.remove();const fallback=document.createElement("div");fallback.className="record-image-placeholder";fallback.setAttribute("aria-hidden","true");fallback.textContent="✦";card.insertBefore(fallback,card.firstChild);});card.appendChild(img);
   }else{
    const placeholder=document.createElement("div");placeholder.className="record-image-placeholder";
    placeholder.setAttribute("aria-hidden","true");placeholder.textContent="✦";card.appendChild(placeholder);
