@@ -536,6 +536,41 @@ header{
 .report-footnote{font-size:11px;margin:12px 0 0}
 @media(max-width:650px){.report-grid{grid-template-columns:1fr}}
 
+
+/* کارت‌های حرفه‌ای دیوار یادمان */
+.records{align-items:stretch;gap:17px}
+.record{
+ position:relative;display:flex;flex-direction:column;min-height:100%;
+ padding:13px;border-radius:17px;
+ background:linear-gradient(155deg,#172238f2,#090f1df5 78%);
+ border:1px solid #465574;
+ box-shadow:0 12px 30px #0003;
+}
+.record-image{
+ height:205px;margin:0 0 14px;object-fit:cover;
+ border-radius:12px;border:1px solid #59647a;
+ background:radial-gradient(circle,#25314b,#080d19);
+}
+.record-image-placeholder{
+ height:205px;display:grid;place-items:center;margin-bottom:14px;
+ border:1px solid #414c64;border-radius:12px;
+ background:radial-gradient(ellipse at 50% 35%,#35415d,#10182a 60%,#080d19);
+ color:#d8bd8b;font-size:34px;
+}
+.record-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.record-date{font-size:11px;color:#c8b58f}
+.record h3{font-size:17px;line-height:1.8;margin:2px 0 7px;color:#f5ead4}
+.record-description{font-size:12px;line-height:2;color:#aeb9cc;margin:0 0 13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.record-source{font-size:10px;color:#929db2;margin:auto 0 12px;padding-top:10px;border-top:1px solid #ffffff12}
+.record-cta{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ padding:9px 12px;border:1px solid #8e7548;border-radius:10px;
+ color:#f0d9ae;background:#d8bd8b0b;font-size:12px
+}
+.record:hover .record-cta,.record:focus-visible .record-cta{background:#d8bd8b20}
+.record:focus-visible{outline:2px solid #dfc18a;outline-offset:3px}
+@media(max-width:600px){.records{gap:12px}.record-image,.record-image-placeholder{height:190px}}
+
 </style>
 </head>
 
@@ -1142,103 +1177,93 @@ canvas.addEventListener("pointerdown",e=>{
  });
 
  if(pointers.size===1){
-  startPoint={x:e.clientX,y:e.clientY};
-  gestureMoved=false;
- }
-
- if(pointers.size===2){
-  lastPinch=pointerDistance();
-  gestureMoved=true;
- }
-
- startAnimation();
-});
-
-canvas.addEventListener("pointermove",e=>{
- if(!pointers.has(e.pointerId))return;
-
- const old=pointers.get(e.pointerId);
-
- pointers.set(e.pointerId,{
-  x:e.clientX,
-  y:e.clientY
+  startPoint={x:e.clientX,y:e.clfunction renderRecords(){
+ const term=query.value.trim().toLocaleLowerCase("fa");
+ const filtered=memorials.filter(item=>{
+  const value=[item.name,item.description,item.event_date,item.source]
+   .filter(Boolean).join(" ").toLocaleLowerCase("fa");
+  return value.includes(term);
  });
 
- if(pointers.size===1&&startPoint){
-  const dx=e.clientX-old.x;
-  const dy=e.clientY-old.y;
-
-  if(
-   Math.abs(e.clientX-startPoint.x)+
-   Math.abs(e.clientY-startPoint.y)>5
-  ){
-   gestureMoved=true;
-  }
-
-  angleY+=dx*.008;
-  angleX+=dy*.006;
-  angleX=Math.max(-1.25,Math.min(1.25,angleX));
-
-  refreshGalaxy();
+ records.replaceChildren();
+ if(!filtered.length){
+  const msg=document.createElement("div");
+  msg.className="message";
+  msg.textContent=memorials.length
+   ?"پرونده‌ای با این مشخصات پیدا نشد."
+   :"هنوز پرونده منتشرشده‌ای وجود ندارد.";
+  records.appendChild(msg);
+  return;
  }
 
- if(pointers.size===2){
-  const distance=pointerDistance();
+ filtered.forEach(item=>{
+  const card=document.createElement("a");
+  card.className="record";
+  card.href="record.html?id="+encodeURIComponent(item.id);
+  card.setAttribute("aria-label","مشاهده پرونده "+(item.name||"بدون نام"));
 
-  if(lastPinch>0){
-   zoom*=distance/lastPinch;
-   zoom=Math.max(.55,Math.min(2.4,zoom));
+  const imageURL=safeImageURL(item.image_url);
+  if(imageURL){
+   const img=document.createElement("img");
+   img.className="record-image";
+   img.src=imageURL;
+   img.alt="تصویر مربوط به "+(item.name||"پرونده یادمان");
+   img.loading="lazy";
+   img.decoding="async";
+   img.referrerPolicy="no-referrer";
+   card.appendChild(img);
+  }else{
+   const placeholder=document.createElement("div");
+   placeholder.className="record-image-placeholder";
+   placeholder.setAttribute("aria-hidden","true");
+   placeholder.textContent="✦";
+   card.appendChild(placeholder);
   }
 
-  lastPinch=distance;
-  refreshGalaxy();
- }
-});
-
-function finishPointer(e){
- if(!pointers.has(e.pointerId))return;
-
- const wasSingle=pointers.size===1;
- const wasMoved=gestureMoved;
-
- pointers.delete(e.pointerId);
-
- if(pointers.size===0){
-  lastPinch=0;
-  startPoint=null;
-  gestureMoved=false;
-
-  if(wasSingle&&!wasMoved){
-   const rect=canvas.getBoundingClientRect();
-   const x=e.clientX-rect.left;
-   const y=e.clientY-rect.top;
-
-   let nearest=null;
-   let distance=27;
-
-   projected.forEach(s=>{
-    const d=Math.hypot(s.x-x,s.y-y);
-
-    if(d<distance){
-     distance=d;
-     nearest=s;
-    }
-   });
-
-   if(nearest)showMemorial(nearest.item);
+  const meta=document.createElement("div");
+  meta.className="record-meta";
+  const tag=document.createElement("span");
+  tag.className="tag";
+  tag.textContent="پرونده تأییدشده";
+  meta.appendChild(tag);
+  if(item.event_date){
+   const date=document.createElement("small");
+   date.className="record-date";
+   date.textContent=item.event_date;
+   meta.appendChild(date);
   }
- }else{
-  gestureMoved=true;
-  lastPinch=pointerDistance();
- }
-}
+  card.appendChild(meta);
 
-canvas.addEventListener("pointerup",finishPointer);
-canvas.addEventListener("pointercancel",finishPointer);
-canvas.addEventListener("lostpointercapture",finishPointer);
+  const title=document.createElement("h3");
+  title.textContent=item.name||"بدون نام";
+  card.appendChild(title);
 
-function renderRecords(){
- const term=query.value.trim().toLowerCase();
+  if(item.description){
+   const desc=document.createElement("p");
+   desc.className="record-description";
+   desc.textContent=item.description;
+   card.appendChild(desc);
+  }
+
+  if(item.source){
+   const source=document.createElement("p");
+   source.className="record-source";
+   source.textContent="منبع: "+item.source;
+   card.appendChild(source);
+  }
+
+  const cta=document.createElement("span");
+  cta.className="record-cta";
+  const ctaText=document.createElement("span");
+  ctaText.textContent="مشاهده پرونده کامل";
+  const arrow=document.createElement("span");
+  arrow.setAttribute("aria-hidden","true");
+  arrow.textContent="←";
+  cta.append(ctaText,arrow);
+  card.appendChild(cta);
+  records.appendChild(card);
+ });
+}const term=query.value.trim().toLowerCase();
 
  const filtered=memorials.filter(item=>{
   const value=[
