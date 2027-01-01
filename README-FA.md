@@ -1,37 +1,65 @@
-# راه‌اندازی نسخه ارتقایافته ECHO1819
+# راه‌اندازی ECHO1819
 
-## فایل‌های اضافه‌شده
-- `functions/api/memorials.js`: نمایش فقط پرونده‌های تأییدشده.
-- `functions/api/stories.js`: ثبت روایت‌ها با وضعیت pending.
-- `functions/api/admin/stories.js`: فهرست و تأیید/رد روایت‌ها؛ فقط برای مدیر مجاز.
-- `functions/api/admin/_auth.js`: اعتبارسنجی امضای Cloudflare Access JWT و ایمیل مدیر.
-- `schema.sql`: ساخت جداول و ایندکس‌ها.
+این مخزن برای میزبانی با **Cloudflare Pages و Functions** آماده شده است. GitHub Pages به‌تنهایی فایل‌های داخل `functions/` را اجرا نمی‌کند؛ بنابراین برای فعال بودن API و پنل مدیریت باید دامنه به Cloudflare Pages متصل باشد.
 
-## ۱) بارگذاری پروژه
-این پروژه برای Cloudflare Pages با Git integration ساخته شده است. فایل‌ها باید در ریشه مخزن قرار بگیرند؛ پوشه `functions` باید کنار `index.html` باشد. سپس commit و push کنید تا Pages دوباره deploy کند.
+## ۱) تنظیم Cloudflare Pages
 
-## ۲) اتصال D1
-در Pages → Settings → Bindings → D1 database bindings:
+- مخزن GitHub را به پروژه Cloudflare Pages متصل کنید.
+- پوشه ریشه مخزن را به‌عنوان Root directory قرار دهید.
+- Build command لازم نیست؛ Build output directory را روی ریشه پروژه تنظیم کنید.
+- پس از هر تغییر در شاخه اصلی، منتظر پایان Deploy بمانید و موفق بودن آن را در Deployments بررسی کنید.
+
+## ۲) اتصال دیتابیس D1
+
+در Cloudflare Pages → Settings → Bindings یک D1 database binding بسازید:
 - Variable name: `DB`
-- D1 database: دیتابیس واقعی پروژه‌تان
-سپس Save و یک deployment جدید انجام دهید.
+- Database: دیتابیس موردنظر پروژه
 
-## ۳) ساخت جداول
-در D1 → Console، محتوای `schema.sql` را اجرا کنید. اگر قبلاً همین جداول را ساخته‌اید، اجرای دوباره به‌خاطر IF NOT EXISTS امن است.
+پس از ذخیره Binding، یک Deploy جدید انجام دهید.
 
-## ۴) محافظت از API مدیر
-این نسخه API مدیریت را با Cloudflare Access محافظت می‌کند. در Cloudflare Zero Trust یک Access application برای دامنه سایت بسازید و فقط ایمیل مدیر را مجاز کنید. سپس در Pages → Settings → Variables and Secrets این متغیرها را اضافه کنید:
-- `ACCESS_TEAM_DOMAIN`: فقط دامنه تیم، مانند `example.cloudflareaccess.com` (بدون https://)
-- `ACCESS_AUD`: Application AUD tag مربوط به Access application
-- `ADMIN_EMAILS`: ایمیل مدیر یا چند ایمیل جداشده با کاما
+## ۳) ساختار دیتابیس
 
-**هرگز** ایمیل مدیر را فقط در فرانت‌اند بررسی نکنید و هیچ کلید محرمانه یا توکن را داخل `index.html` نگذارید. این نسخه برای پنل مدیریت گرافیکی، هنوز یک صفحه مدیریت ندارد؛ API امنِ فهرست/تأیید/رد آماده شده است.
+برای دیتابیس تازه، محتوای `schema.sql` را یک بار در D1 Console اجرا کنید.
 
-## ۵) مسیرها
-- `GET /api/memorials` — پرونده‌های تأییدشده
-- `POST /api/stories` — ثبت روایت در انتظار بررسی
-- `GET /api/admin/stories` — فهرست روایت‌های در انتظار بررسی (نیازمند Access)
-- `PATCH /api/admin/stories` — بدنه JSON مثل `{"id":1,"action":"approve"}` یا `{"id":1,"action":"reject"}` (نیازمند Access)
+اگر دیتابیس از قبل ساخته شده است، **schema.sql را دوباره برای افزودن ستون‌ها اجرا نکنید**؛ به‌جای آن migration زیر را فقط یک بار در همان D1 Console اجرا کنید:
 
-## نکته درباره ورود گوگل
-ورود گوگل عمومی هنوز فعال نشده است. ابتدا باید Google OAuth Client و مسیر callback امن تنظیم شوند. Cloudflare Access برای محافظت از مدیر استفاده شده و جایگزین ورود گوگل بازدیدکنندگان نیست. هرگز Client Secret را در چت یا کد سمت مرورگر قرار ندهید.
+`migrations/0002_memorial_admin_columns.sql`
+
+این migration ستون‌های `source_url`، `image_url` و `status` را به جدول `memorials` اضافه می‌کند. اگر قبلاً هر سه ستون را دستی ساخته‌اید، migration را اجرا نکنید. اجرای دوباره migration ممکن است به‌دلیل وجود ستون‌ها خطا بدهد.
+
+## ۴) رمز و نشست مدیر
+
+در Pages → Settings → Variables and Secrets، این متغیرها را برای محیط Production تنظیم کنید:
+- `ADMIN_PASSWORD`: رمز قوی و محرمانه پنل مدیر
+- `SESSION_SECRET`: یک مقدار تصادفی طولانی و محرمانه برای امضای نشست
+
+هر دو مقدار باید در محیط Production موجود باشند. آن‌ها را در کد، فایل HTML، مخزن عمومی یا پیام‌ها قرار ندهید. پس از تغییر متغیرها، Deploy جدید انجام دهید.
+
+## ۵) مسیرهای API موجود
+
+| روش | مسیر | کاربرد |
+|---|---|---|
+| GET | `/api/memorials` | دریافت پرونده‌های تأییدشده برای نمایش عمومی |
+| POST | `/api/admin-login` | ورود مدیر با رمز و ساخت کوکی نشست |
+| GET | `/api/admin-check` | بررسی اعتبار نشست مدیر |
+| GET | `/api/admin` | دریافت پرونده‌های تأییدنشده؛ نیازمند نشست مدیر |
+| POST | `/api/admin/memorial/:id` | تأیید یا رد پرونده؛ نیازمند نشست مدیر |
+| PATCH | `/api/admin/memorial/:id` | ویرایش پرونده و برگرداندن آن به وضعیت بررسی؛ نیازمند نشست مدیر |
+| DELETE | `/api/admin/memorial/:id` | حذف پرونده؛ نیازمند نشست مدیر |
+| POST | `/api/admin-logout` | پاک کردن کوکی نشست مدیر |
+
+درخواست POST برای تغییر وضعیت باید JSON با یکی از این مقادیر ارسال کند:
+`{"action":"approve"}` یا `{"action":"reject"}`.
+
+**توجه:** در نسخه فعلی، endpointهای عمومی ثبت روایت و APIهای مدیریت روایت که در مستندات قدیمی ذکر شده بودند، در مخزن موجود نیستند. جدول `stories` در schema فعلاً به‌تنهایی به معنی فعال بودن این قابلیت نیست.
+
+## ۶) بررسی قبل از انتشار
+
+1. در Deployments آخرین انتشار باید وضعیت موفق داشته باشد.
+2. صفحه اصلی را در Safari و یک مرورگر دیگر باز کنید.
+3. پنل `/admin/` را باز کنید؛ رمز درست باید ورود را انجام دهد.
+4. در پنل، دریافت پرونده‌ها باید بدون خطای سرور انجام شود.
+5. تأیید یک پرونده آزمایشی باید آن را از `/api/admin` خارج و در `/api/memorials` قابل مشاهده کند.
+6. خروج از پنل باید نشست را باطل کند.
+
+رمز مدیر، مقادیر Secret و اطلاعات خصوصی را برای کسی ارسال نکنید.
