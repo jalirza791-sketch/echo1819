@@ -567,6 +567,22 @@ footer{background:linear-gradient(180deg,transparent,#080c17aa);letter-spacing:.
 @media (hover: none) {
   .record:hover { transform: none; }
 }
+
+/* خوانایی بیشتر تصاویر پس‌زمینه و نشان ورود مدیر */
+body:before{opacity:.43}
+body:after{background:linear-gradient(90deg,rgba(3,5,12,.48),rgba(3,5,12,.56)),radial-gradient(ellipse at center,transparent 8%,rgba(1,3,10,.30) 100%)}
+.admin-link{position:relative;gap:12px;padding:10px 17px 10px 14px;border-radius:18px;background:linear-gradient(135deg,rgba(216,184,121,.16),rgba(18,25,42,.94));box-shadow:0 8px 28px #0007,inset 0 1px #fff2;overflow:hidden}
+.admin-link:before{content:"";position:absolute;inset:-60%;background:linear-gradient(110deg,transparent 42%,#fff2 50%,transparent 58%);transform:translateX(-70%);transition:transform .7s}
+.admin-link:hover:before{transform:translateX(70%)}
+.admin-emblem{width:43px;height:43px;display:grid;place-items:center;border:1px solid #d9bd8999;border-radius:50%;color:#f1d8a7;background:radial-gradient(circle,#d9bd8922,#090f1d);box-shadow:0 0 20px #d9bd8933}
+.admin-emblem svg{width:34px;height:34px;filter:drop-shadow(0 0 5px #d9bd8977)}
+.admin-link b,.admin-link small{display:block;text-align:right}
+.admin-link b{font-size:13px;letter-spacing:.3px}
+.admin-link small{font:9px Georgia,serif;letter-spacing:2px;color:#b7a17b}
+.admin-arrow{font-size:18px;opacity:.75}
+@media(max-width:700px){body:before{opacity:.34}body:after{background:rgba(2,4,11,.60)}}
+@media(prefers-reduced-motion:reduce){.admin-link:before{display:none}}
+
 </style>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -719,9 +735,7 @@ footer{background:linear-gradient(180deg,transparent,#080c17aa);letter-spacing:.
 
 <footer>
  <div>ECHO1819 · یادآوری با احترام، ثبت با مسئولیت</div>
- <a class="admin-link" href="/admin.html">
-  🔒 ورود مدیر
- </a>
+ <a class="admin-link" href="./admin.html" aria-label="ورود امن مدیر"><span class="admin-emblem" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-opacity=".42"/><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-dasharray="2 4"/><path d="M16 22v-4a8 8 0 0 1 16 0v4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="13" y="21" width="22" height="17" rx="4" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="29" r="2" fill="currentColor"/><path d="M24 31v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span><b>ورود مدیر</b><small>SECURE CONTROL</small></span><span class="admin-arrow" aria-hidden="true">↗</span></a>
 </footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
@@ -1108,171 +1122,71 @@ function pointerDistance(){
 
 canvas.addEventListener("pointerdown",e=>{
  canvas.setPointerCapture(e.pointerId);
-
- pointers.set(e.pointerId,{
-  x:e.clientX,
-  y:e.clientY
- });
-
- if(pointers.size===1){
-  startPoint={x:e.clientX,y:e.clfunction renderRecords(){
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ gestureMoved=false;
+ if(pointers.size===1)startPoint={x:e.clientX,y:e.clientY};
+ else if(pointers.size===2)lastPinch=pointerDistance();
+});
+canvas.addEventListener("pointermove",e=>{
+ if(!pointers.has(e.pointerId))return;
+ const previous=pointers.get(e.pointerId);
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pointers.size>=2){
+  const distance=pointerDistance();
+  if(lastPinch>0&&distance>0){setZoom(zoom*distance/lastPinch);gestureMoved=true;}
+  lastPinch=distance;
+ }else if(startPoint){
+  const dx=e.clientX-previous.x,dy=e.clientY-previous.y;
+  if(Math.abs(e.clientX-startPoint.x)+Math.abs(e.clientY-startPoint.y)>6)gestureMoved=true;
+  angleY+=dx*.008;angleX=Math.max(-1.2,Math.min(1.2,angleX+dy*.008));refreshGalaxy();
+ }
+});
+function finishGalaxyPointer(e){
+ const point=pointers.get(e.pointerId);
+ if(point&&!gestureMoved&&pointers.size===1){
+  let nearest=null,nearestDistance=34;
+  projected.forEach(star=>{const distance=Math.hypot(star.x-point.x,star.y-point.y);if(distance<nearestDistance){nearest=star;nearestDistance=distance;}});
+  if(nearest)showMemorial(nearest.item);
+ }
+ pointers.delete(e.pointerId);
+ if(pointers.size===0){startPoint=null;lastPinch=0;}
+ if(pointers.size<2)lastPinch=0;
+}
+canvas.addEventListener("pointerup",finishGalaxyPointer);
+canvas.addEventListener("pointercancel",e=>{pointers.delete(e.pointerId);if(pointers.size===0){startPoint=null;lastPinch=0;}});
+function renderRecords(){
  const term=query.value.trim().toLocaleLowerCase("fa");
- const filtered=memorials.filter(item=>{
-  const value=[item.name,item.description,item.event_date,item.source]
-   .filter(Boolean).join(" ").toLocaleLowerCase("fa");
-  return value.includes(term);
- });
-
+ const filtered=memorials.filter(item=>[item.name,item.description,item.event_date,item.source].filter(Boolean).join(" ").toLocaleLowerCase("fa").includes(term));
  records.replaceChildren();
  if(!filtered.length){
-  const msg=document.createElement("div");
-  msg.className="message";
-  msg.textContent=memorials.length
-   ?"پرونده‌ای با این مشخصات پیدا نشد."
-   :"هنوز پرونده منتشرشده‌ای وجود ندارد.";
-  records.appendChild(msg);
-  return;
+  const msg=document.createElement("div");msg.className="message";
+  msg.textContent=memorials.length?"پرونده‌ای با این مشخصات پیدا نشد.":"هنوز پرونده منتشرشده‌ای وجود ندارد.";
+  records.appendChild(msg);return;
  }
-
  filtered.forEach(item=>{
-  const card=document.createElement("a");
-  card.className="record";
+  const card=document.createElement("a");card.className="record";
   card.href="record.html?id="+encodeURIComponent(item.id);
   card.setAttribute("aria-label","مشاهده پرونده "+(item.name||"بدون نام"));
-
   const imageURL=safeImageURL(item.image_url);
   if(imageURL){
-   const img=document.createElement("img");
-   img.className="record-image";
-   img.src=imageURL;
-   img.alt="تصویر مربوط به "+(item.name||"پرونده یادمان");
-   img.loading="lazy";
-   img.decoding="async";
-   img.referrerPolicy="no-referrer";
-   card.appendChild(img);
+   const img=document.createElement("img");img.className="record-image";img.src=imageURL;
+   img.alt="تصویر مربوط به "+(item.name||"پرونده یادمان");img.loading="lazy";img.decoding="async";
+   img.referrerPolicy="no-referrer";card.appendChild(img);
   }else{
-   const placeholder=document.createElement("div");
-   placeholder.className="record-image-placeholder";
-   placeholder.setAttribute("aria-hidden","true");
-   placeholder.textContent="✦";
-   card.appendChild(placeholder);
+   const placeholder=document.createElement("div");placeholder.className="record-image-placeholder";
+   placeholder.setAttribute("aria-hidden","true");placeholder.textContent="✦";card.appendChild(placeholder);
   }
-
-  const meta=document.createElement("div");
-  meta.className="record-meta";
-  const tag=document.createElement("span");
-  tag.className="tag";
-  tag.textContent="پرونده تأییدشده";
-  meta.appendChild(tag);
-  if(item.event_date){
-   const date=document.createElement("small");
-   date.className="record-date";
-   date.textContent=item.event_date;
-   meta.appendChild(date);
-  }
+  const meta=document.createElement("div");meta.className="record-meta";
+  const tag=document.createElement("span");tag.className="tag";tag.textContent="پرونده منتشرشده";meta.appendChild(tag);
+  if(item.event_date){const date=document.createElement("small");date.className="record-date";date.textContent=item.event_date;meta.appendChild(date);}
   card.appendChild(meta);
-
-  const title=document.createElement("h3");
-  title.textContent=item.name||"بدون نام";
-  card.appendChild(title);
-
-  if(item.description){
-   const desc=document.createElement("p");
-   desc.className="record-description";
-   desc.textContent=item.description;
-   card.appendChild(desc);
-  }
-
-  if(item.source){
-   const source=document.createElement("p");
-   source.className="record-source";
-   source.textContent="منبع: "+item.source;
-   card.appendChild(source);
-  }
-
-  const cta=document.createElement("span");
-  cta.className="record-cta";
-  const ctaText=document.createElement("span");
-  ctaText.textContent="مشاهده پرونده کامل";
-  const arrow=document.createElement("span");
-  arrow.setAttribute("aria-hidden","true");
-  arrow.textContent="←";
-  cta.append(ctaText,arrow);
-  card.appendChild(cta);
-  records.appendChild(card);
- });
-}const term=query.value.trim().toLowerCase();
-
- const filtered=memorials.filter(item=>{
-  const value=[
-   item.name,
-   item.description,
-   item.event_date,
-   item.source
-  ].filter(Boolean).join(" ").toLowerCase();
-
-  return value.includes(term);
- });
-
- records.replaceChildren();
-
- if(!filtered.length){
-  const msg=document.createElement("div");
-  msg.className="message";
-
-  msg.textContent=memorials.length
-   ?"پرونده‌ای پیدا نشد."
-   :"هنوز پرونده منتشرشده‌ای وجود ندارد.";
-
-  records.appendChild(msg);
-  return;
- }
-
- filtered.forEach(item=>{
-  const card=document.createElement("a");
-  card.className="record";
-  card.href="record.html?id="+encodeURIComponent(item.id);
-
-  const imageURL=safeImageURL(item.image_url);
-
-  if(imageURL){
-   const img=document.createElement("img");
-   img.className="record-image";
-   img.src=imageURL;
-   img.alt="تصویر "+(item.name||"پرونده");
-   img.loading="lazy";
-   img.referrerPolicy="no-referrer";
-   card.appendChild(img);
-  }
-
-  const title=document.createElement("h3");
-  title.textContent=item.name||"بدون نام";
-  card.appendChild(title);
-
-  if(item.event_date){
-   const date=document.createElement("small");
-   date.textContent="تاریخ: "+item.event_date;
-   card.appendChild(date);
-  }
-
-  if(item.description){
-   const desc=document.createElement("p");
-   desc.textContent=item.description;
-   card.appendChild(desc);
-  }
-
-  if(item.source){
-   const source=document.createElement("p");
-   source.textContent="منبع: "+item.source;
-   card.appendChild(source);
-  }
-
-  const tag=document.createElement("span");
-  tag.className="tag";
-  tag.textContent="مشاهده پرونده";
-  card.appendChild(tag);
-
-  records.appendChild(card);
+  const title=document.createElement("h3");title.textContent=item.name||"بدون نام";card.appendChild(title);
+  if(item.description){const desc=document.createElement("p");desc.className="record-description";desc.textContent=item.description;card.appendChild(desc);}
+  if(item.source){const source=document.createElement("p");source.className="record-source";source.textContent="منبع: "+item.source;card.appendChild(source);}
+  const cta=document.createElement("span");cta.className="record-cta";
+  const ctaText=document.createElement("span");ctaText.textContent="مشاهده پرونده کامل";
+  const arrow=document.createElement("span");arrow.setAttribute("aria-hidden","true");arrow.textContent="←";
+  cta.append(ctaText,arrow);card.appendChild(cta);records.appendChild(card);
  });
 }
 
