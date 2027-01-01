@@ -196,7 +196,7 @@ audio{width:100%;display:block;min-height:42px}
   if(!tracks.length)return;
   $('trackList').replaceChildren();
   tracks.forEach(track=>{
-   if(!track||typeof track.title!=='string'||typeof track.src!=='string'||!( /^\\.\\//.test(track.src) || (track.src.startsWith('https://upload.wikimedia.org/') && track.src.endsWith('.ogg')) ))return;
+      if(!track||typeof track.title!=='string'||typeof track.src!=='string'||!( /^\.\//.test(track.src) || (track.src.startsWith('https://upload.wikimedia.org/') && track.src.endsWith('.ogg')) ))return;
    const row=document.createElement('article');row.className='slot';
    const time=document.createElement('time');time.textContent='♫';
    const copy=document.createElement('div');const title=document.createElement('b');title.textContent=track.title;
