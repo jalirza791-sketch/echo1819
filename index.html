@@ -518,6 +518,24 @@ header{
 .donate-footnote{font-size:11px!important;line-height:1.8;margin:12px 0 0!important}
 @media(max-width:420px){.donate-panel{padding:14px}.donate-amount{font-size:12px}}
 
+
+/* گزارش شفاف کمک‌ها */
+.report-section{border-color:#52617d;background:linear-gradient(145deg,#111a2b,#090e19)}
+.report-heading{text-align:center;margin-bottom:18px}
+.report-heading h2{color:#f2dfbb}
+.report-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.report-stat{padding:15px;border:1px solid #46516b;border-radius:12px;background:#080e1b;text-align:center}
+.report-stat span{display:block;color:#aab3c5;font-size:11px}
+.report-stat b{display:block;color:#f2d9a8;font-size:19px;margin-top:5px}
+.report-table-wrap{overflow-x:auto;border:1px solid #46516b;border-radius:12px}
+.report-table{width:100%;border-collapse:collapse;min-width:420px;font-size:12px}
+.report-table th,.report-table td{padding:11px;text-align:right;border-bottom:1px solid #303b51}
+.report-table th{color:#e8d5b1;background:#151e30}
+.report-table td{color:#c4cada}
+.report-empty{text-align:center!important;color:#aab3c5!important;padding:20px!important}
+.report-footnote{font-size:11px;margin:12px 0 0}
+@media(max-width:650px){.report-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -684,6 +702,27 @@ header{
   <button type="button" class="donate-submit" disabled aria-disabled="true">درگاه پرداخت هنوز فعال نشده</button>
   <p class="donate-footnote">برای فعال‌سازی پرداخت واقعی، ابتدا سرویس پرداخت و حساب تسویهٔ مجازِ مسئول بزرگسال باید تأیید شوند. لطفاً فعلاً پولی واریز نکنید.</p>
  </div>
+</section>
+
+
+<section class="section report-section" id="reports">
+ <div class="report-heading">
+  <span class="tag">شفافیت و پاسخ‌گویی</span>
+  <h2>گزارش کمک‌ها</h2>
+  <p>ثبت روشن مبالغ دریافتی و هزینه‌کرد؛ بدون عددسازی و بدون انتشار اطلاعات خصوصی دریافت‌کنندگان.</p>
+ </div>
+ <div class="report-grid">
+  <div class="report-stat"><span>وضعیت دریافت کمک</span><b>غیرفعال</b></div>
+  <div class="report-stat"><span>دریافتی ثبت‌شده در سایت</span><b>۰ تومان</b></div>
+  <div class="report-stat"><span>هزینه‌کرد ثبت‌شده در سایت</span><b>۰ تومان</b></div>
+ </div>
+ <div class="report-table-wrap">
+  <table class="report-table">
+   <thead><tr><th scope="col">تاریخ</th><th scope="col">شرح ثبت</th><th scope="col">مبلغ</th><th scope="col">وضعیت سند</th></tr></thead>
+   <tbody><tr><td colspan="4" class="report-empty">هنوز هیچ تراکنش یا هزینه‌ای در سایت ثبت نشده است.</td></tr></tbody>
+  </table>
+ </div>
+ <p class="report-footnote">این گزارش فقط اطلاعاتی را نشان می‌دهد که واقعاً ثبت و با سند بررسی شده‌اند. درگاه پرداخت هنوز فعال نیست؛ لطفاً هیچ وجهی به حساب شخصی واریز نکنید.</p>
 </section>
 
 </main>
