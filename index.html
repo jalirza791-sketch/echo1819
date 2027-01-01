@@ -675,13 +675,13 @@ body:before{
    <b style="color:#f2dfbd">برنامهٔ ساعتی رادیو</b>
    <span id="music-clock" class="tag">در حال تنظیم ساعت…</span>
   </div>
-  <p id="music-slot" style="margin:8px 0 0;font-size:13px">مجموعهٔ در حال پخش بر اساس ساعت محلی دستگاه نمایش داده می‌شود.</p>
-  <p style="font-size:11px;margin:5px 0 0">این برنامه زمان‌بندیِ مجموعه‌هاست؛ شروع خودکار صدا در Safari و پخش‌کننده‌های موسیقی تضمین‌شدنی نیست. برای شروع، دکمهٔ پخش هر قطعه را لمس کن.</p>
+  <p id="music-slot" style="margin:8px 0 0;font-size:13px">مجموعهٔ فعال بر اساس ساعت رسمی تهران نمایش داده می‌شود.</p>
+  <p style="font-size:11px;margin:5px 0 0">جدول با ساعت تهران به‌روزرسانی می‌شود. برای رعایت محدودیت‌های پخش‌کننده‌ها، شروع صدا با لمس دکمهٔ پخش انجام می‌شود.</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px">
-   <div class="record" style="min-height:0;padding:10px"><small>۰۰:۰۰–۰۶:۰۰</small><b>شب‌های نوستالژی</b><p style="font-size:11px;margin:2px 0">هایده و مهستی</p></div>
-   <div class="record" style="min-height:0;padding:10px"><small>۰۶:۰۰–۱۲:۰۰</small><b>صبح آرام</b><p style="font-size:11px;margin:2px 0">ترانه‌های کلاسیک</p></div>
-   <div class="record" style="min-height:0;padding:10px"><small>۱۲:۰۰–۱۸:۰۰</small><b>خاطره‌ها</b><p style="font-size:11px;margin:2px 0">مجموعهٔ منتخب</p></div>
-   <div class="record" style="min-height:0;padding:10px"><small>۱۸:۰۰–۲۴:۰۰</small><b>صدای امروز</b><p style="font-size:11px;margin:2px 0">فدایی و موسیقی معاصر</p></div>
+   <div id="music-slot-0" class="record music-slot-card" style="min-height:0;padding:10px"><small>۰۰:۰۰–۰۶:۰۰</small><b>شب‌های نوستالژی</b><p style="font-size:11px;margin:2px 0">هایده و مهستی</p></div>
+   <div id="music-slot-1" class="record music-slot-card" style="min-height:0;padding:10px"><small>۰۶:۰۰–۱۲:۰۰</small><b>صبح آرام</b><p style="font-size:11px;margin:2px 0">ترانه‌های کلاسیک</p></div>
+   <div id="music-slot-2" class="record music-slot-card" style="min-height:0;padding:10px"><small>۱۲:۰۰–۱۸:۰۰</small><b>خاطره‌ها</b><p style="font-size:11px;margin:2px 0">مجموعهٔ منتخب</p></div>
+   <div id="music-slot-3" class="record music-slot-card" style="min-height:0;padding:10px"><small>۱۸:۰۰–۲۴:۰۰</small><b>صدای امروز</b><p style="font-size:11px;margin:2px 0">فدایی و موسیقی معاصر</p></div>
   </div>
  </div>
  <h3 style="color:#f2dfbd">هایده</h3>
@@ -746,15 +746,32 @@ body:before{
   {from:12,to:18,label:"خاطره‌ها · مجموعهٔ منتخب"},
   {from:18,to:24,label:"صدای امروز · فدایی و موسیقی معاصر"}
  ];
+ const tehranParts=new Intl.DateTimeFormat("en-GB",{
+  timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",hourCycle:"h23"
+ });
+ const persianClock=new Intl.DateTimeFormat("fa-IR",{
+  timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",hourCycle:"h23"
+ });
  function updateMusicClock(){
   const now=new Date();
-  clock.textContent=new Intl.DateTimeFormat("fa-IR",{hour:"2-digit",minute:"2-digit"}).format(now);
-  const current=schedules.find(item=>now.getHours()>=item.from&&now.getHours()<item.to);
-  slot.textContent="مجموعهٔ این ساعت: "+current.label;
+  const parts=Object.fromEntries(tehranParts.formatToParts(now).map(part=>[part.type,part.value]));
+  const hour=Number(parts.hour);
+  const currentIndex=schedules.findIndex(item=>hour>=item.from&&hour<item.to);
+  const current=schedules[currentIndex];
+  clock.textContent=persianClock.format(now)+" · تهران";
+  slot.textContent="برنامهٔ فعال در ساعت تهران: "+current.label;
+  schedules.forEach((item,index)=>{
+   const card=document.getElementById("music-slot-"+index);
+   if(card){
+    card.classList.toggle("active",index===currentIndex);
+    if(index===currentIndex)card.setAttribute("aria-current","time");
+    else card.removeAttribute("aria-current");
+   }
+  });
  }
  updateMusicClock();
  setInterval(updateMusicClock,30000);
-})();
+})();;
 </script>
 
 
@@ -844,13 +861,13 @@ body:before{
    </a>
    <span class="tag">پادشاهی: ۱۹۴۱ تا ۱۹۷۹</span>
    <h3>محمدرضاشاه پهلوی</h3>
-   <p>محمدرضاشاه پس از کناره‌گیری پدرش در ۱۹۴۱ به سلطنت رسید. اصلاحات ارضی و برنامهٔ انقلاب سفید، توسعهٔ زیرساخت‌ها و گسترش آموزش و بهداشت از رویدادهای مهم دورهٔ او بودند. کودتای ۱۹۵۳ علیه دولت محمد مصدق با دخالت پنهانی آمریکا، تمرکز قدرت، فعالیت ساواک و محدودیت مخالفان سیاسی نیز در بررسی این دوره جایگاه مهمی دارند. سلطنت او در انقلاب ۱۹۷۹ پایان یافت.</p>
+   <p>محمدرضاشاه پس از کناره‌گیری پدرش در ۱۹۴۱ به سلطنت رسید. اصلاحات ارضی و برنامهٔ انقلاب سفید، توسعهٔ زیرساخت‌ها و گسترش آموزش و بهداشت از رویدادهای مهم دورهٔ او بودند. رویدادهای سیاسی سال ۱۹۵۳ با دخالت پنهانی آمریکا، تمرکز قدرت، فعالیت ساواک و محدودیت مخالفان سیاسی نیز از موضوعات مهم بررسی این دوره‌اند. سلطنت او در انقلاب ۱۹۷۹ پایان یافت.</p>
    <small>منبع تاریخی: <a href="https://www.britannica.com/biography/Mohammad-Reza-Shah-Pahlavi" target="_blank" rel="noopener noreferrer">Encyclopaedia Britannica</a></small>
   </article>
  </div>
  <div class="record" style="margin-top:14px">
   <h3>گاه‌شمار کوتاه</h3>
-  <p><b>۱۹۲۵:</b> آغاز پادشاهی رضاشاه · <b>۱۹۳۴:</b> گشایش دانشگاه تهران · <b>۱۹۴۱:</b> اشغال ایران در جنگ جهانی دوم و کناره‌گیری رضاشاه · <b>۱۹۵۱:</b> ملی‌شدن صنعت نفت در دولت محمد مصدق · <b>۱۹۵۳:</b> کودتا و بازگشت محمدرضاشاه به قدرت · <b>۱۹۶۳:</b> آغاز انقلاب سفید · <b>۱۹۷۹:</b> انقلاب و پایان سلطنت پهلوی.</p>
+  <p><b>۱۹۲۵:</b> آغاز پادشاهی رضاشاه · <b>۱۹۳۴:</b> گشایش دانشگاه تهران · <b>۱۹۴۱:</b> اشغال ایران در جنگ جهانی دوم و کناره‌گیری رضاشاه · <b>۱۹۵۱:</b> ملی‌شدن صنعت نفت · <b>۱۹۵۳:</b> کودتا و بازگشت محمدرضاشاه به قدرت · <b>۱۹۶۳:</b> آغاز انقلاب سفید · <b>۱۹۷۹:</b> انقلاب و پایان سلطنت پهلوی.</p>
   <small>برای مطالعهٔ بیشتر: <a href="https://www.britannica.com/topic/Pahlavi-dynasty" target="_blank" rel="noopener noreferrer">تاریخ دودمان پهلوی در Britannica</a></small>
  </div>
  <p class="note">تصاویر از Wikimedia Commons پیوند داده شده‌اند؛ پیش از بازنشر مستقل، صفحهٔ هر تصویر و شرایط مجوز آن را بررسی کنید.</p>
