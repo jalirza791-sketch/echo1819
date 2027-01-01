@@ -1,20 +1,54 @@
 {
   "version": 1,
-  "description": "آرشیو شنیداری ECHO1819؛ فایل‌های عمومی یا دارای مجوز با ذکر منبع. این فایل‌ها فعلاً از میزبان اصلی پخش می‌شوند و روی مخزن ECHO1819 ذخیره نشده‌اند.",
+  "description": "آرشیو شنیداری ECHO1819؛ فایل‌های عمومی یا دارای مجوز با ذکر منبع. فایل‌ها از میزبان اصلی پخش می‌شوند و روی مخزن ECHO1819 ذخیره نشده‌اند. صدای خانواده‌ها فقط با رضایت و اجازهٔ انتشار اضافه می‌شود.",
   "tracks": [
     {
       "title": "ای ایران – اجرای سنتور",
       "artist": "Ruhollah Khaleghi · مجوز CC BY-SA 4.0 · Wikimedia Commons / Iran-persian",
       "src": "https://upload.wikimedia.org/wikipedia/commons/8/87/Ey_Iran_%28santoor%29_by_Ruhollah_Khaleghi.ogg",
       "source": "https://commons.wikimedia.org/wiki/File:Ey_Iran_(santoor)_by_Ruhollah_Khaleghi.ogg",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "category": "music"
     },
     {
       "title": "پیام رادیویی محمد مصدق – ۳۰ خرداد ۱۳۳۰",
       "artist": "محمد مصدق · مالکیت عمومی در ایران طبق صفحهٔ منبع · Wikimedia Commons",
       "src": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Mohammad_Mosaddegh%27s_speech%2C_21_June_1951.ogg",
       "source": "https://commons.wikimedia.org/wiki/File:Mohammad_Mosaddegh%27s_speech,_21_June_1951.ogg",
-      "license": "Public domain in Iran"
+      "license": "Public domain in Iran",
+      "category": "history"
+    },
+    {
+      "title": "سخنرانی محمد مصدق – سالگرد ملی‌شدن صنعت نفت (۱۳۳۱)",
+      "artist": "محمد مصدق · مالکیت عمومی در ایران · Wikimedia Commons",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/9/95/Mohammad_Mosaddegh%27s_speech%2C_19_March_1953.oga",
+      "source": "https://commons.wikimedia.org/wiki/File:Mohammad_Mosaddegh%27s_speech,_19_March_1953.oga",
+      "license": "Public domain in Iran",
+      "category": "history"
+    },
+    {
+      "title": "پیش‌درآمد – آلبوم «به یاد قیام»",
+      "artist": "کمیتهٔ هنری سازمان پیکار · مالکیت عمومی در ایران · Wikimedia Commons",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/5/5e/In_Memory_of_the_Uprising%2C_vol_1_-_01_Pishdaramad.ogg",
+      "source": "https://commons.wikimedia.org/wiki/File:In_Memory_of_the_Uprising,_vol_1_-_01_Pishdaramad.ogg",
+      "license": "Public domain in Iran",
+      "category": "memorial"
+    },
+    {
+      "title": "شهیدان – آلبوم «به یاد قیام»",
+      "artist": "کمیتهٔ هنری سازمان پیکار · مالکیت عمومی در ایران · Wikimedia Commons",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/0/06/In_Memory_of_the_Uprising%2C_vol_1_-_02_Shahidan.ogg",
+      "source": "https://commons.wikimedia.org/wiki/File:In_Memory_of_the_Uprising,_vol_1_-_02_Shahidan.ogg",
+      "license": "Public domain in Iran",
+      "category": "memorial"
+    },
+    {
+      "title": "یاد یاران – آلبوم «به یاد قیام»",
+      "artist": "کمیتهٔ هنری سازمان پیکار · مالکیت عمومی در ایران · Wikimedia Commons",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/e/e9/In_Memory_of_the_Uprising%2C_vol_1_-_03_Yad-e-Yaran.ogg",
+      "source": "https://commons.wikimedia.org/wiki/File:In_Memory_of_the_Uprising,_vol_1_-_03_Yad-e-Yaran.ogg",
+      "license": "Public domain in Iran",
+      "category": "memorial"
     }
   ]
 }
