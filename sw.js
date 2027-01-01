@@ -1,5 +1,5 @@
-const CACHE_NAME = "echo1819-v3";
-const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
+const CACHE_NAME = "echo1819-v4";
+const APP_FILES = ["./", "./index.html", "./radio.html", "./manifest.webmanifest", "./icon.svg", "./playlist.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));
   self.skipWaiting();
