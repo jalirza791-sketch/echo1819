@@ -411,6 +411,14 @@ h1{text-shadow:0 0 18px #d8b87966,0 0 65px #7f8fe755}
 .radio-submit .btn{flex:0 0 auto;margin:0}
 @media(max-width:650px){.radio-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.radio-category{min-height:95px}.radio-player{gap:11px;padding:13px}.radio-disc{width:58px;height:58px;flex-basis:58px}.radio-equalizer{display:none}.radio-submit{align-items:flex-start;flex-direction:column}.radio-submit .btn{align-self:flex-start}}
 
+
+.radio-source-player{overflow:hidden;border:1px solid #665b48;border-radius:15px;background:#080e1b;padding:12px}
+.radio-source-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.radio-source-top a{color:#e5c98e;font-size:12px;text-decoration:none}
+.radio-source-player iframe{display:block;width:100%;height:560px;border:1px solid #39445d;border-radius:10px;background:#0b1020}
+.radio-source-player>p{font-size:11px;margin:9px 2px 0}
+@media(max-width:600px){.radio-source-player iframe{height:620px}}
+
 </style>
 </head>
 
@@ -521,7 +529,11 @@ h1{text-shadow:0 0 18px #d8b87966,0 0 65px #7f8fe755}
   <div class="radio-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
  </div>
  <div class="radio-list" id="radio-list" aria-live="polite">
-  <div class="radio-empty"><span>◌</span><b>آرشیو در انتظار صداست</b><p>هنوز فایل صوتیِ عمومی و دارای اجازهٔ انتشار به این بخش اضافه نشده است.</p></div>
+  <div class="radio-source-player">
+   <div class="radio-source-top"><span class="tag">پخش زنده از منبع اصلی</span><a href="https://1819.online/radio/" target="_blank" rel="noopener noreferrer">باز کردن رادیوی اصلی ↗</a></div>
+   <iframe title="رادیو جاویدنامان ۱۸۱۹" src="https://1819.online/radio/" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-presentation"></iframe>
+   <p>این پخش‌کننده محتوای رادیو را مستقیماً از سایت اصلی نمایش می‌دهد؛ فایل صوتی در ECHO1819 کپی یا میزبانی نمی‌شود. اگر پخش‌کننده درون صفحه باز نشد، از پیوند «باز کردن رادیوی اصلی» استفاده کن.</p>
+  </div>
  </div>
  <div class="radio-submit">
   <div><b>می‌خواهید روایتی را به یادمان بسپارید؟</b><p>فقط فایل‌هایی منتشر می‌شوند که صاحب صدا یا خانواده، با انتشار عمومی آن موافقت کرده باشند.</p></div>
@@ -636,13 +648,16 @@ radioCategoryButtons.forEach(button=>{
   radioTitle.textContent=view[1];
   radioDescription.textContent=view[2];
   radioList.replaceChildren();
-  const empty=document.createElement("div");
-  empty.className="radio-empty";
-  const symbol=document.createElement("span");symbol.textContent="◌";
-  const heading=document.createElement("b");heading.textContent="هنوز صدایی در این دسته ثبت نشده";
-  const detail=document.createElement("p");detail.textContent="پس از فراهم شدن فایل عمومی و اجازهٔ انتشار، پخش‌کنندهٔ صدا در همین‌جا نمایش داده می‌شود.";
-  empty.append(symbol,heading,detail);
-  radioList.appendChild(empty);
+  const source=document.createElement("div");
+  source.className="radio-source-player";
+  const top=document.createElement("div");top.className="radio-source-top";
+  const tag=document.createElement("span");tag.className="tag";tag.textContent="پخش از منبع اصلی ۱۸۱۹";
+  const link=document.createElement("a");link.href="https://1819.online/radio/";link.target="_blank";link.rel="noopener noreferrer";link.textContent="باز کردن رادیوی اصلی ↗";
+  top.append(tag,link);
+  const frame=document.createElement("iframe");frame.title="رادیو جاویدنامان ۱۸۱۹";frame.src="https://1819.online/radio/";frame.loading="lazy";frame.referrerPolicy="strict-origin-when-cross-origin";frame.allow="autoplay; fullscreen";frame.setAttribute("sandbox","allow-scripts allow-same-origin allow-forms allow-popups allow-presentation");
+  frame.style.cssText="display:block;width:100%;height:560px;border:1px solid #39445d;border-radius:10px;background:#0b1020";
+  const note=document.createElement("p");note.textContent="این پخش‌کننده از سایت اصلی بارگذاری می‌شود. اگر داخل صفحه باز نشد، پیوند بالا را بزن.";
+  source.append(top,frame,note);radioList.appendChild(source);
  });
 });
 
