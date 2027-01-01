@@ -136,7 +136,6 @@ async function importRecords(){
  try{
   if(!raw)throw new Error("ابتدا اطلاعات را وارد کن.");
 
-  // حذف علامت BOM و حصار کد Markdown
   let cleaned=raw.replace(/^\uFEFF/,"");
   cleaned=cleaned.replace(/^```(?:json)?\s*/i,"");
   cleaned=cleaned.replace(/\s*```$/,"").trim();
@@ -152,14 +151,11 @@ async function importRecords(){
     const before=cleaned.slice(0,position);
     const line=before.split("\n").length;
     const column=position-before.lastIndexOf("\n");
-    throw new Error(
-     "JSON اشتباه است؛ خط "+line+"، ستون "+column+" | "+error.message
-    );
+    throw new Error("JSON نامعتبر است؛ خط "+line+"، ستون "+column+" | "+error.message);
    }
    throw new Error("JSON نامعتبر است: "+error.message);
   }
 
-  // پذیرش هر دو قالب آرایه و records
   const records=Array.isArray(parsed)
    ? parsed
    : parsed && Array.isArray(parsed.records)
@@ -187,20 +183,28 @@ async function importRecords(){
    if(typeof item.source_url!=="string"||!item.source_url.trim())
     throw new Error("لینک منبع رکورد شماره "+(i+1)+" خالی است.");
 
+   const sourceUrl=item.source_url.trim();
+
+   let parsedSource;
    try{
-    if(new URL(item.source_url).protocol!=="https:")
-     throw new Error();
+    parsedSource=new URL(sourceUrl);
    }catch{
-    throw new Error("لینک منبع رکورد "+(i+1)+" باید HTTPS باشد.");
+    throw new Error("آدرس منبع رکورد شماره "+(i+1)+" معتبر نیست.");
    }
 
-   if(item.image_url){
+   if(parsedSource.protocol!=="https:"||!parsedSource.hostname.includes("."))
+    throw new Error("لینک منبع رکورد شماره "+(i+1)+" باید HTTPS معتبر باشد.");
+
+   if(item.image_url&&item.image_url.trim()){
+    let parsedImage;
     try{
-     if(new URL(item.image_url).protocol!=="https:")
-      throw new Error();
+     parsedImage=new URL(item.image_url.trim());
     }catch{
-     throw new Error("لینک تصویر رکورد "+(i+1)+" معتبر نیست.");
+     throw new Error("لینک تصویر رکورد شماره "+(i+1)+" معتبر نیست.");
     }
+
+    if(parsedImage.protocol!=="https:"||!parsedImage.hostname.includes("."))
+     throw new Error("لینک تصویر رکورد شماره "+(i+1)+" باید HTTPS معتبر باشد.");
    }
   }
 
@@ -220,9 +224,7 @@ async function importRecords(){
   if(!response.ok||!data.success)
    throw new Error(data.error||"ثبت ناموفق بود.");
 
-  output.textContent=
-   "ثبت شد: "+data.inserted+
-   " | تکراری یا نامعتبر: "+data.skipped;
+  output.textContent="ثبت شد: "+data.inserted+" | تکراری یا نامعتبر: "+data.skipped;
 
   document.getElementById("bulkData").value="";
   await loadItems();
