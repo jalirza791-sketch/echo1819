@@ -240,6 +240,26 @@ footer{
  padding:25px;
  border-top:1px solid var(--line);
 }
+.admin-link{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+ margin:12px auto 0;
+ padding:9px 20px;
+ color:var(--gold);
+ border:1px solid #8e7548;
+ border-radius:25px;
+ background:rgba(216,184,121,.07);
+ text-decoration:none;
+ font-size:13px;
+ transition:.25s;
+}
+.admin-link:hover,.admin-link:focus-visible{
+ background:rgba(216,184,121,.16);
+ border-color:var(--gold);
+ color:#fff0ce;
+}
 
 /* پنجره پرونده */
 .modal{
@@ -397,7 +417,12 @@ button:focus-visible,a:focus-visible{
 
 </main>
 
-<footer>ECHO1819 · یادآوری با احترام، ثبت با مسئولیت</footer>
+<footer>
+ <div>ECHO1819 · یادآوری با احترام، ثبت با مسئولیت</div>
+ <a class="admin-link" href="/admin.html">
+  🔒 ورود مدیر
+ </a>
+</footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
  <div class="modal-card">
