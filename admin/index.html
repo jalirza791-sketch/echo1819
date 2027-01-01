@@ -6,17 +6,107 @@
 <meta name="theme-color" content="#080d1b">
 <title>ECHO1819 | مدیریت</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at top,#263654,#080d1b 65%);color:#f4f1e9;font-family:Tahoma,Arial,sans-serif;line-height:2}.card{width:min(100%,560px);padding:28px;border:1px solid #756548;border-radius:20px;background:#111a2dee;box-shadow:0 20px 60px #0008;text-align:center}h1{color:#dfc18a;margin:0 0 8px}.status{padding:14px;border:1px solid #756548;border-radius:12px;background:#080d1b;color:#e8d5b1;margin:20px 0}p{color:#b8c2d3;font-size:14px}a{display:inline-block;margin-top:12px;padding:9px 22px;border:1px solid #dfc18a;border-radius:25px;color:#dfc18a;text-decoration:none}
+:root{color-scheme:dark;--gold:#dfc18a;--line:#35435d;--muted:#aeb9cc}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:22px;background:radial-gradient(ellipse at top,#263654,#080d1b 65%);color:#f4f1e9;font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+main{width:min(100%,850px);margin:35px auto}.card{padding:24px;border:1px solid #756548;border-radius:20px;background:#111a2dee;box-shadow:0 20px 60px #0008}
+h1{color:var(--gold);margin:0}h2{font-size:19px;color:#ead8b5}
+p{color:var(--muted);font-size:13px}
+form{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+input{flex:1;min-width:190px;padding:13px;border:1px solid var(--line);border-radius:10px;background:#080d1b;color:white;font:inherit}
+button,.link{padding:10px 17px;border:1px solid var(--gold);border-radius:10px;background:#d8bd8b12;color:var(--gold);font:inherit;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.5;cursor:wait}
+#status{margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:10px;color:#e8d5b1;white-space:pre-wrap}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.item{margin:12px 0;padding:16px;border:1px solid var(--line);border-radius:13px;background:#080f1d}
+.item h3{margin:0;color:#f2dfbd}.item p{margin:5px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions .reject{border-color:#b77b7b;color:#e9aaaa}.muted{opacity:.8}
+[hidden]{display:none!important}
+a{color:var(--gold)}
 </style>
 </head>
 <body>
-<main class="card">
-<h1>ECHO1819</h1>
-<h2>مرکز مدیریت یادمان‌ها</h2>
-<div class="status">ورود مدیر در حال حاضر روی میزبانی فعلی فعال نیست.</div>
-<p>این سایت روی GitHub Pages اجرا می‌شود و سرویس ورود، نشست امن مدیر و API ذخیره‌سازی در این میزبانی وجود ندارد. برای فعال‌سازی مدیریت واقعی باید یک سرویس بک‌اند امن به سایت متصل شود.</p>
-<p>برای حفظ امنیت، فرم ورود غیرفعال است و هیچ رمز عبوری دریافت یا ذخیره نمی‌شود.</p>
-<a href="../">بازگشت به سایت اصلی</a>
+<main>
+<section class="card">
+<div class="toolbar"><div><h1>ECHO1819</h1><h2>مرکز مدیریت یادمان‌ها</h2></div><a class="link" href="../">بازگشت به سایت</a></div>
+<div id="loginPanel">
+<p>برای ورود، رمز مدیر را وارد کنید. رمز فقط به سرور امن Cloudflare ارسال می‌شود.</p>
+<form id="loginForm" autocomplete="on">
+<input id="password" type="password" name="password" placeholder="رمز مدیر" autocomplete="current-password" required maxlength="200">
+<button id="loginButton" type="submit">ورود مدیر</button>
+</form>
+</div>
+<section id="dashboard" hidden>
+<div class="toolbar"><h2>مدیریت پرونده‌ها</h2><div class="actions"><button id="refreshButton" type="button">به‌روزرسانی</button><button id="logoutButton" type="button">خروج</button></div></div>
+<div id="records"></div>
+</section>
+<div id="status" role="status" aria-live="polite">در حال بررسی وضعیت ورود…</div>
+</section>
 </main>
+<script>
+const $=id=>document.getElementById(id);
+const loginPanel=$("loginPanel"),dashboard=$("dashboard"),statusBox=$("status"),records=$("records");
+function status(message){statusBox.textContent=message}
+async function request(path,options={}){
+ const response=await fetch(path,{credentials:"same-origin",cache:"no-store",...options});
+ let data={};try{data=await response.json()}catch{}
+ if(!response.ok)throw new Error(data.error||("خطای سرور ("+response.status+")"));
+ return data;
+}
+function showDashboard(yes){
+ loginPanel.hidden=yes;dashboard.hidden=!yes;
+}
+async function loadRecords(){
+ records.replaceChildren();status("در حال دریافت پرونده‌ها…");
+ try{
+  const data=await request("/api/admin");
+  const items=Array.isArray(data.memorials)?data.memorials:[];
+  if(!items.length){records.textContent="هنوز پرونده‌ای ثبت نشده است.";status("ورود مدیر فعال است.");return}
+  for(const item of items){
+   const article=document.createElement("article");article.className="item";
+   const title=document.createElement("h3");title.textContent=item.name||"بدون عنوان";
+   const desc=document.createElement("p");desc.textContent=item.description||"بدون توضیح";
+   const meta=document.createElement("p");meta.className="muted";meta.textContent=[item.event_date,item.source,"وضعیت: "+(item.status||"نامشخص")].filter(Boolean).join(" · ");
+   article.append(title,desc,meta);
+   if(item.source_url){const a=document.createElement("a");a.href=item.source_url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="مشاهده منبع";article.append(a)}
+   if(item.image_url){const a=document.createElement("a");a.href=item.image_url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="مشاهده تصویر";a.style.marginRight="12px";article.append(a)}
+   const actions=document.createElement("div");actions.className="actions";
+   const approve=document.createElement("button");approve.type="button";approve.textContent="تأیید و انتشار";
+   approve.addEventListener("click",()=>changeStatus(item.id,"approve",approve));
+   const reject=document.createElement("button");reject.type="button";reject.className="reject";reject.textContent="رد پرونده";
+   reject.addEventListener("click",()=>changeStatus(item.id,"reject",reject));
+   actions.append(approve,reject);article.append(actions);records.append(article);
+  }
+  status(items.length+" پرونده دریافت شد.");
+ }catch(error){status(error.message);if(error.message.includes("401"))showDashboard(false)}
+}
+async function changeStatus(id,action,button){
+ if(!id)return;
+ button.disabled=true;
+ try{
+  const data=await request("/api/admin/memorial/"+encodeURIComponent(id),{
+   method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action})
+  });
+  status(data.message||"عملیات انجام شد.");await loadRecords();
+ }catch(error){status(error.message);button.disabled=false}
+}
+$("loginForm").addEventListener("submit",async event=>{
+ event.preventDefault();const button=$("loginButton");button.disabled=true;status("در حال ورود…");
+ try{
+  await request("/api/admin-login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("password").value})});
+  $("password").value="";showDashboard(true);await loadRecords();
+ }catch(error){status(error.message)}
+ finally{button.disabled=false}
+});
+$("refreshButton").addEventListener("click",loadRecords);
+$("logoutButton").addEventListener("click",async()=>{
+ try{await request("/api/admin-logout",{method:"POST"})}catch{}
+ showDashboard(false);status("از حساب مدیر خارج شدید.");
+});
+(async()=>{
+ try{await request("/api/admin-check");showDashboard(true);await loadRecords()}
+ catch{showDashboard(false);status("برای ورود به پنل، رمز مدیر را وارد کنید.")}
+})();
+</script>
 </body>
 </html>
