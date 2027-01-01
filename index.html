@@ -692,7 +692,6 @@ body:after{background:linear-gradient(90deg,rgba(3,5,12,.48),rgba(3,5,12,.56)),r
   <button class="radio-category" type="button" data-radio="memorial"><span>✦</span><b>صدای جاویدنام</b><small>نام و یاد</small></button>
   <button class="radio-category" type="button" data-radio="family"><span>♡</span><b>صدای خانواده</b><small>مادر، پدر، خواهر و برادر</small></button>
   <button class="radio-category" type="button" data-radio="message"><span>♫</span><b>پیام‌های صوتی</b><small>پیام‌های یادبود</small></button>
-  <button class="radio-category" type="button" data-radio="poetry"><span>❝</span><b>شعر و صدای ماندگار</b><small>آثار گفتاری آزاد</small></button>
   <button class="radio-category" type="button" data-radio="sources"><span>◎</span><b>روایت‌های مستند</b><small>منابع اصلی و عمومی</small></button>
  </div>
  <div class="radio-player">
@@ -813,19 +812,12 @@ const radioViews={
  memorial:["صدای جاویدنام","نام و یاد","روایت‌ها و صداهای عمومی مرتبط با جاویدنامان."],
  family:["صدای خانواده","روایت خانواده‌ها","صداهای خانواده‌هایی که با انتشار عمومی موافقت کرده‌اند."],
  message:["پیام‌های صوتی","پیام یادبود","پیام‌های صوتی عمومی و مجاز برای یادمان."],
- poetry:["شعر و صدای ماندگار","فروغ فرخزاد · دکلمه","آثار گفتاری آرشیوی که در ویکی‌مدیا کامنز با وضعیت مالکیت عمومی در ایران معرفی شده‌اند."],
- sources:["روایت‌های مستند","صداهای ثبت‌شده در منابع اصلی","برای رعایت حق نشر و احترام به خانواده‌ها، این موارد در منبع اصلی باز می‌شوند؛ فایل‌ها در سرور سایت کپی نشده‌اند."]
+ sources:["روایت‌های مستند","صداهای ثبت‌شده در منابع اصلی","ویدئوی آرشیوی با صدای جاویدنامان و روایت خانواده‌ها؛ پخش در همین صفحه."]
 };
 // فایل‌ها فقط پس از دریافت منبع مستقیم و اطمینان از اجازهٔ انتشار به این فهرست افزوده می‌شوند.
 const radioTracks=[
- {category:"poetry",title:"تولدی دیگر — فروغ فرخزاد",src:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Poems_of_Forough_Farrokhzad_%281977%29_-_01_Another_Birth.ogg",credit:"Wikimedia Commons · مالکیت عمومی در ایران",page:"https://commons.wikimedia.org/wiki/File:Poems_of_Forough_Farrokhzad_(1977)_-_01_Another_Birth.ogg"},
- {category:"poetry",title:"فتح باغ — فروغ فرخزاد",src:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Poems_of_Forough_Farrokhzad_%281977%29_-_02_Conquest_Of_The_Garden.ogg",credit:"Wikimedia Commons · مالکیت عمومی در ایران",page:"https://commons.wikimedia.org/wiki/File:Poems_of_Forough_Farrokhzad_(1977)_-_02_Conquest_Of_The_Garden.ogg"},
- {category:"poetry",title:"غزل اخوان ثالث — با صدای فروغ فرخزاد",src:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Poems_of_Forough_Farrokhzad_%281977%29_-_03_Ghazal_Of_Akhavan-Sales.ogg",credit:"Wikimedia Commons · مالکیت عمومی در ایران",page:"https://commons.wikimedia.org/wiki/File:Poems_of_Forough_Farrokhzad_(1977)_-_03_Ghazal_Of_Akhavan-Sales.ogg"},
- {category:"memorial",type:"source",title:"صدای مهسا (ژینا) امینی",credit:"پیام صوتی ضبط‌شده برای آزمون گویندگی رادیو؛ انتشار پس از درگذشت توسط خانواده · Iran International",page:"https://content.iranintl.com/en/mahsabird/index.html"},
- {category:"memorial",type:"source",title:"صدای پویا بختیاری",credit:"صدای پویا در فیلم یادبود «زن، زندگی، آزادی» · Iran International",page:"https://content.iranintl.com/en/mahsabird/index.html"},
- {category:"memorial",type:"source",title:"صدای سارینا اسماعیل‌زاده",credit:"ویدیوهای عمومی کانال خودش و معرفی در آرشیو یادبود · Iran International",page:"https://content.iranintl.com/en/mahsabird/index.html"},
- {category:"family",type:"source",title:"صدای لیلا مهدوی، مادر سیاوش محمودی",credit:"روایت ویدیویی مادر سیاوش در آرشیو یادبود · Iran International",page:"https://content.iranintl.com/en/mahsabird/index.html"},
- {category:"family",type:"source",title:"گفت‌وگوی صوتی با برادر یکی از جان‌باختگان آبان ۹۸",credit:"مصاحبه صوتی منتشرشده توسط ایران‌وایر؛ نام فرد در عنوان منبع ذکر نشده است.",page:"https://www.youtube.com/watch?v=m5Dy2YMvafQ"}
+ {category:"memorial",type:"embed",title:"صدای جاویدنامان — فیلم آرشیوی زن، زندگی، آزادی",credit:"Iran International · فیلم شامل صداهای جاویدنامان از جمله پویا بختیاری و مهسا (ژینا) امینی است.",src:"https://player.vimeo.com/video/1134624737?app_id=58479&autopause=0&badge=0&h=b2cfb9bfc7&player_id=0",page:"https://content.iranintl.com/en/mahsabird/index.html"},
+ {category:"family",type:"embed",title:"روایت خانواده‌ها — فیلم آرشیوی زن، زندگی، آزادی",credit:"Iran International · شامل روایت لیلا مهدوی، مادر سیاوش محمودی و روایت خانواده‌هاست.",src:"https://player.vimeo.com/video/1134624737?app_id=58479&autopause=0&badge=0&h=b2cfb9bfc7&player_id=0",page:"https://content.iranintl.com/en/mahsabird/index.html"}
 ];
 function renderRadio(category="all"){
  const view=radioViews[category]||radioViews.all;
@@ -851,10 +843,12 @@ function renderRadio(category="all"){
   source.textContent=track.type==="source"?"شنیدن / دیدن در منبع اصلی":"مشاهده منبع و مجوز فایل";
   source.style.cssText="display:inline-block;margin-top:9px;padding:8px 13px;border:1px solid #8e7548;border-radius:10px;color:#e5c98e;font-size:12px;text-decoration:none";
   item.append(heading,credit);
-  if(track.type!=="source"){
-   const audio=document.createElement("audio");audio.controls=true;audio.preload="none";audio.src=track.src;
-   audio.style.cssText="display:block;width:100%;margin-top:10px";
-   item.appendChild(audio);
+  if(track.type==="embed"){
+   const frame=document.createElement("iframe");frame.src=track.src;frame.title=track.title;
+   frame.loading="lazy";frame.allow="autoplay; fullscreen; picture-in-picture";frame.allowFullscreen=true;
+   frame.referrerPolicy="strict-origin-when-cross-origin";
+   frame.style.cssText="display:block;width:100%;aspect-ratio:16/9;margin-top:12px;border:0;border-radius:12px;background:#050914";
+   item.appendChild(frame);
   }
   item.appendChild(source);radioList.appendChild(item);
  });
