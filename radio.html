@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b14">
+<title>رادیو جاویدنامان | ECHO1819</title>
+<style>
+:root{color-scheme:dark;--gold:#dfc18a;--muted:#aab3c5;--line:#34415b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#39476a 0,transparent 45%),linear-gradient(160deg,#070a13,#10182a 55%,#070912);color:#f4f1e9;font-family:Tahoma,Arial,sans-serif}
+main{width:min(760px,100%);margin:auto;padding:clamp(16px,4vw,32px);padding-top:max(22px,env(safe-area-inset-top))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+a{color:var(--gold);text-decoration:none}
+.back{border:1px solid var(--line);border-radius:30px;padding:8px 14px;font-size:13px}
+.kicker{text-align:center;color:var(--gold);letter-spacing:3px;font-size:11px}
+h1{text-align:center;font-size:clamp(28px,7vw,42px);margin:12px 0 4px;color:#f3dfb9}
+.sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 22px}
+.clock{text-align:center;font-size:clamp(28px,8vw,42px);font-variant-numeric:tabular-nums;letter-spacing:2px;color:#f5e5c6}
+.timezone{text-align:center;color:var(--muted);font-size:11px;margin:0 0 24px}
+.now{border:1px solid #776548;border-radius:20px;padding:20px;background:linear-gradient(120deg,#202b40,#111827);box-shadow:0 18px 45px #0005}
+.now small{color:var(--gold)}
+.now h2{font-size:18px;margin:8px 0 4px}
+.now p{color:var(--muted);font-size:12px;margin:0}
+.notice{margin:12px 0 22px;color:#b7c0d1;font-size:11px;line-height:2;text-align:center}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 10px}
+.section-title h3{margin:0;font-size:15px;color:#efdfbf}
+.section-title span{font-size:11px;color:var(--muted)}
+.queue{display:grid;gap:9px}
+.track{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:14px;background:#0d1423}
+.track time{color:var(--gold);font-size:13px;font-variant-numeric:tabular-nums}
+.track b{display:block;font-size:13px;line-height:1.8}
+.track small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.track a{font-size:11px;border:1px solid #6e6048;border-radius:20px;padding:7px 10px;white-space:nowrap}
+.footer{text-align:center;color:#818da4;font-size:10px;line-height:2;margin:25px 0}
+@media(max-width:420px){.track{grid-template-columns:48px 1fr}.track a{grid-column:2;justify-self:start}.track b{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><a class="back" href="./index.html">← بازگشت به ECHO1819</a><span class="kicker">ECHO1819 · RADIO</span></div>
+ <div class="kicker">صداها می‌مانند</div>
+ <h1>رادیو جاویدنامان</h1>
+ <p class="sub">موج یادمان · برنامهٔ پخش و آرشیو شنیداری</p>
+ <div class="clock" id="clock">--:--:--</div>
+ <p class="timezone">به وقت تهران</p>
+ <section class="now" aria-live="polite">
+  <small>♫ برنامهٔ رادیو</small>
+  <h2>برای شنیدن، منبع هر برنامه را باز کنید</h2>
+  <p>این نسخه، صفحهٔ زمان‌بندی و فهرست پخش است. پخش خودکار از این صفحه فعال نیست.</p>
+ </section>
+ <p class="notice">برای احترام به حقوق پدیدآورندگان، فایل‌های صوتی سایت‌های دیگر کپی یا میزبانی نشده‌اند. با انتخاب «منبع اصلی»، صفحهٔ مرجع باز می‌شود.</p>
+ <div class="section-title"><h3>فهرست برنامه‌ها</h3><span>زمان‌بندی نمونه</span></div>
+ <section class="queue" aria-label="فهرست برنامه‌های رادیو">
+  <article class="track"><time>۱۶:۲۹</time><div><b>سخنرانی در برلین</b><small>شاهزاده رضا پهلوی</small></div><a href="https://1819.online/" target="_blank" rel="noopener noreferrer">منبع اصلی ↗</a></article>
+  <article class="track"><time>۱۶:۳۳</time><div><b>آزادی ایران</b><small>امیریوسف فیروزی</small></div><a href="https://1819.online/" target="_blank" rel="noopener noreferrer">منبع اصلی ↗</a></article>
+  <article class="track"><time>۱۶:۳۴</time><div><b>نه می‌بخشیم، نه فراموش می‌کنیم</b><small>آن شب</small></div><a href="https://1819.online/" target="_blank" rel="noopener noreferrer">منبع اصلی ↗</a></article>
+  <article class="track"><time>۱۶:۳۹</time><div><b>صبر ایوب</b><small>جواد یساری</small></div><a href="https://1819.online/" target="_blank" rel="noopener noreferrer">منبع اصلی ↗</a></article>
+  <article class="track"><time>۱۶:۴۴</time><div><b>بپاخیزید (دی ۱۴۰۴)</b><small>مصطفی کنعانیان</small></div><a href="https://1819.online/" target="_blank" rel="noopener noreferrer">منبع اصلی ↗</a></article>
+ </section>
+ <p class="footer">ECHO1819 · صفحهٔ رادیو مستقل<br>زمان ساعت از تنظیمات دستگاه و منطقهٔ زمانی تهران نمایش داده می‌شود.</p>
+</main>
+<script>
+(function(){
+ const clock=document.getElementById("clock");
+ function update(){
+  try{clock.textContent=new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date());}
+  catch(e){clock.textContent=new Date().toLocaleTimeString("fa-IR");}
+ }
+ update();setInterval(update,1000);
+})();
+</script>
+</body>
+</html>
