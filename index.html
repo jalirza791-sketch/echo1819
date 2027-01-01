@@ -401,6 +401,10 @@ h1{text-shadow:0 0 18px #d8b87966,0 0 65px #7f8fe755}
 .radio-equalizer i{display:block;width:3px;height:10px;border-radius:4px;background:#d9bd89;opacity:.65}
 .radio-equalizer i:nth-child(2n){height:23px}.radio-equalizer i:nth-child(3n){height:16px}
 .radio-list{margin-top:13px}
+.radio-track{margin:12px 0;padding:16px;border:1px solid #46516b;border-radius:14px;background:linear-gradient(145deg,#121d30,#090f1c)}
+.radio-track h3{margin:0;color:#f2dfbd;font-size:15px}
+.radio-track audio{display:block;width:100%;margin-top:10px}
+@media(max-width:650px){.radio-category:last-child{grid-column:1/-1}}
 .radio-empty{padding:27px 15px;text-align:center;border:1px dashed #59627a;border-radius:14px;background:#090f1c99}
 .radio-empty>span{font-size:28px;color:#d9bd89}
 .radio-empty b{display:block;color:#e8d5b1;margin:4px 0}
@@ -688,6 +692,7 @@ body:after{background:linear-gradient(90deg,rgba(3,5,12,.48),rgba(3,5,12,.56)),r
   <button class="radio-category" type="button" data-radio="memorial"><span>✦</span><b>صدای جاویدنام</b><small>نام و یاد</small></button>
   <button class="radio-category" type="button" data-radio="family"><span>♡</span><b>صدای خانواده</b><small>مادر، پدر، خواهر و برادر</small></button>
   <button class="radio-category" type="button" data-radio="message"><span>♫</span><b>پیام‌های صوتی</b><small>پیام‌های یادبود</small></button>
+  <button class="radio-category" type="button" data-radio="poetry"><span>❝</span><b>شعر و صدای ماندگار</b><small>آثار گفتاری آزاد</small></button>
  </div>
  <div class="radio-player">
   <div class="radio-disc" aria-hidden="true"><span>♫</span></div>
@@ -806,10 +811,15 @@ const radioViews={
  all:["آرشیو صوتی","همه روایت‌ها در یک‌جا","فهرست کامل صداهای ثبت‌شده."],
  memorial:["صدای جاویدنام","نام و یاد","روایت‌ها و صداهای عمومی مرتبط با جاویدنامان."],
  family:["صدای خانواده","روایت خانواده‌ها","صداهای خانواده‌هایی که با انتشار عمومی موافقت کرده‌اند."],
- message:["پیام‌های صوتی","پیام یادبود","پیام‌های صوتی عمومی و مجاز برای یادمان."]
+ message:["پیام‌های صوتی","پیام یادبود","پیام‌های صوتی عمومی و مجاز برای یادمان."],
+ poetry:["شعر و صدای ماندگار","فروغ فرخزاد · دکلمه","آثار گفتاری آرشیوی که در ویکی‌مدیا کامنز با وضعیت مالکیت عمومی در ایران معرفی شده‌اند."]
 };
 // فایل‌ها فقط پس از دریافت منبع مستقیم و اطمینان از اجازهٔ انتشار به این فهرست افزوده می‌شوند.
-const radioTracks=[];
+const radioTracks=[
+ {category:"poetry",title:"تولدی دیگر — فروغ فرخزاد",src:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Poems_of_Forough_Farrokhzad_%281977%29_-_01_Another_Birth.ogg",credit:"Wikimedia Commons · مالکیت عمومی در ایران",page:"https://commons.wikimedia.org/wiki/File:Poems_of_Forough_Farrokhzad_(1977)_-_01_Another_Birth.ogg"},
+ {category:"poetry",title:"فتح باغ — فروغ فرخزاد",src:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Poems_of_Forough_Farrokhzad_%281977%29_-_02_Conquest_Of_The_Garden.ogg",credit:"Wikimedia Commons · مالکیت عمومی در ایران",page:"https://commons.wikimedia.org/wiki/File:Poems_of_Forough_Farrokhzad_(1977)_-_02_Conquest_Of_The_Garden.ogg"},
+ {category:"poetry",title:"غزل اخوان ثالث — با صدای فروغ فرخزاد",src:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Poems_of_Forough_Farrokhzad_%281977%29_-_03_Ghazal_Of_Akhavan-Sales.ogg",credit:"Wikimedia Commons · مالکیت عمومی در ایران",page:"https://commons.wikimedia.org/wiki/File:Poems_of_Forough_Farrokhzad_(1977)_-_03_Ghazal_Of_Akhavan-Sales.ogg"}
+];
 function renderRadio(category="all"){
  const view=radioViews[category]||radioViews.all;
  radioTag.textContent=view[0];
@@ -831,7 +841,9 @@ function renderRadio(category="all"){
   const heading=document.createElement("h3");heading.textContent=track.title;
   const audio=document.createElement("audio");audio.controls=true;audio.preload="none";audio.src=track.src;
   audio.style.cssText="display:block;width:100%;margin-top:10px";
-  item.append(heading,audio);radioList.appendChild(item);
+  const credit=document.createElement("p");credit.className="record-source";credit.textContent=track.credit||"منبع صوتی";
+  const source=document.createElement("a");source.href=track.page;source.target="_blank";source.rel="noopener noreferrer";source.textContent="مشاهده منبع و مجوز فایل";source.style.cssText="display:inline-block;margin-top:7px;color:#e5c98e;font-size:12px";
+  item.append(heading,audio,credit,source);radioList.appendChild(item);
  });
 }
 radioCategoryButtons.forEach(button=>{
