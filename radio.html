@@ -127,6 +127,17 @@ audio{width:100%;display:block;min-height:42px}
   <p class="subtitle" style="margin:12px 0 0;font-size:10px">این بخش محتوای اصلی را از سایت ۱۸۱۹ نمایش می‌دهد؛ فایل‌ها روی سرور ECHO1819 کپی نمی‌شوند.</p>
  </section>
 
+ <section class="panel" aria-labelledby="officialMusicTitle">
+  <div class="panel-head"><h2 id="officialMusicTitle">موسیقی منتخب؛ پخش از سرویس رسمی</h2><small>بدون کپی فایل</small></div>
+  <p class="subtitle" style="margin:0 0 14px">آثار هایده، مهستی و حمیرا از پخش‌کنندهٔ رسمی نمایش داده می‌شوند. برای شنیدن ممکن است ورود به حساب یا دسترسی منطقه‌ای لازم باشد.</p>
+  <div class="schedule" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px">
+   <article class="slot" style="display:block"><b style="margin-bottom:8px">هایده · ۴۰ ترانهٔ طلایی</b><iframe title="آلبوم هایده" src="https://open.spotify.com/embed/album/7tgHQcul498glSDhMnpRjw?utm_source=generator" width="100%" height="352" style="border:0;border-radius:12px" allow="autoplay;clipboard-write;encrypted-media;fullscreen;picture-in-picture" loading="lazy"></iframe></article>
+   <article class="slot" style="display:block"><b style="margin-bottom:8px">مهستی · فدات شم</b><iframe title="فدات شم از مهستی" src="https://open.spotify.com/embed/track/1z6VSInyJfBZKUyEzPoH57?utm_source=generator" width="100%" height="152" style="border:0;border-radius:12px" allow="autoplay;clipboard-write;encrypted-media;fullscreen;picture-in-picture" loading="lazy"></iframe></article>
+   <article class="slot" style="display:block"><b style="margin-bottom:8px">مهستی · ترس از جدایی</b><iframe title="ترس از جدایی از مهستی" src="https://open.spotify.com/embed/track/4IJMLUkJZPU8wGBgsx1ZDG?utm_source=generator" width="100%" height="152" style="border:0;border-radius:12px" allow="autoplay;clipboard-write;encrypted-media;fullscreen;picture-in-picture" loading="lazy"></iframe></article>
+   <article class="slot" style="display:block"><b style="margin-bottom:8px">حمیرا · دیگر چه خواهی</b><iframe title="دیگر چه خواهی از حمیرا" src="https://open.spotify.com/embed/track/6Xiq8bVDOnxwn2V5B0d4SR?utm_source=generator" width="100%" height="152" style="border:0;border-radius:12px" allow="autoplay;clipboard-write;encrypted-media;fullscreen;picture-in-picture" loading="lazy"></iframe></article>
+  </div>
+ </section>
+
  <section class="panel" aria-labelledby="archiveTitle">
   <div class="panel-head"><h2 id="archiveTitle">قفسه‌های شنیداری</h2><small>دسته‌بندی آرشیو</small></div>
   <div class="categories" id="categoryFilters">
@@ -272,9 +283,14 @@ audio{width:100%;display:block;min-height:42px}
   renderTracks();
  }));
  autoButton.addEventListener('click',()=>{
-  window.echoAutoPlay=true;playScheduled(true);
-  autoButton.textContent='■ توقف پخش برنامه‌دار';
-  autoButton.onclick=()=>{window.echoAutoPlay=false;audio.pause();autoButton.textContent='▶ فعال‌کردن پخش برنامهٔ زمان‌بندی‌شده';autoStatus.textContent='پخش برنامه‌دار متوقف شد.';};
+  if(window.echoAutoPlay){
+   window.echoAutoPlay=false;audio.pause();
+   autoButton.textContent='▶ فعال‌کردن پخش برنامهٔ زمان‌بندی‌شده';
+   autoStatus.textContent='پخش برنامه‌دار متوقف شد.';
+  }else{
+   window.echoAutoPlay=true;playScheduled(true);
+   autoButton.textContent='■ توقف پخش برنامه‌دار';
+  }
  });
  audio.addEventListener('ended',()=>{
   if(!window.echoAutoPlay)return;
