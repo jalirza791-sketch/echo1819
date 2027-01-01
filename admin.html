@@ -15,13 +15,13 @@ h1{text-align:center;color:#d8b879}
 .toolbar,.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0}
 button{border:0;border-radius:9px;padding:12px 16px;cursor:pointer;font-weight:bold;color:white}
 .refresh{background:#263449}
-.import{background:#176b45}
-.approve{background:#176b45}
+.import,.approve{background:#176b45}
 .reject{background:#9b6520}
 .delete{background:#8c303b}
-textarea{width:100%;min-height:190px;background:#070912;color:#fff;border:1px solid #39465d;border-radius:10px;padding:12px;direction:ltr;text-align:left}
+textarea{width:100%;min-height:220px;background:#070912;color:#fff;border:1px solid #39465d;border-radius:10px;padding:12px;direction:ltr;text-align:left;font-family:monospace}
 .info{color:#c3cada;line-height:2;overflow-wrap:anywhere}
 #message{text-align:center;color:#d8b879;padding:15px;line-height:2}
+#importMessage{color:#d8b879;line-height:2;overflow-wrap:anywhere}
 .empty{text-align:center;color:#aaa;padding:35px}
 </style>
 </head>
@@ -33,18 +33,21 @@ textarea{width:100%;min-height:190px;background:#070912;color:#fff;border:1px so
 <section class="panel">
 <h3>ورود گروهی یادمان‌ها</h3>
 <p style="color:#aaa;line-height:2">
-اطلاعات را به شکل JSON وارد کن. هر رکورد باید نام، منبع، لینک HTTPS منبع و لینک HTTPS تصویر داشته باشد. همه موارد با وضعیت انتظار ثبت می‌شوند.
+JSON معتبر وارد کن. نام، منبع و لینک HTTPS منبع الزامی هستند.
+لینک تصویر اختیاری است. هر بار حداکثر ۱۰۰ رکورد.
 </p>
+
 <textarea id="bulkData" placeholder='[
   {
     "name": "نام کامل",
-    "description": "توضیحات مستند",
-    "event_date": "تاریخ",
+    "description": "توضیحات",
+    "event_date": "2026-01-08",
     "source": "نام منبع",
     "source_url": "https://example.com/source",
-    "image_url": "https://example.com/photo.jpg"
+    "image_url": ""
   }
 ]'></textarea>
+
 <div class="actions">
 <button class="import" onclick="importRecords()">ثبت در انتظار تأیید</button>
 </div>
@@ -74,26 +77,34 @@ async function loadItems(){
  itemsBox.innerHTML="";
  message.textContent="در حال دریافت اطلاعات...";
  count.textContent="";
+
  try{
   const response=await fetch("/api/admin?v="+Date.now(),{
-   credentials:"same-origin",cache:"no-store"
+   credentials:"same-origin",
+   cache:"no-store"
   });
+
   const data=await response.json();
+
   if(response.status===401){
    message.textContent="ابتدا وارد حساب مدیر شوید.";
    return;
   }
+
   if(!response.ok)throw new Error(data.error||"خطای سرور");
+
   if(!data||!Array.isArray(data.memorials))
    throw new Error("ساختار پاسخ API معتبر نیست.");
 
   const records=data.memorials;
   count.textContent="تعداد در انتظار: "+records.length;
   message.textContent="";
+
   if(!records.length){
    itemsBox.innerHTML='<div class="empty">یادمان در انتظاری وجود ندارد.</div>';
    return;
   }
+
   itemsBox.innerHTML=records.map(item=>`
    <article class="item">
     <h3>${safe(item.name)}</h3>
@@ -112,61 +123,151 @@ async function loadItems(){
     </div>
    </article>
   `).join("");
- }catch(error){message.textContent=error.message;}
+
+ }catch(error){
+  message.textContent=error.message;
+ }
 }
 
 async function importRecords(){
  const output=document.getElementById("importMessage");
+ const raw=document.getElementById("bulkData").value.trim();
+
  try{
-  const records=JSON.parse(document.getElementById("bulkData").value);
-  if(!Array.isArray(records)||!records.length)
-   throw new Error("فهرست JSON معتبر نیست.");
+  if(!raw)throw new Error("ابتدا اطلاعات را وارد کن.");
+
+  // حذف علامت BOM و حصار کد Markdown
+  let cleaned=raw.replace(/^\uFEFF/,"");
+  cleaned=cleaned.replace(/^```(?:json)?\s*/i,"");
+  cleaned=cleaned.replace(/\s*```$/,"").trim();
+
+  let parsed;
+
+  try{
+   parsed=JSON.parse(cleaned);
+  }catch(error){
+   const match=error.message.match(/position\s+(\d+)/i);
+   if(match){
+    const position=Number(match[1]);
+    const before=cleaned.slice(0,position);
+    const line=before.split("\n").length;
+    const column=position-before.lastIndexOf("\n");
+    throw new Error(
+     "JSON اشتباه است؛ خط "+line+"، ستون "+column+" | "+error.message
+    );
+   }
+   throw new Error("JSON نامعتبر است: "+error.message);
+  }
+
+  // پذیرش هر دو قالب آرایه و records
+  const records=Array.isArray(parsed)
+   ? parsed
+   : parsed && Array.isArray(parsed.records)
+     ? parsed.records
+     : null;
+
+  if(!records||!records.length)
+   throw new Error("فهرست باید آرایه یا دارای کلید records باشد.");
+
   if(records.length>100)
    throw new Error("حداکثر ۱۰۰ رکورد مجاز است.");
+
+  for(let i=0;i<records.length;i++){
+   const item=records[i];
+
+   if(!item||typeof item!=="object"||Array.isArray(item))
+    throw new Error("ساختار رکورد شماره "+(i+1)+" اشتباه است.");
+
+   if(typeof item.name!=="string"||!item.name.trim())
+    throw new Error("نام رکورد شماره "+(i+1)+" خالی است.");
+
+   if(typeof item.source!=="string"||!item.source.trim())
+    throw new Error("منبع رکورد شماره "+(i+1)+" خالی است.");
+
+   if(typeof item.source_url!=="string"||!item.source_url.trim())
+    throw new Error("لینک منبع رکورد شماره "+(i+1)+" خالی است.");
+
+   try{
+    if(new URL(item.source_url).protocol!=="https:")
+     throw new Error();
+   }catch{
+    throw new Error("لینک منبع رکورد "+(i+1)+" باید HTTPS باشد.");
+   }
+
+   if(item.image_url){
+    try{
+     if(new URL(item.image_url).protocol!=="https:")
+      throw new Error();
+    }catch{
+     throw new Error("لینک تصویر رکورد "+(i+1)+" معتبر نیست.");
+    }
+   }
+  }
 
   if(!confirm(records.length+" رکورد وارد صف انتظار شود؟"))return;
 
   output.textContent="در حال ثبت...";
+
   const response=await fetch("/api/admin/import",{
    method:"POST",
    credentials:"same-origin",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({records})
   });
+
   const data=await response.json();
+
   if(!response.ok||!data.success)
    throw new Error(data.error||"ثبت ناموفق بود.");
 
-  output.textContent="ثبت شد: "+data.inserted+" | تکراری یا نامعتبر: "+data.skipped;
+  output.textContent=
+   "ثبت شد: "+data.inserted+
+   " | تکراری یا نامعتبر: "+data.skipped;
+
   document.getElementById("bulkData").value="";
   await loadItems();
- }catch(error){output.textContent=error.message;}
+
+ }catch(error){
+  output.textContent=error.message;
+ }
 }
 
 async function changeStatus(id,action){
  if(!confirm(action==="approve"?"این یادمان تأیید شود؟":"این یادمان رد شود؟"))return;
+
  try{
   const response=await fetch("/api/memorials/"+id,{
-   method:"POST",credentials:"same-origin",
+   method:"POST",
+   credentials:"same-origin",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({action})
   });
+
   const data=await response.json();
   if(!response.ok)throw new Error(data.error||"عملیات ناموفق بود");
+
   await loadItems();
- }catch(error){message.textContent=error.message;}
+ }catch(error){
+  message.textContent=error.message;
+ }
 }
 
 async function removeItem(id){
  if(!confirm("این یادمان برای همیشه حذف شود؟"))return;
+
  try{
   const response=await fetch("/api/memorials/"+id,{
-   method:"DELETE",credentials:"same-origin"
+   method:"DELETE",
+   credentials:"same-origin"
   });
+
   const data=await response.json();
   if(!response.ok)throw new Error(data.error||"حذف ناموفق بود");
+
   await loadItems();
- }catch(error){message.textContent=error.message;}
+ }catch(error){
+  message.textContent=error.message;
+ }
 }
 
 loadItems();
