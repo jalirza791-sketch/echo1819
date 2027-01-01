@@ -568,6 +568,12 @@ footer{background:linear-gradient(180deg,transparent,#080c17aa);letter-spacing:.
   .record:hover { transform: none; }
 }
 </style>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ECHO1819">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="./icon.svg">
 </head>
 
 <body>
@@ -1342,5 +1348,12 @@ loadMemorials();
 </script>
 
 <div class="visual-credit">تصاویر تاریخی و مستند: <a href="https://commons.wikimedia.org/wiki/File:Reza_shah_uniform.jpg" target="_blank" rel="noopener">رضاشاه</a> · <a href="https://commons.wikimedia.org/wiki/File:Shah_Mohammad_Reza_Pahlavi,_1973.jpg" target="_blank" rel="noopener">محمدرضاشاه</a> · تصاویر رویدادهای ۱۳۹۸، ۱۴۰۱ و ۱۴۰۴ از <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (مجوزهای CC BY / CC BY-SA).</div>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
