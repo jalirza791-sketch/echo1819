@@ -2,7 +2,7 @@ async function isAdmin(request, env) {
   try {
     if (!env.SESSION_SECRET) return false;
     const cookie = request.headers.get("Cookie") || "";
-    const match = cookie.match(/(?:^|;\\s*)echo_admin=([^;]+)/);
+    const match = cookie.match(/(?:^|;\s*)echo_admin=([^;]+)/);
     if (!match) return false;
     const [expiresText, signatureText] = match[1].split(".");
     const expires = Number(expiresText);
