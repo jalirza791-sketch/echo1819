@@ -1020,6 +1020,24 @@ const radioViews={
 const radioTracks=[
  {category:"sources",type:"embed",title:"فیلم آرشیوی ایران اینترنشنال — روایت‌ها و صداها",credit:"منبع: Iran International. این یک فیلم آرشیوی واحد است، نه فایل‌های صوتی جداگانه برای هر فرد. برای شنیدن، پخش‌کننده را همین‌جا اجرا کن.",src:"https://player.vimeo.com/video/1134624737?app_id=58479&autopause=0&badge=0&h=b2cfb9bfc7&player_id=0",page:"https://content.iranintl.com/en/mahsabird/index.html"}
 ];
+async function loadRadioPlaylist(){
+ try{
+  const response=await fetch("./playlist.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("playlist unavailable");
+  const data=await response.json();
+  const tracks=Array.isArray(data.tracks)?data.tracks:[];
+  tracks.forEach(track=>{
+   if(!track||typeof track.title!=="string"||typeof track.src!=="string")return;
+   const isLocal=track.src.startsWith("./audio/");
+   const isWikimedia=track.src.startsWith("https://upload.wikimedia.org/")&&/\\.(ogg|oga|mp3)(\\?|$)/i.test(track.src);
+   if(!isLocal&&!isWikimedia)return;
+   radioTracks.push({category:track.category==="memorial"?"memorial":(track.category||"sources"),type:"audio",title:track.title,credit:track.artist||"آرشیو صوتی ECHO1819",src:track.src,page:track.source||""});
+  });
+ }catch(error){
+  radioDescription.textContent="فهرست آرشیو بارگذاری نشد؛ لطفاً اتصال اینترنت را بررسی کن.";
+ }
+ renderRadio(document.querySelector(".radio-category.active")?.dataset.radio||"all");
+}
 function renderRadio(category="all"){
  const view=radioViews[category]||radioViews.all;
  radioTag.textContent=view[0];
@@ -1040,18 +1058,25 @@ function renderRadio(category="all"){
   const item=document.createElement("article");item.className="radio-track";
   const heading=document.createElement("h3");heading.textContent=track.title;
   const credit=document.createElement("p");credit.className="record-source";credit.textContent=track.credit||"منبع صوتی";
-  const source=document.createElement("a");source.href=track.page;source.target="_blank";source.rel="noopener noreferrer";
-  source.textContent=track.type==="source"?"شنیدن / دیدن در منبع اصلی":"بازکردن صفحهٔ آرشیو اصلی";
-  source.style.cssText="display:inline-block;margin-top:9px;padding:8px 13px;border:1px solid #8e7548;border-radius:10px;color:#e5c98e;font-size:12px;text-decoration:none";
   item.append(heading,credit);
-  if(track.type==="embed"){
+  if(track.type==="audio"){
+   const player=document.createElement("audio");player.controls=true;player.preload="none";player.src=track.src;
+   player.style.cssText="display:block;width:100%;margin-top:12px";
+   item.appendChild(player);
+  }else if(track.type==="embed"){
    const frame=document.createElement("iframe");frame.src=track.src;frame.title=track.title;
    frame.loading="lazy";frame.allow="autoplay; fullscreen; picture-in-picture";frame.allowFullscreen=true;
    frame.referrerPolicy="strict-origin-when-cross-origin";
    frame.style.cssText="display:block;width:100%;aspect-ratio:16/9;margin-top:12px;border:0;border-radius:12px;background:#050914";
    item.appendChild(frame);
   }
-  item.appendChild(source);radioList.appendChild(item);
+  if(track.page){
+   const source=document.createElement("a");source.href=track.page;source.target="_blank";source.rel="noopener noreferrer";
+   source.textContent=track.type==="source"?"شنیدن / دیدن در منبع اصلی":"مشاهدهٔ منبع";
+   source.style.cssText="display:inline-block;margin-top:9px;padding:8px 13px;border:1px solid #8e7548;border-radius:10px;color:#e5c98e;font-size:12px;text-decoration:none";
+   item.appendChild(source);
+  }
+  radioList.appendChild(item);
  });
 }
 radioCategoryButtons.forEach(button=>{
