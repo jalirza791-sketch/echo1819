@@ -1227,7 +1227,9 @@ function renderRecords(){
  }
  filtered.forEach(item=>{
   const card=document.createElement("a");card.className="record";
-  card.href="record.html?id="+encodeURIComponent(item.id);
+  const curated=String(item.id).startsWith("cur-");
+  card.href=curated?"#"+encodeURIComponent(item.id):"record.html?id="+encodeURIComponent(item.id);
+  if(curated)card.addEventListener("click",event=>{event.preventDefault();showMemorial(item);});
   card.setAttribute("aria-label","مشاهده پرونده "+(item.name||"بدون نام"));
   const imageURL=safeImageURL(item.image_url);
   if(imageURL){
