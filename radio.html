@@ -271,9 +271,17 @@ audio{width:100%;display:block;min-height:42px}
   $('trackTitle').textContent=track.title;
   $('trackArtist').textContent=track.artist||'آرشیو ECHO1819';
   $('playerEmpty').hidden=true;audio.hidden=false;
-  if(audio.src!==new URL(track.src,location.href).href)audio.src=track.src;
-  if(shouldPlay)audio.play().catch(()=>{autoStatus.textContent='مرورگر اجازهٔ پخش نداد؛ دکمهٔ پخش خود پخش‌کننده را لمس کن.';});
+  if(audio.src!==new URL(track.src,location.href).href){audio.src=track.src;audio.load();}
+  if(shouldPlay)audio.play().catch(()=>{
+   autoStatus.textContent='مرورگر پخش را شروع نکرد؛ دکمهٔ پخشِ خودِ نوار صوتی را لمس کن.';
+  });
  }
+ audio.addEventListener('error',()=>{
+  const failed=$('trackTitle').textContent;
+  window.echoAutoPlay=false;
+  autoButton.textContent='▶ تلاش دوباره برای پخش برنامه';
+  autoStatus.textContent='فایل صوتی «'+failed+'» از منبع بارگذاری نشد. اتصال را بررسی کن یا از پیوند «مشاهدهٔ منبع و مجوز» در فهرست استفاده کن.';
+ });
  function playScheduled(first){
   const scheduled=tracksForSchedule();
   if(!scheduled.length){
