@@ -833,7 +833,7 @@ function renderRadio(category="all"){
  radioTitle.textContent=view[1];
  radioDescription.textContent=view[2];
  radioList.replaceChildren();
- const tracks=radioTracks.filter(track=>category==="all"||track.category===category);
+ const tracks=radioTracks.filter(track=>category==="all"||(category==="sources"?track.type==="source":track.category===category));
  if(!tracks.length){
   const empty=document.createElement("div");
   empty.className="radio-empty";
