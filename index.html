@@ -477,6 +477,14 @@ header{
 @media(prefers-reduced-motion:reduce){body:before{animation:none}}
 
 
+/* گالری چهره‌ها و نام‌ها در کهکشان */
+.galaxy-portraits{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:14px 0}
+.galaxy-portrait{display:flex;flex-direction:column;gap:6px;padding:7px;border:1px solid #465574;border-radius:13px;background:#0b1322;color:#f2dfbd;text-align:center;font:inherit;cursor:pointer;min-width:0}
+.galaxy-portrait img{width:100%;height:112px;object-fit:cover;border-radius:9px;background:#172238}
+.galaxy-portrait span{font-size:11px;line-height:1.6}
+.galaxy-names{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.galaxy-name{border:1px solid #465574;background:#101a2b;color:#e9d6b2;border-radius:999px;padding:6px 10px;font-size:11px;cursor:pointer}
+.galaxy-name:hover,.galaxy-name:focus-visible,.galaxy-portrait:focus-visible{outline:2px solid #dfc18a;outline-offset:2px}
 /* کارت‌های حرفه‌ای دیوار یادمان */
 .records{align-items:stretch;gap:17px}
 .record{
@@ -656,6 +664,8 @@ body:before{
    چرخش با لمس یا ماوس · زوم با دو انگشت یا دکمه‌ها · لمس ستاره برای جزئیات
   </div>
  </div>
+ <div class="galaxy-portraits" id="galaxyPortraits" aria-label="چهره‌های ثبت‌شده در کهکشان یادمان"></div>
+ <div class="galaxy-names" id="galaxyNames" aria-label="نام‌های ثبت‌شده در کهکشان یادمان"></div>
 </section>
 
 <section class="section">
@@ -1450,6 +1460,25 @@ function finishGalaxyPointer(e){
 canvas.addEventListener("pointerup",finishGalaxyPointer);
 canvas.addEventListener("pointercancel",e=>{pointers.delete(e.pointerId);if(pointers.size===0){startPoint=null;lastPinch=0;}});
 const eventFilter=document.getElementById("eventFilter");
+function renderGalaxyMemorials(){
+ const portraits=document.getElementById("galaxyPortraits"),names=document.getElementById("galaxyNames");
+ if(!portraits||!names)return;
+ portraits.replaceChildren();names.replaceChildren();
+ const withPhotos=memorials.filter(item=>safeImageURL(item.image_url));
+ withPhotos.forEach(item=>{
+  const button=document.createElement("button");button.type="button";button.className="galaxy-portrait";
+  const img=document.createElement("img");img.src=safeImageURL(item.image_url);img.alt="پرترهٔ "+(item.name||"یادمان");
+  img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";img.addEventListener("error",()=>button.remove());
+  const label=document.createElement("span");label.textContent=item.name||"بدون نام";
+  button.append(img,label);button.addEventListener("click",()=>showMemorial(item));portraits.appendChild(button);
+ });
+ memorials.forEach(item=>{
+  const button=document.createElement("button");button.type="button";button.className="galaxy-name";
+  button.textContent=item.name||"بدون نام";button.addEventListener("click",()=>showMemorial(item));names.appendChild(button);
+ });
+ if(!withPhotos.length){const note=document.createElement("p");note.className="note";note.textContent="برای این پرونده‌ها هنوز تصویر پرترهٔ قابل‌تأیید ثبت نشده است.";portraits.appendChild(note);}
+}
+
 function renderRecords(){
  const term=query.value.trim().toLocaleLowerCase("fa");
  const period=eventFilter?eventFilter.value:"";
@@ -1516,6 +1545,7 @@ async function loadMemorials(){
   count.textContent=memorials.length+" پرونده منتشرشده";
 
   renderRecords();
+  renderGalaxyMemorials();
   refreshGalaxy();
 
  }catch(error){
@@ -1523,6 +1553,7 @@ async function loadMemorials(){
   count.textContent=memorials.length+" پروندهٔ مستند اولیه";
 
   renderRecords();
+  renderGalaxyMemorials();
   refreshGalaxy();
  }
 }
