@@ -1,6 +1,8 @@
 
 async function isAdmin(request, env) {
   try {
+    if (!env.SESSION_SECRET) return false;
+
     const cookie = request.headers.get("Cookie") || "";
     const match = cookie.match(/(?:^|;\s*)echo_admin=([^;]+)/);
     if (!match) return false;
@@ -38,6 +40,15 @@ async function isAdmin(request, env) {
   }
 }
 
+function validHttpsUrl(value) {
+  if (typeof value !== "string") return false;
+
+  const url = value.trim();
+
+  return /^https:\/\/[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::[0-9]{1,5})?(?:[/?#][^\s]*)?$/i.test(url)
+    && !url.includes("..");
+}
+
 export async function onRequestPost({ request, env }) {
   try {
     if (!env.SESSION_SECRET || !env.DB) {
@@ -54,9 +65,18 @@ export async function onRequestPost({ request, env }) {
       }, { status: 401 });
     }
 
-    const data = await request.json();
+    let data;
 
-    if (!Array.isArray(data.records) ||
+    try {
+      data = await request.json();
+    } catch {
+      return Response.json({
+        success: false,
+        error: "ساختار JSON درخواست معتبر نیست"
+      }, { status: 400 });
+    }
+
+    if (!data || !Array.isArray(data.records) ||
         data.records.length === 0 ||
         data.records.length > 100) {
       return Response.json({
@@ -69,6 +89,11 @@ export async function onRequestPost({ request, env }) {
     let skipped = 0;
 
     for (const item of data.records) {
+      if (!item || typeof item !== "object" || Array.isArray(item)) {
+        skipped++;
+        continue;
+      }
+
       const name = typeof item.name === "string"
         ? item.name.trim() : "";
 
@@ -90,23 +115,18 @@ export async function onRequestPost({ request, env }) {
       if (!name || !source || !sourceUrl ||
           name.length > 200 ||
           description.length > 5000 ||
-          source.length > 200) {
+          source.length > 200 ||
+          eventDate.length > 30) {
         skipped++;
         continue;
       }
 
-      try {
-        if (new URL(sourceUrl).protocol !== "https:") {
-          skipped++;
-          continue;
-        }
+      if (!validHttpsUrl(sourceUrl)) {
+        skipped++;
+        continue;
+      }
 
-        if (imageUrl &&
-            new URL(imageUrl).protocol !== "https:") {
-          skipped++;
-          continue;
-        }
-      } catch {
+      if (imageUrl && !validHttpsUrl(imageUrl)) {
         skipped++;
         continue;
       }
@@ -151,7 +171,8 @@ export async function onRequestPost({ request, env }) {
   } catch (error) {
     return Response.json({
       success: false,
-      error: "خطا در ثبت اطلاعات"
+      error: "خطای ثبت اطلاعات: " +
+        (error && error.message ? error.message : "خطای ناشناخته")
     }, { status: 500 });
   }
 }
