@@ -46,6 +46,8 @@ audio{width:100%;display:block;min-height:42px}
 .category .ico{font-size:22px;color:var(--gold)}
 .category b{font-size:12px}
 .category small{font-size:10px;color:var(--muted)}
+.category.active{border-color:var(--gold);background:#25263a;box-shadow:inset 0 0 0 1px #dfc18a33}
+.category{cursor:pointer;color:var(--paper);font-family:inherit;text-align:right}
 .schedule{display:grid;gap:9px}
 .slot{display:grid;grid-template-columns:75px 1fr auto;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#0d1423}
 .slot time{color:var(--gold);font-size:12px;font-variant-numeric:tabular-nums}
@@ -87,6 +89,8 @@ audio{width:100%;display:block;min-height:42px}
   <div class="player-wrap" id="playerWrap">
    <div class="empty" id="playerEmpty"><strong>آرشیو آمادهٔ پخش است.</strong><br>هنوز فایل صوتیِ دارای مجوز به فهرست سایت اضافه نشده؛ به همین دلیل پخش زنده یا آهنگ ساختگی نمایش داده نمی‌شود.</div>
    <audio id="audio" controls preload="none" hidden></audio>
+   <button id="autoStart" class="share" type="button" style="width:100%;margin-top:12px">▶ فعال‌کردن پخش برنامهٔ زمان‌بندی‌شده</button>
+   <p id="autoStatus" class="subtitle" role="status" style="font-size:10px;margin:8px 0 0">با لمس این دکمه، برنامهٔ همین ساعت پخش می‌شود و قطعه‌ها پس از پایان به‌صورت خودکار ادامه پیدا می‌کنند.</p>
    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px">
     <label for="sleepTimer" style="font-size:11px;color:#c9b58f">خاموشی زمان‌دار برای پخش آرشیو ECHO</label>
     <select id="sleepTimer" style="background:#0a1120;border:1px solid #46516b;border-radius:10px;padding:9px 12px;color:#f2dfbd;font:inherit;font-size:12px">
@@ -125,27 +129,29 @@ audio{width:100%;display:block;min-height:42px}
 
  <section class="panel" aria-labelledby="archiveTitle">
   <div class="panel-head"><h2 id="archiveTitle">قفسه‌های شنیداری</h2><small>دسته‌بندی آرشیو</small></div>
-  <div class="categories">
-   <div class="category"><span class="ico">♫</span><b>موسیقی ایرانی</b><small>آثار دارای مجوز</small></div>
-   <div class="category"><span class="ico">◉</span><b>صدای روایت‌ها</b><small>با رضایت صاحبان صدا</small></div>
-   <div class="category"><span class="ico">⌁</span><b>گفتار و تاریخ</b><small>اسناد شنیداری</small></div>
-   <div class="category"><span class="ico">✧</span><b>یادمان خانواده‌ها</b><small>روایت‌های ثبت‌شده</small></div>
+  <div class="categories" id="categoryFilters">
+   <button class="category active" type="button" data-filter="all"><span class="ico">◉</span><b>همهٔ صداها</b><small>آرشیو کامل</small></button>
+   <button class="category" type="button" data-filter="music"><span class="ico">♫</span><b>موسیقی</b><small>آثار دارای مجوز</small></button>
+   <button class="category" type="button" data-filter="history"><span class="ico">⌁</span><b>سخنرانی و تاریخ</b><small>اسناد شنیداری</small></button>
+   <button class="category" type="button" data-filter="memorial"><span class="ico">✧</span><b>یادمان و سرودها</b><small>آثار آرشیوی</small></button>
   </div>
   <div class="schedule" id="trackList" style="margin-top:14px">
-   <div class="empty">فهرست فایل‌ها هنوز خالی است. پس از افزودن فایل‌های مجاز به <strong>playlist.json</strong>، آثار اینجا نمایش داده می‌شوند.</div>
+   <div class="empty">در حال دریافت آرشیو شنیداری…</div>
   </div>
+  <p class="subtitle" style="font-size:10px;margin-top:12px">این بخش شامل آثار آرشیوی دارای مجوز است؛ سرود یادبود، صدای شخصیِ خودِ جان‌باختگان یا روایت خانواده‌ها محسوب نمی‌شود.</p>
  </section>
 
  <section class="panel" aria-labelledby="scheduleTitle">
   <div class="panel-head"><h2 id="scheduleTitle">جدول برنامهٔ روزانه</h2><small>زمان تهران · قابل تنظیم</small></div>
   <div class="schedule" id="schedule">
-   <article class="slot" data-hour="8"><time>۰۸:۰۰</time><div><b>آغاز روز</b><small>موسیقی و پیام‌های آرشیوی</small></div><span class="label">برنامهٔ پیشنهادی</span></article>
-   <article class="slot" data-hour="12"><time>۱۲:۰۰</time><div><b>روایت و تاریخ</b><small>گفتارها و اسناد شنیداری</small></div><span class="label">برنامهٔ پیشنهادی</span></article>
-   <article class="slot" data-hour="16"><time>۱۶:۰۰</time><div><b>موسیقی خاطره‌ها</b><small>آثار ایرانیِ دارای مجوز</small></div><span class="label">برنامهٔ پیشنهادی</span></article>
-   <article class="slot" data-hour="20"><time>۲۰:۰۰</time><div><b>چراغ یادمان</b><small>روایت‌های ثبت‌شده با رضایت خانواده‌ها</small></div><span class="label">برنامهٔ پیشنهادی</span></article>
-   <article class="slot" data-hour="23"><time>۲۳:۰۰</time><div><b>آوای شب</b><small>آرشیو آرام شبانه</small></div><span class="label">برنامهٔ پیشنهادی</span></article>
+   <article class="slot" data-start="0" data-end="6" data-category="memorial"><time>۰۰–۰۶</time><div><b>شب‌های یاد و خاطره</b><small>سرودها و آثار آرشیوی یادبود</small></div><span class="label">برنامهٔ شب</span></article>
+   <article class="slot" data-start="6" data-end="10" data-category="music"><time>۰۶–۱۰</time><div><b>صبح آرام</b><small>موسیقی ایرانی و اجرای سنتی</small></div><span class="label">موسیقی</span></article>
+   <article class="slot" data-start="10" data-end="14" data-category="history"><time>۱۰–۱۴</time><div><b>صدای تاریخ</b><small>سخنرانی‌ها و اسناد رادیویی تاریخی</small></div><span class="label">تاریخ</span></article>
+   <article class="slot" data-start="14" data-end="18" data-category="music"><time>۱۴–۱۸</time><div><b>موسیقی خاطره‌ها</b><small>قطعات آرشیوی و موسیقی ایرانی</small></div><span class="label">موسیقی</span></article>
+   <article class="slot" data-start="18" data-end="21" data-category="history"><time>۱۸–۲۱</time><div><b>روایت تاریخ</b><small>گفتارها و پیام‌های تاریخی</small></div><span class="label">تاریخ</span></article>
+   <article class="slot" data-start="21" data-end="24" data-category="memorial"><time>۲۱–۲۴</time><div><b>چراغ یادمان</b><small>سرودها و آثار آرشیوی یادبود</small></div><span class="label">یادمان</span></article>
   </div>
-  <p class="subtitle" style="margin:14px 0 0;font-size:11px">این جدول فعلاً راهنمای برنامه‌ریزی است و پخش خودکار زمان‌بندی‌شده را ادعا نمی‌کند.</p>
+  <p id="scheduleNow" class="subtitle" role="status" style="margin:14px 0 0;font-size:11px">برنامه بر اساس ساعت تهران تنظیم می‌شود.</p>
  </section>
 
  <section class="panel" aria-labelledby="shareTitle">
@@ -169,12 +175,18 @@ audio{width:100%;display:block;min-height:42px}
   const now=new Date();
   $('clock').textContent=fmt.format(now);
   $('date').textContent=dateFmt.format(now)+' · به وقت تهران';
-  let hour=Number(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tehran',hour:'2-digit',hourCycle:'h23'}).format(now));
-  const slots=[...document.querySelectorAll('.slot')];
-  let current=-1;
-  slots.forEach((slot,i)=>{slot.classList.remove('current');if(Number(slot.dataset.hour)<=hour)current=i;});
-  if(current<0)current=slots.length-1;
-  if(slots[current])slots[current].classList.add('current');
+  const hour=Number(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tehran',hour:'2-digit',hourCycle:'h23'}).format(now));
+  const minute=Number(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tehran',minute:'2-digit'}).format(now));
+  const activeSlot=[...document.querySelectorAll('#schedule .slot')].find(slot=>hour>=Number(slot.dataset.start)&&hour<Number(slot.dataset.end));
+  document.querySelectorAll('#schedule .slot').forEach(slot=>slot.classList.toggle('current',slot===activeSlot));
+  if(activeSlot){
+   const label=activeSlot.querySelector('b').textContent;
+   $('scheduleNow').textContent='اکنون در برنامهٔ تهران: '+label+' · '+fmt.format(now);
+   if(window.echoActiveCategory!==activeSlot.dataset.category){
+    window.echoActiveCategory=activeSlot.dataset.category;
+    if(window.echoAutoPlay&&window.echoSelectForSchedule)window.echoSelectForSchedule(true);
+   }
+  }
  }
  tick();setInterval(tick,1000);
 
@@ -208,27 +220,76 @@ audio{width:100%;display:block;min-height:42px}
   },minutes*60*1000);
  });
  
- // Only play audio entries explicitly added to playlist.json.
- fetch('./playlist.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('playlist unavailable');return r.json();}).then(data=>{
-  const tracks=Array.isArray(data.tracks)?data.tracks:[];
-  if(!tracks.length)return;
-  $('trackList').replaceChildren();
-  tracks.forEach(track=>{
-      if(!track||typeof track.title!=='string'||typeof track.src!=='string'||!( /^\.\//.test(track.src) || (track.src.startsWith('https://upload.wikimedia.org/') && track.src.endsWith('.ogg')) ))return;
+ // زمان‌بندی رادیو بر پایهٔ ساعت تهران؛ شروع صدا با اجازهٔ شنونده انجام می‌شود.
+ const audio=$('audio'),list=$('trackList'),autoButton=$('autoStart'),autoStatus=$('autoStatus');
+ let allTracks=[],visibleTracks=[],activeFilter='all',activeIndex=0;
+ window.echoAutoPlay=false;
+ function currentCategory(){
+  const hour=Number(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tehran',hour:'2-digit',hourCycle:'h23'}).format(new Date()));
+  return hour<6||hour>=21?'memorial':hour<10?'music':hour<14?'history':hour<18?'music':'history';
+ }
+ function tracksForSchedule(){
+  const category=currentCategory();
+  return allTracks.filter(track=>track.category===category);
+ }
+ function setCurrentTrack(track,shouldPlay){
+  if(!track)return;
+  $('trackTitle').textContent=track.title;
+  $('trackArtist').textContent=track.artist||'آرشیو ECHO1819';
+  $('playerEmpty').hidden=true;audio.hidden=false;
+  if(audio.src!==new URL(track.src,location.href).href)audio.src=track.src;
+  if(shouldPlay)audio.play().catch(()=>{autoStatus.textContent='مرورگر اجازهٔ پخش نداد؛ دکمهٔ پخش خود پخش‌کننده را لمس کن.';});
+ }
+ function playScheduled(first){
+  const scheduled=tracksForSchedule();
+  if(!scheduled.length){
+   autoStatus.textContent='برای برنامهٔ این ساعت هنوز فایل مجاز ثبت نشده است؛ از قفسه‌ها یک فایل انتخاب کن.';
+   return;
+  }
+  const track=scheduled[0];activeIndex=0;setCurrentTrack(track,true);
+  autoStatus.textContent='پخش برنامهٔ این ساعت فعال است: '+track.title+' · ادامهٔ پخش خودکار روشن است.';
+ }
+ window.echoSelectForSchedule=playScheduled;
+ function renderTracks(){
+  const filtered=activeFilter==='all'?allTracks:allTracks.filter(t=>t.category===activeFilter);
+  visibleTracks=filtered;list.replaceChildren();
+  if(!filtered.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='برای این دسته هنوز فایلی ثبت نشده است.';list.append(empty);return;}
+  filtered.forEach((track,index)=>{
    const row=document.createElement('article');row.className='slot';
    const time=document.createElement('time');time.textContent='♫';
-   const copy=document.createElement('div');const title=document.createElement('b');title.textContent=track.title;
-   const artist=document.createElement('small');artist.textContent=typeof track.artist==='string'?track.artist:'آرشیو ECHO1819';
-   copy.append(title,artist);
+   const details=document.createElement('div');
+   const title=document.createElement('b');title.textContent=track.title;
+   const artist=document.createElement('small');artist.textContent=track.artist||'آرشیو ECHO1819';
+   details.append(title,artist);
    const play=document.createElement('button');play.type='button';play.className='share';play.textContent='پخش';
-   play.addEventListener('click',()=>{
-    $('audio').src=track.src;$('audio').hidden=false;$('playerEmpty').hidden=true;
-    $('trackTitle').textContent=track.title;$('trackArtist').textContent=artist.textContent;
-    $('audio').play().catch(()=>{$('shareStatus').textContent='برای شروع پخش، دکمهٔ پخش‌کننده را لمس کن.';});
-   });
-   row.append(time,copy,play);$('trackList').append(row);
+   play.addEventListener('click',()=>{activeIndex=index;setCurrentTrack(track,true);autoStatus.textContent='در حال پخش: '+track.title;});
+   row.append(time,details,play);list.append(row);
   });
- }).catch(()=>{});
+ }
+ document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
+  activeFilter=button.dataset.filter;
+  document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===button));
+  renderTracks();
+ }));
+ autoButton.addEventListener('click',()=>{
+  window.echoAutoPlay=true;playScheduled(true);
+  autoButton.textContent='■ توقف پخش برنامه‌دار';
+  autoButton.onclick=()=>{window.echoAutoPlay=false;audio.pause();autoButton.textContent='▶ فعال‌کردن پخش برنامهٔ زمان‌بندی‌شده';autoStatus.textContent='پخش برنامه‌دار متوقف شد.';};
+ });
+ audio.addEventListener('ended',()=>{
+  if(!window.echoAutoPlay)return;
+  const scheduled=tracksForSchedule();
+  if(!scheduled.length){autoStatus.textContent='این بخش از جدول برنامه فایل دیگری ندارد.';return;}
+  activeIndex=(activeIndex+1)%scheduled.length;
+  setCurrentTrack(scheduled[activeIndex],true);
+ });
+ fetch('./playlist.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('playlist unavailable');return r.json();}).then(data=>{
+  allTracks=(Array.isArray(data.tracks)?data.tracks:[]).filter(track=>track&&typeof track.title==='string'&&typeof track.src==='string'&&(/^\.\//.test(track.src)||(track.src.startsWith('https://upload.wikimedia.org/')&&/\.(ogg|oga)$/.test(track.src))));
+  renderTracks();
+  const scheduled=tracksForSchedule();
+  if(scheduled.length){$('trackTitle').textContent=scheduled[0].title;$('trackArtist').textContent=scheduled[0].artist||'برنامهٔ زمان‌بندی‌شده';}
+ }).catch(()=>{list.innerHTML='<div class="empty">فهرست پخش بارگذاری نشد؛ اتصال اینترنت را بررسی کن.</div>';});
+
 })();
 </script>
 </body>
