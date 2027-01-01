@@ -1,5 +1,27 @@
 {
   "version": 1,
-  "description": "فهرست صوتی ECHO1819؛ فقط فایل‌های متعلق به شما یا دارای اجازه انتشار را اضافه کنید.",
-  "tracks": []
+  "description": "آرشیو شنیداری ECHO1819؛ فایل‌های عمومی یا دارای مجوز با ذکر منبع. این فایل‌ها فعلاً از میزبان اصلی پخش می‌شوند و روی مخزن ECHO1819 ذخیره نشده‌اند.",
+  "tracks": [
+    {
+      "title": "ای ایران – اجرای سنتور",
+      "artist": "Ruhollah Khaleghi · مجوز CC BY-SA 4.0 · Wikimedia Commons / Iran-persian",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/8/87/Ey_Iran_%28santoor%29_by_Ruhollah_Khaleghi.ogg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ey_Iran_(santoor)_by_Ruhollah_Khaleghi.ogg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "پیام رادیویی محمد مصدق – ۳۰ خرداد ۱۳۳۰",
+      "artist": "محمد مصدق · مالکیت عمومی در ایران طبق صفحهٔ منبع · Wikimedia Commons",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Mohammad_Mosaddegh%27s_speech%2C_21_June_1951.ogg",
+      "source": "https://commons.wikimedia.org/wiki/File:Mohammad_Mosaddegh%27s_speech,_21_June_1951.ogg",
+      "license": "Public domain in Iran"
+    },
+    {
+      "title": "روش شناخت اسلام – قسمت اول",
+      "artist": "علی شریعتی · مالکیت عمومی در ایران طبق صفحهٔ منبع · Wikimedia Commons",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/4/44/1347-08-09_Ravesh-e-Shenakht-e-Eslam_%281%29.ogg",
+      "source": "https://commons.wikimedia.org/wiki/File:1347-08-09_Ravesh-e-Shenakht-e-Eslam_(1).ogg",
+      "license": "Public domain in Iran"
+    }
+  ]
 }
