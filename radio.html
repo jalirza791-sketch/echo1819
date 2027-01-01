@@ -4,70 +4,187 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b14">
-<title>رادیو جاویدنامان | ECHO1819</title>
+<meta name="description" content="رادیو ECHO1819؛ برنامه‌های شنیداری، آرشیو موسیقی و روایت‌های یادمان.">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>رادیو ECHO1819 | صداها می‌مانند</title>
 <style>
-:root{color-scheme:dark;--gold:#dfc18a;--muted:#aab3c5;--line:#34415b}
+:root{color-scheme:dark;--gold:#dfc18a;--paper:#f4f1e9;--muted:#aab3c5;--line:#34415b;--panel:#111a2b;--bg:#070a13}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#39476a 0,transparent 45%),linear-gradient(160deg,#070a13,#10182a 55%,#070912);color:#f4f1e9;font-family:Tahoma,Arial,sans-serif}
-main{width:min(760px,100%);margin:auto;padding:clamp(16px,4vw,32px);padding-top:max(22px,env(safe-area-inset-top))}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -12%,#3b496d 0,transparent 43%),radial-gradient(ellipse at 5% 60%,#43305a55,transparent 34%),linear-gradient(160deg,#060811,#10182a 55%,#070912);color:var(--paper);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
 a{color:var(--gold);text-decoration:none}
-.back{border:1px solid var(--line);border-radius:30px;padding:8px 14px;font-size:13px}
-.kicker{text-align:center;color:var(--gold);letter-spacing:3px;font-size:11px}
-h1{text-align:center;font-size:clamp(28px,7vw,42px);margin:12px 0 4px;color:#f3dfb9}
-.sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 22px}
-.clock{text-align:center;font-size:clamp(28px,8vw,42px);font-variant-numeric:tabular-nums;letter-spacing:2px;color:#f5e5c6}
-.timezone{text-align:center;color:var(--muted);font-size:11px;margin:0 0 24px}
-.now{border:1px solid #776548;border-radius:20px;padding:20px;background:linear-gradient(120deg,#202b40,#111827);box-shadow:0 18px 45px #0005}
-.now small{color:var(--gold)}
-.now h2{font-size:18px;margin:8px 0 4px}
-.now p{color:var(--muted);font-size:12px;margin:0}
-.notice{margin:12px 0 22px;color:#b7c0d1;font-size:11px;line-height:2;text-align:center}
-.section-title{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 10px}
-.section-title h3{margin:0;font-size:15px;color:#efdfbf}
-.section-title span{font-size:11px;color:var(--muted)}
-.queue{display:grid;gap:9px}
-.track{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:14px;background:#0d1423}
-.track time{color:var(--gold);font-size:13px;font-variant-numeric:tabular-nums}
-.track b{display:block;font-size:13px;line-height:1.8}
-.track small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
-.queue-label{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:7px 10px;white-space:nowrap}
-.footer{text-align:center;color:#818da4;font-size:10px;line-height:2;margin:25px 0}
-@media(max-width:420px){.track{grid-template-columns:48px 1fr}.queue-label{grid-column:2;justify-self:start}.track b{font-size:12px}}
+button{font:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.shell{width:min(920px,100%);margin:auto;padding:20px clamp(14px,4vw,32px) 50px;padding-top:max(18px,env(safe-area-inset-top))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:35px}
+.back,.share{border:1px solid var(--line);border-radius:30px;padding:8px 14px;background:#0a1120;color:var(--gold);font-size:12px;cursor:pointer}
+.brand{font-size:11px;letter-spacing:3px;color:var(--gold)}
+.hero{text-align:center;padding:12px 0 25px}
+.kicker{font-size:10px;letter-spacing:4px;color:var(--gold)}
+h1{font-size:clamp(34px,8vw,58px);line-height:1.35;color:#f3dfb9;margin:12px 0 4px;text-shadow:0 0 35px #d8b87955}
+.subtitle{color:var(--muted);font-size:13px;margin:0}
+.clock-card{margin:24px auto 18px;width:min(100%,560px);padding:20px;border:1px solid #665b48;border-radius:22px;background:linear-gradient(120deg,#202b40dd,#111827ee);box-shadow:0 20px 60px #0005}
+.clock{font-size:clamp(32px,9vw,48px);letter-spacing:2px;color:#f5e5c6;font-variant-numeric:tabular-nums;line-height:1.4}
+.date{font-size:11px;color:var(--muted)}
+.station-status{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:5px 11px;border:1px solid #65583e;border-radius:30px;color:#e8d5b1;font-size:11px}
+.dot{width:7px;height:7px;border-radius:50%;background:#d8bd8b;box-shadow:0 0 12px #d8bd8b}
+.panel{margin:18px 0;padding:clamp(17px,4vw,25px);border:1px solid #394762;border-radius:19px;background:linear-gradient(145deg,#172238ed,#090f1df2);box-shadow:0 16px 48px #0003}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.panel-head h2{font-size:17px;color:#f0dfc0;margin:0}
+.panel-head small{font-size:10px;color:var(--muted)}
+.now-grid{display:grid;grid-template-columns:76px 1fr;gap:15px;align-items:center}
+.disc{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#d8bd8b 0 5%,#292b3c 7% 22%,#0b1020 24% 58%,#b28e55 60% 62%,#111827 64%);box-shadow:0 0 25px #d8bd8b22}
+.disc span{font-size:22px;color:#f4dfb6}
+.now h3{margin:0;color:#f2dfbd;font-size:16px}
+.now p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.player-wrap{margin-top:17px;padding:14px;border:1px solid #46516b;border-radius:14px;background:#080e1b}
+audio{width:100%;display:block;min-height:42px}
+.empty{padding:12px 14px;border:1px dashed #59627a;border-radius:12px;color:var(--muted);font-size:11px;line-height:2}
+.empty strong{color:#ead6ae}
+.categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.category{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:105px;padding:13px;border:1px solid #39445d;border-radius:14px;background:#0a1120;color:var(--paper);text-align:right}
+.category .ico{font-size:22px;color:var(--gold)}
+.category b{font-size:12px}
+.category small{font-size:10px;color:var(--muted)}
+.schedule{display:grid;gap:9px}
+.slot{display:grid;grid-template-columns:75px 1fr auto;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#0d1423}
+.slot time{color:var(--gold);font-size:12px;font-variant-numeric:tabular-nums}
+.slot b{display:block;font-size:12px}
+.slot small{display:block;color:var(--muted);font-size:10px}
+.slot .label{font-size:10px;color:#c9b58f;border:1px solid #5b503d;border-radius:20px;padding:4px 9px;white-space:nowrap}
+.slot.current{border-color:#b69a67;background:linear-gradient(100deg,#292637,#111827)}
+.share-row{display:flex;flex-wrap:wrap;gap:10px}
+.share-row button,.share-row a{border:1px solid #8e7548;border-radius:25px;padding:9px 15px;background:#ffffff08;color:#f0d9ad;font-size:12px;cursor:pointer}
+.foot{text-align:center;color:#818da4;font-size:10px;line-height:2;margin:30px 0 5px}
+@media(max-width:620px){.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.slot{grid-template-columns:55px 1fr}.slot .label{grid-column:2;justify-self:start}.top{margin-bottom:23px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main>
- <div class="top"><a class="back" href="./index.html">← بازگشت به ECHO1819</a><span class="kicker">ECHO1819 · RADIO</span></div>
- <div class="kicker">صداها می‌مانند</div>
- <h1>رادیو جاویدنامان</h1>
- <p class="sub">موج یادمان · برنامهٔ پخش و آرشیو شنیداری</p>
- <div class="clock" id="clock">--:--:--</div>
- <p class="timezone">به وقت تهران</p>
- <section class="now" aria-live="polite">
-  <small>♫ برنامهٔ رادیو</small>
-  <h2>رادیوی ECHO1819</h2>
-  <p>این نسخه، صفحهٔ زمان‌بندی و فهرست پخش است. پخش خودکار از این صفحه فعال نیست.</p>
+<main class="shell">
+ <nav class="top" aria-label="ناوبری">
+  <a class="back" href="./index.html">← بازگشت به یادمان</a>
+  <span class="brand">ECHO1819 · RADIO</span>
+  <button class="share" id="shareTop" type="button">↗ اشتراک‌گذاری</button>
+ </nav>
+ <header class="hero">
+  <div class="kicker">SOUND · MEMORY · ARCHIVE</div>
+  <h1>رادیوی یادمان</h1>
+  <p class="subtitle">صداها می‌مانند؛ روایت‌هایی برای شنیدن و به یاد سپردن.</p>
+  <div class="clock-card">
+   <div class="clock" id="clock" aria-live="off">--:--:--</div>
+   <div class="date" id="date">به وقت تهران</div>
+   <span class="station-status"><i class="dot"></i><span>سامانهٔ رادیو آماده است</span></span>
+  </div>
+ </header>
+
+ <section class="panel" aria-labelledby="nowTitle">
+  <div class="panel-head"><h2 id="nowTitle">روی موج یادمان</h2><small>پخش‌کنندهٔ ECHO1819</small></div>
+  <div class="now-grid">
+   <div class="disc" aria-hidden="true"><span>♫</span></div>
+   <div><h3 id="trackTitle">آرشیو شنیداری ECHO1819</h3><p id="trackArtist">برای شنیدن، یک فایل صوتی مجاز از فهرست انتخاب کنید.</p></div>
+  </div>
+  <div class="player-wrap" id="playerWrap">
+   <div class="empty" id="playerEmpty"><strong>آرشیو آمادهٔ پخش است.</strong><br>هنوز فایل صوتیِ دارای مجوز به فهرست سایت اضافه نشده؛ به همین دلیل پخش زنده یا آهنگ ساختگی نمایش داده نمی‌شود.</div>
+   <audio id="audio" controls preload="none" hidden></audio>
+  </div>
  </section>
- <p class="notice">برای احترام به حقوق پدیدآورندگان، فایل‌های صوتی سایت‌های دیگر کپی یا میزبانی نشده‌اند. این صفحه داخل خود سایت ECHO1819 می‌ماند؛ پخش مستقیم بعد از افزودن فایل‌های صوتی مجاز فعال می‌شود.</p>
- <div class="section-title"><h3>فهرست برنامه‌ها</h3><span>زمان‌بندی نمونه</span></div>
- <section class="queue" aria-label="فهرست برنامه‌های رادیو">
-  <article class="track"><time>۱۶:۲۹</time><div><b>سخنرانی در برلین</b><small>شاهزاده رضا پهلوی</small></div><span class="queue-label">در فهرست برنامه</span></article>
-  <article class="track"><time>۱۶:۳۳</time><div><b>آزادی ایران</b><small>امیریوسف فیروزی</small></div><span class="queue-label">در فهرست برنامه</span></article>
-  <article class="track"><time>۱۶:۳۴</time><div><b>نه می‌بخشیم، نه فراموش می‌کنیم</b><small>آن شب</small></div><span class="queue-label">در فهرست برنامه</span></article>
-  <article class="track"><time>۱۶:۳۹</time><div><b>صبر ایوب</b><small>جواد یساری</small></div><span class="queue-label">در فهرست برنامه</span></article>
-  <article class="track"><time>۱۶:۴۴</time><div><b>بپاخیزید (دی ۱۴۰۴)</b><small>مصطفی کنعانیان</small></div><span class="queue-label">در فهرست برنامه</span></article>
+
+ <section class="panel" aria-labelledby="archiveTitle">
+  <div class="panel-head"><h2 id="archiveTitle">قفسه‌های شنیداری</h2><small>دسته‌بندی آرشیو</small></div>
+  <div class="categories">
+   <div class="category"><span class="ico">♫</span><b>موسیقی ایرانی</b><small>آثار دارای مجوز</small></div>
+   <div class="category"><span class="ico">◉</span><b>صدای روایت‌ها</b><small>با رضایت صاحبان صدا</small></div>
+   <div class="category"><span class="ico">⌁</span><b>گفتار و تاریخ</b><small>اسناد شنیداری</small></div>
+   <div class="category"><span class="ico">✧</span><b>یادمان خانواده‌ها</b><small>روایت‌های ثبت‌شده</small></div>
+  </div>
+  <div class="schedule" id="trackList" style="margin-top:14px">
+   <div class="empty">فهرست فایل‌ها هنوز خالی است. پس از افزودن فایل‌های مجاز به <strong>playlist.json</strong>، آثار اینجا نمایش داده می‌شوند.</div>
+  </div>
  </section>
- <p class="footer">ECHO1819 · صفحهٔ رادیو مستقل<br>زمان ساعت از تنظیمات دستگاه و منطقهٔ زمانی تهران نمایش داده می‌شود.</p>
+
+ <section class="panel" aria-labelledby="scheduleTitle">
+  <div class="panel-head"><h2 id="scheduleTitle">جدول برنامهٔ روزانه</h2><small>زمان تهران · قابل تنظیم</small></div>
+  <div class="schedule" id="schedule">
+   <article class="slot" data-hour="8"><time>۰۸:۰۰</time><div><b>آغاز روز</b><small>موسیقی و پیام‌های آرشیوی</small></div><span class="label">برنامهٔ پیشنهادی</span></article>
+   <article class="slot" data-hour="12"><time>۱۲:۰۰</time><div><b>روایت و تاریخ</b><small>گفتارها و اسناد شنیداری</small></div><span class="label">برنامهٔ پیشنهادی</span></article>
+   <article class="slot" data-hour="16"><time>۱۶:۰۰</time><div><b>موسیقی خاطره‌ها</b><small>آثار ایرانیِ دارای مجوز</small></div><span class="label">برنامهٔ پیشنهادی</span></article>
+   <article class="slot" data-hour="20"><time>۲۰:۰۰</time><div><b>چراغ یادمان</b><small>روایت‌های ثبت‌شده با رضایت خانواده‌ها</small></div><span class="label">برنامهٔ پیشنهادی</span></article>
+   <article class="slot" data-hour="23"><time>۲۳:۰۰</time><div><b>آوای شب</b><small>آرشیو آرام شبانه</small></div><span class="label">برنامهٔ پیشنهادی</span></article>
+  </div>
+  <p class="subtitle" style="margin:14px 0 0;font-size:11px">این جدول فعلاً راهنمای برنامه‌ریزی است و پخش خودکار زمان‌بندی‌شده را ادعا نمی‌کند.</p>
+ </section>
+
+ <section class="panel" aria-labelledby="shareTitle">
+  <div class="panel-head"><h2 id="shareTitle">این صدا را به دیگران برسان</h2><small>اشتراک‌گذاری رسمی سایت</small></div>
+  <p class="subtitle" style="margin:0 0 14px">پیوند رادیوی یادمان را برای دوستانت بفرست تا آرشیو ECHO1819 را ببینند.</p>
+  <div class="share-row">
+   <button id="shareMain" type="button">↗ ارسال پیوند</button>
+   <button id="copyLink" type="button">⧉ کپی نشانی</button>
+   <a href="./index.html">رفتن به صفحهٔ اصلی</a>
+  </div>
+  <p id="shareStatus" class="subtitle" role="status" style="margin:12px 0 0;font-size:11px"></p>
+ </section>
+ <footer class="foot">ECHO1819 · صداها می‌مانند<br>این صفحه برای حفظ و معرفی آرشیو طراحی شده است. فایل‌ها باید با اجازهٔ صاحبان اثر منتشر شوند.</footer>
 </main>
 <script>
-(function(){
- const clock=document.getElementById("clock");
- function update(){
-  try{clock.textContent=new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date());}
-  catch(e){clock.textContent=new Date().toLocaleTimeString("fa-IR");}
+(()=>{
+ const $=id=>document.getElementById(id);
+ const fmt=new Intl.DateTimeFormat('fa-IR',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+ const dateFmt=new Intl.DateTimeFormat('fa-IR',{timeZone:'Asia/Tehran',weekday:'long',year:'numeric',month:'long',day:'numeric'});
+ function tick(){
+  const now=new Date();
+  $('clock').textContent=fmt.format(now);
+  $('date').textContent=dateFmt.format(now)+' · به وقت تهران';
+  let hour=Number(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tehran',hour:'2-digit',hourCycle:'h23'}).format(now));
+  const slots=[...document.querySelectorAll('.slot')];
+  let current=-1;
+  slots.forEach((slot,i)=>{slot.classList.remove('current');if(Number(slot.dataset.hour)<=hour)current=i;});
+  if(current<0)current=slots.length-1;
+  if(slots[current])slots[current].classList.add('current');
  }
- update();setInterval(update,1000);
+ tick();setInterval(tick,1000);
+
+ async function share(){
+  const data={title:'رادیوی یادمان | ECHO1819',text:'صداها می‌مانند؛ رادیو و آرشیو شنیداری ECHO1819',url:location.href};
+  try{
+   if(navigator.share){await navigator.share(data);$('shareStatus').textContent='پنجرهٔ اشتراک‌گذاری باز شد.';}
+   else{await copy();$('shareStatus').textContent='نشانی رادیو کپی شد؛ می‌توانی آن را ارسال کنی.';}
+  }catch(err){if(err&&err.name!=='AbortError')$('shareStatus').textContent='اشتراک‌گذاری در این مرورگر در دسترس نیست.';}
+ }
+ async function copy(){
+  const url=location.href;
+  try{await navigator.clipboard.writeText(url);}
+  catch(e){
+   const field=document.createElement('textarea');field.value=url;field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();
+   const ok=document.execCommand('copy');field.remove();if(!ok)throw new Error('copy failed');
+  }
+ }
+ $('shareTop').addEventListener('click',share);
+ $('shareMain').addEventListener('click',share);
+ $('copyLink').addEventListener('click',async()=>{try{await copy();$('shareStatus').textContent='پیوند رادیو کپی شد.';}catch(e){$('shareStatus').textContent='کپی خودکار ممکن نشد؛ نشانی صفحه را از نوار مرورگر کپی کن.';}});
+ 
+ // Only play audio entries explicitly added to playlist.json.
+ fetch('./playlist.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('playlist unavailable');return r.json();}).then(data=>{
+  const tracks=Array.isArray(data.tracks)?data.tracks:[];
+  if(!tracks.length)return;
+  $('trackList').replaceChildren();
+  tracks.forEach(track=>{
+   if(!track||typeof track.title!=='string'||typeof track.src!=='string'||!/^\.\//.test(track.src))return;
+   const row=document.createElement('article');row.className='slot';
+   const time=document.createElement('time');time.textContent='♫';
+   const copy=document.createElement('div');const title=document.createElement('b');title.textContent=track.title;
+   const artist=document.createElement('small');artist.textContent=typeof track.artist==='string'?track.artist:'آرشیو ECHO1819';
+   copy.append(title,artist);
+   const play=document.createElement('button');play.type='button';play.className='share';play.textContent='پخش';
+   play.addEventListener('click',()=>{
+    $('audio').src=track.src;$('audio').hidden=false;$('playerEmpty').hidden=true;
+    $('trackTitle').textContent=track.title;$('trackArtist').textContent=artist.textContent;
+    $('audio').play().catch(()=>{$('shareStatus').textContent='برای شروع پخش، دکمهٔ پخش‌کننده را لمس کن.';});
+   });
+   row.append(time,copy,play);$('trackList').append(row);
+  });
+ }).catch(()=>{});
 })();
 </script>
 </body>
