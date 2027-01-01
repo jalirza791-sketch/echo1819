@@ -764,11 +764,31 @@ body:after{background:linear-gradient(90deg,rgba(3,5,12,.48),rgba(3,5,12,.56)),r
  <p class="note">برای حفظ حریم خصوصی، صداهای حساب‌های شخصی یا پیام‌های خصوصی بدون رضایت روشن صاحبان آن‌ها بازنشر نمی‌شوند. پخش‌کنندهٔ واقعی پس از ثبت منبع عمومی و مجاز هر فایل در این آرشیو قرار می‌گیرد.</p>
 </section>
 
+<section class="section" id="minute-of-silence">
+ <div class="radio-heading">
+  <span class="radio-kicker">ECHO1819 · REMEMBRANCE</span>
+  <h2>یک دقیقه سکوت</h2>
+  <p>لحظه‌ای برای مکث، یادآوری و احترام.</p>
+ </div>
+ <div style="text-align:center;padding:20px;border:1px solid #665b48;border-radius:16px;background:linear-gradient(145deg,#182238,#090f1c)">
+  <div id="silenceClock" aria-live="polite" style="font-size:clamp(42px,12vw,64px);font-variant-numeric:tabular-nums;color:#f2dfbd;line-height:1.4">۰۱:۰۰</div>
+  <p id="silenceStatus" style="margin:4px 0 14px">هر زمان آماده بودی، یک دقیقه سکوت را آغاز کن.</p>
+  <button class="btn" id="silenceStart" type="button">آغاز یک دقیقه سکوت</button>
+  <button class="btn" id="silenceReset" type="button">شروع دوباره</button>
+ </div>
+</section>
+
 <section class="section" id="archive">
  <h2>دیوار یادمان</h2>
- <p>جست‌وجو در پرونده‌های منتشرشده:</p>
+ <p>جست‌وجو و پالایش پرونده‌های منتشرشده بر اساس نام یا دوره:</p>
  <div class="controls">
   <input id="q" type="search" placeholder="نام یا اطلاعات را جست‌وجو کن..." aria-label="جست‌وجو">
+  <select id="eventFilter" aria-label="فیلتر دوره" style="flex:1;min-width:160px;background:#090f1a;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;font:inherit">
+   <option value="">همهٔ دوره‌ها</option>
+   <option value="۱۴۰۴">دی ۱۴۰۴</option>
+   <option value="۱۴۰۱">۱۴۰۱</option>
+   <option value="۱۳۹۸">۱۳۹۸</option>
+  </select>
  </div>
  <div id="records" class="records" aria-live="polite">
   <div class="message">در حال دریافت آرشیو...</div>
@@ -952,6 +972,40 @@ radioCategoryButtons.forEach(button=>{
 });
 radioCategoryButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.classList.contains("active"))));
 renderRadio("all");
+
+
+// شمارش‌گر یک دقیقه سکوت؛ بدون پخش صدا یا ذخیره‌سازی اطلاعات
+const silenceClock=document.getElementById("silenceClock");
+const silenceStatus=document.getElementById("silenceStatus");
+const silenceStart=document.getElementById("silenceStart");
+const silenceReset=document.getElementById("silenceReset");
+let silenceRemaining=60,silenceInterval=null;
+const persianDigits=value=>String(value).replace(/\\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
+function paintSilence(){
+ const m=Math.floor(silenceRemaining/60),s=silenceRemaining%60;
+ silenceClock.textContent=persianDigits(String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"));
+}
+function stopSilence(){
+ if(silenceInterval){clearInterval(silenceInterval);silenceInterval=null;}
+}
+silenceStart.addEventListener("click",()=>{
+ if(silenceInterval)return;
+ if(silenceRemaining<=0){silenceRemaining=60;paintSilence();}
+ silenceStatus.textContent="یک دقیقه برای یادآوری و احترام؛ سکوت ادامه دارد.";
+ silenceStart.disabled=true;
+ silenceInterval=setInterval(()=>{
+  silenceRemaining=Math.max(0,silenceRemaining-1);paintSilence();
+  if(silenceRemaining===0){
+   stopSilence();silenceStart.disabled=false;
+   silenceStatus.textContent="یک دقیقه سکوت به پایان رسید. یادشان گرامی.";
+  }
+ },1000);
+});
+silenceReset.addEventListener("click",()=>{
+ stopSilence();silenceRemaining=60;paintSilence();silenceStart.disabled=false;
+ silenceStatus.textContent="شمارش‌گر آماده است؛ هر زمان خواستی آغاز کن.";
+});
+paintSilence();
 
 const canvas=document.getElementById("space");
 const ctx=canvas.getContext("2d");
@@ -1312,9 +1366,14 @@ function finishGalaxyPointer(e){
 }
 canvas.addEventListener("pointerup",finishGalaxyPointer);
 canvas.addEventListener("pointercancel",e=>{pointers.delete(e.pointerId);if(pointers.size===0){startPoint=null;lastPinch=0;}});
+const eventFilter=document.getElementById("eventFilter");
 function renderRecords(){
  const term=query.value.trim().toLocaleLowerCase("fa");
- const filtered=memorials.filter(item=>[item.name,item.description,item.event_date,item.source].filter(Boolean).join(" ").toLocaleLowerCase("fa").includes(term));
+ const period=eventFilter?eventFilter.value:"";
+ const filtered=memorials.filter(item=>{
+  const searchable=[item.name,item.description,item.event_date,item.source].filter(Boolean).join(" ").toLocaleLowerCase("fa");
+  return searchable.includes(term)&&(!period||String(item.event_date||"").includes(period));
+ });
  records.replaceChildren();
  if(!filtered.length){
   const msg=document.createElement("div");msg.className="message";
@@ -1351,6 +1410,7 @@ function renderRecords(){
 }
 
 query.addEventListener("input",renderRecords);
+if(eventFilter)eventFilter.addEventListener("change",renderRecords);
 
 async function loadMemorials(){
  try{
