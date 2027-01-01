@@ -44,6 +44,8 @@ a{color:#d7bd80;overflow-wrap:anywhere}
 <p>مرکز مدیریت یادبودها</p>
 </header>
 <main>
+<section class="card hidden" id="staticNotice"><h2>پنل مدیریت در این میزبانی فعال نیست</h2><p class="note">نسخهٔ عمومی ECHO1819 روی GitHub Pages میزبانی می‌شود و اجرای API، پایگاه داده و ورود مدیر را پشتیبانی نمی‌کند. برای جلوگیری از ارسال اطلاعاتی که ثبت نمی‌شوند، پنل مدیریت در این نسخه غیرفعال است.</p><a href="../">بازگشت به سایت</a></section>
+
 <section class="card" id="login">
 <h2>ورود مدیر</h2>
 <form id="loginForm">
@@ -98,6 +100,11 @@ a{color:#d7bd80;overflow-wrap:anywhere}
 <script>
 const login=document.getElementById("login");
 const panel=document.getElementById("panel");
+const staticNotice=document.getElementById("staticNotice");
+if(location.hostname.endsWith("github.io")){
+  login.classList.add("hidden");
+  staticNotice.classList.remove("hidden");
+}
 const records=document.getElementById("records");
 let editingId=null;
 let allRecords=[];
