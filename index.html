@@ -535,7 +535,39 @@ header{
 footer{background:linear-gradient(180deg,transparent,#080c17aa);letter-spacing:.3px}
 @keyframes brand-orbit{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.brand-mark svg{animation:none}}
-\n</style>
+\n
+/* بهینه‌سازی تکمیلی نمایشگرهای لمسی و موبایل */
+@media (max-width: 600px) {
+  header {
+    padding-top: max(34px, env(safe-area-inset-top));
+    padding-bottom: max(38px, env(safe-area-inset-bottom));
+  }
+  .hero { width: 100%; }
+  .brand-mark { margin-bottom: 16px; }
+  .brand-mark svg { width: 76px; height: 76px; }
+  .hero .btn { min-height: 44px; margin: 9px 3px 0; padding: 9px 16px; }
+  .wrap { width: 100%; padding-inline: 12px; }
+  .section { border-radius: 15px; }
+  .controls { display: grid; grid-template-columns: 1fr; }
+  .controls input { width: 100%; min-width: 0; min-height: 46px; }
+  .zoom-controls button { min-width: 44px; min-height: 44px; }
+  .galaxy-count { max-width: calc(100% - 120px); }
+  .record { min-width: 0; }
+  .record-cta { min-height: 42px; }
+  .radio-source-player iframe { height: min(68svh, 560px); }
+  .music-toggle { max-width: calc(100vw - 20px); }
+}
+@media (max-width: 380px) {
+  .hero h1 { font-size: clamp(34px, 11vw, 44px); letter-spacing: 1px; }
+  .hero .btn { min-width: 0; }
+  .section { padding: 14px; }
+  .radio-category { padding: 11px 9px; }
+  .record-image, .record-image-placeholder { height: 165px; }
+}
+@media (hover: none) {
+  .record:hover { transform: none; }
+}
+</style>
 </head>
 
 <body>
