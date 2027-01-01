@@ -189,119 +189,56 @@ ECHO1819 · یادآوری با احترام، ثبت با مسئولیت
 
 <script>
 const content=document.getElementById("content");
-
 function addText(parent,tag,className,value){
- const el=document.createElement(tag);
- if(className)el.className=className;
- el.textContent=value;
- parent.appendChild(el);
- return el;
+ const el=document.createElement(tag);if(className)el.className=className;
+ el.textContent=value;parent.appendChild(el);return el;
 }
-
+function safeHttps(value){
+ if(typeof value!=="string"||!value.trim())return "";
+ try{const url=new URL(value);return url.protocol==="https:"?url.href:"";}catch{return "";}
+}
+function renderRecord(record){
+ content.replaceChildren();
+ const top=document.createElement("div");top.className="record-top";
+ addText(top,"div","eyebrow","✦ ECHO1819 · ARCHIVE ✦");
+ addText(top,"div","record-mark","یادمان با احترام");content.appendChild(top);
+ const imageURL=safeHttps(record.image_url);
+ if(imageURL){
+  const wrap=document.createElement("div");wrap.className="record-image-wrap";
+  const img=document.createElement("img");img.className="record-image";img.src=imageURL;
+  img.alt="تصویر مربوط به پرونده "+(record.name||"یادمان");img.referrerPolicy="no-referrer";img.loading="eager";
+  img.addEventListener("error",()=>wrap.remove(),{once:true});wrap.appendChild(img);
+  addText(wrap,"p","record-image-caption","تصویر ثبت‌شده برای این پرونده");content.appendChild(wrap);
+ }
+ addText(content,"h1","",record.name||"بدون نام");
+ if(record.description)addText(content,"p","record-intro",record.description);
+ const details=document.createElement("div");details.className="record-details";
+ if(record.event_date){const info=document.createElement("section");info.className="info";addText(info,"div","label","تاریخ ثبت‌شده");addText(info,"p","",record.event_date);details.appendChild(info);}
+ if(record.source||record.source_url){
+  const info=document.createElement("section");info.className="info wide";addText(info,"div","label","منبع و ارجاع");
+  if(record.source)addText(info,"p","",record.source);
+  let url=safeHttps(record.source_url);
+  if(!url&&typeof record.source==="string"){const match=record.source.match(/https:\/\/[^\s]+/);if(match)url=safeHttps(match[0].replace(/[),.]+$/,""));}
+  if(url){const link=document.createElement("a");link.className="source-link";link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="مشاهده منبع اصلی ↗";info.appendChild(link);}
+  details.appendChild(info);
+ }
+ if(details.childElementCount)content.appendChild(details);
+ const seal=document.createElement("div");seal.className="record-seal";
+ addText(seal,"span","","✦");addText(seal,"div","","این پرونده از میان موارد ثبت‌شده در آرشیو یادمان نمایش داده می‌شود.");content.appendChild(seal);
+ document.title=(record.name||"پرونده یادمان")+" | ECHO1819";
+}
 async function loadRecord(){
  const id=new URLSearchParams(location.search).get("id");
-
- if(!id||!/^\d+$/.test(id)){
-  content.replaceChildren();
-  addText(content,"div","message","شناسه پرونده معتبر نیست.");
-  return;
- }
-
+ if(!id){content.replaceChildren();addText(content,"div","message","شناسهٔ پرونده معتبر نیست.");return;}
  try{
-  const response=await fetch("/api/memorials",{cache:"no-store"});
-  if(!response.ok)throw new Error();
-
+  const response=await fetch("./memorials.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("Static archive unavailable");
   const data=await response.json();
-  if(!data.success||!Array.isArray(data.memorials))throw new Error();
-
-  const record=data.memorials.find(item=>
-   String(item.id)===id&&Number(item.approved)===1
-  );
-
-  content.replaceChildren();
-
-  if(!record){
-   addText(content,"div","message","این پرونده پیدا نشد یا منتشر نشده است.");
-   return;
-  }
-
-  const top=document.createElement("div");
-  top.className="record-top";
-  addText(top,"div","eyebrow","✦ ECHO1819 · ARCHIVE ✦");
-  addText(top,"div","record-mark","یادمان با احترام");
-  content.appendChild(top);
-
-  const imageURL=typeof record.image_url==="string"?record.image_url.trim():"";
-  if(imageURL){
-   try{
-    const url=new URL(imageURL);
-    if(url.protocol==="https:"){
-     const wrap=document.createElement("div");
-     wrap.className="record-image-wrap";
-     const img=document.createElement("img");
-     img.className="record-image";
-     img.src=url.href;
-     img.alt="تصویر مربوط به پرونده "+(record.name||"یادمان");
-     img.referrerPolicy="no-referrer";
-     img.loading="eager";
-     wrap.appendChild(img);
-     addText(wrap,"p","record-image-caption","تصویر ثبت‌شده برای این پرونده");
-     content.appendChild(wrap);
-    }
-   }catch{}
-  }
-
-  addText(content,"h1","",record.name||"بدون نام");
-  if(record.description)addText(content,"p","record-intro",record.description);
-
-  const details=document.createElement("div");
-  details.className="record-details";
-
-  if(record.event_date){
-   const info=document.createElement("section");
-   info.className="info";
-   addText(info,"div","label","تاریخ ثبت‌شده");
-   addText(info,"p","",record.event_date);
-   details.appendChild(info);
-  }
-
-  if(record.source||record.source_url){
-   const info=document.createElement("section");
-   info.className="info";
-   info.classList.add("wide");
-   addText(info,"div","label","منبع و ارجاع");
-   if(record.source)addText(info,"p","",record.source);
-   if(record.source_url){
-    try{
-     const url=new URL(record.source_url);
-     if(url.protocol==="https:"){
-      const link=document.createElement("a");
-      link.className="source-link";
-      link.href=url.href;
-      link.target="_blank";
-      link.rel="noopener noreferrer";
-      link.textContent="مشاهده منبع اصلی ↗";
-      info.appendChild(link);
-     }
-    }catch{}
-   }
-   details.appendChild(info);
-  }
-
-  if(details.childElementCount)content.appendChild(details);
-  const seal=document.createElement("div");
-  seal.className="record-seal";
-  addText(seal,"span","","✦");
-  addText(seal,"div","","این پرونده از میان موارد تأییدشده برای انتشار در آرشیو نمایش داده می‌شود.");
-  content.appendChild(seal);
-  document.title=(record.name||"پرونده یادمان")+" | ECHO1819";
-
- }catch(error){
-  content.replaceChildren();
-  addText(content,"div","message","دریافت پرونده ناموفق بود. دوباره تلاش کنید.");
- }
+  const record=Array.isArray(data.records)?data.records.find(item=>String(item.id)===id):null;
+  if(!record){content.replaceChildren();addText(content,"div","message","این پرونده در آرشیو ثابت پیدا نشد.");return;}
+  renderRecord(record);
+ }catch(error){content.replaceChildren();addText(content,"div","message","دریافت پرونده ناموفق بود. اتصال اینترنت را بررسی و دوباره تلاش کنید.");}
 }
-
 loadRecord();
 </script>
 
