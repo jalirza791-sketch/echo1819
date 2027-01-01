@@ -33,6 +33,48 @@
       "source": "https://commons.wikimedia.org/wiki/File:In_Memory_of_the_Uprising,_vol_1_-_03_Yad-e-Yaran.ogg",
       "license": "Public domain in Iran",
       "category": "memorial"
+    },
+    {
+      "title": "صداهای ماندگار",
+      "artist": "آرشیو صوتی ECHO1819",
+      "src": "./audio/track-02.mp3",
+      "category": "memorial"
+    },
+    {
+      "title": "صدای آرشیوی ۰۳",
+      "artist": "آرشیو صوتی ECHO1819",
+      "src": "./audio/track-03.mp3",
+      "category": "memorial"
+    },
+    {
+      "title": "صدای آرشیوی ۰۴",
+      "artist": "آرشیو صوتی ECHO1819",
+      "src": "./audio/track-04.mp3",
+      "category": "memorial"
+    },
+    {
+      "title": "Javid Naman (Remix)",
+      "artist": "آرشیو صوتی ECHO1819",
+      "src": "./audio/track-05.mp3",
+      "category": "memorial"
+    },
+    {
+      "title": "به مادرم بگویید دیگر پسر ندارد",
+      "artist": "آرشیو صوتی ECHO1819",
+      "src": "./audio/track-06.mp3",
+      "category": "memorial"
+    },
+    {
+      "title": "بچه‌هایی که بینمون نیستن",
+      "artist": "آرشیو صوتی ECHO1819",
+      "src": "./audio/track-07.mp3",
+      "category": "memorial"
+    },
+    {
+      "title": "جوانان زیبای وطن",
+      "artist": "آرشیو صوتی ECHO1819",
+      "src": "./audio/track-08.mp3",
+      "category": "memorial"
     }
   ]
 }
