@@ -378,6 +378,39 @@ h1{text-shadow:0 0 18px #d8b87966,0 0 65px #7f8fe755}
 .music-note{font-size:17px;line-height:1}
 @media(max-width:600px){header{min-height:56svh}.music-toggle{left:10px;bottom:max(10px,env(safe-area-inset-bottom));padding:9px 12px}}
 
+
+/* رادیوی یادمان */
+.radio-section{position:relative;overflow:hidden;background:radial-gradient(ellipse at 12% 0%,#8d744322,transparent 42%),linear-gradient(145deg,#141b2d,#090e1b 75%)}
+.radio-heading{text-align:center;padding:8px 8px 22px}
+.radio-kicker{font-size:10px;letter-spacing:3px;color:#d9bd89}
+.radio-heading h2{font-size:clamp(28px,6vw,42px);color:#f3dfb9;margin:8px 0}
+.radio-heading p{margin:0}
+.radio-categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 18px}
+.radio-category{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 12px;border:1px solid #39445d;border-radius:13px;background:#0a1120;color:#eae5da;text-align:right;font:inherit;cursor:pointer;transition:.2s}
+.radio-category>span{font-size:21px;color:#d9bd89}
+.radio-category b{font-size:13px}
+.radio-category small{font-size:10px;color:#9da9bd}
+.radio-category.active,.radio-category:hover{border-color:#d9bd89;background:linear-gradient(145deg,#302a2a,#111a2b);box-shadow:0 0 22px #d9bd8918}
+.radio-player{display:flex;align-items:center;gap:16px;padding:18px;border:1px solid #4d4b52;border-radius:16px;background:linear-gradient(110deg,#1d2638,#111522);min-height:130px}
+.radio-disc{width:76px;height:76px;flex:0 0 76px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#d8bd8b 0 5%,#292b3c 7% 22%,#0b1020 24% 58%,#b28e55 60% 62%,#111827 64%);box-shadow:0 0 25px #d8bd8b22}
+.radio-disc span{color:#f4dfb6;font-size:23px}
+.radio-player-copy{min-width:0;flex:1}
+.radio-player-copy h3{margin:6px 0 0;font-size:16px}
+.radio-player-copy p{font-size:12px;margin:4px 0 0}
+.radio-equalizer{height:35px;display:flex;align-items:center;gap:3px;flex:0 0 auto}
+.radio-equalizer i{display:block;width:3px;height:10px;border-radius:4px;background:#d9bd89;opacity:.65}
+.radio-equalizer i:nth-child(2n){height:23px}.radio-equalizer i:nth-child(3n){height:16px}
+.radio-list{margin-top:13px}
+.radio-empty{padding:27px 15px;text-align:center;border:1px dashed #59627a;border-radius:14px;background:#090f1c99}
+.radio-empty>span{font-size:28px;color:#d9bd89}
+.radio-empty b{display:block;color:#e8d5b1;margin:4px 0}
+.radio-empty p{font-size:12px;margin:0}
+.radio-submit{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px 0;padding:16px;border-right:3px solid #d9bd89;background:#ffffff06;border-radius:10px}
+.radio-submit b{color:#f0dfc0}
+.radio-submit p{font-size:12px;margin:3px 0 0}
+.radio-submit .btn{flex:0 0 auto;margin:0}
+@media(max-width:650px){.radio-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.radio-category{min-height:95px}.radio-player{gap:11px;padding:13px}.radio-disc{width:58px;height:58px;flex-basis:58px}.radio-equalizer{display:none}.radio-submit{align-items:flex-start;flex-direction:column}.radio-submit .btn{align-self:flex-start}}
+
 </style>
 </head>
 
@@ -466,10 +499,35 @@ h1{text-shadow:0 0 18px #d8b87966,0 0 65px #7f8fe755}
 </section>
 
 
-<section class="section" id="family-voices">
- <h2>صدای خانواده‌ها · روایت‌های جاویدنامان</h2>
- <p>این بخش برای شنیدن روایت‌های مادران، پدران، خواهران، برادران، دختران و پسران جاویدنامان در نظر گرفته شده است.</p>
- <div class="message">هنوز فایل صوتیِ دارای اجازهٔ انتشار و منبع قابل بررسی در این بخش ثبت نشده است. روایت‌ها فقط با رضایت صاحب صدا و با پیوند به منبع اصلی منتشر می‌شوند؛ هیچ صدایی از حساب‌های شخصی بدون اجازه برداشته یا بازنشر نمی‌شود.</div>
+<section class="section radio-section" id="family-voices">
+ <div class="radio-heading">
+  <span class="radio-kicker">ECHO1819 · ARCHIVE RADIO</span>
+  <h2>رادیو یادمان</h2>
+  <p>صداها می‌مانند؛ روایت‌هایی برای شنیدن، ثبت کردن و به یاد سپردن.</p>
+ </div>
+ <div class="radio-categories" role="group" aria-label="دسته‌بندی صداها">
+  <button class="radio-category active" type="button" data-radio="all"><span>◉</span><b>همه صداها</b><small>آرشیو صوتی</small></button>
+  <button class="radio-category" type="button" data-radio="memorial"><span>✦</span><b>صدای جاویدنام</b><small>نام و یاد</small></button>
+  <button class="radio-category" type="button" data-radio="family"><span>♡</span><b>صدای خانواده</b><small>مادر، پدر، خواهر و برادر</small></button>
+  <button class="radio-category" type="button" data-radio="message"><span>♫</span><b>پیام‌های صوتی</b><small>پیام‌های یادبود</small></button>
+ </div>
+ <div class="radio-player">
+  <div class="radio-disc" aria-hidden="true"><span>♫</span></div>
+  <div class="radio-player-copy">
+   <span class="tag" id="radio-current-tag">آرشیو صوتی</span>
+   <h3 id="radio-current-title">صدایی برای پخش انتخاب نشده</h3>
+   <p id="radio-current-description">با انتخاب دسته‌بندی‌ها، روایت‌های همان بخش نمایش داده می‌شوند.</p>
+  </div>
+  <div class="radio-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ </div>
+ <div class="radio-list" id="radio-list" aria-live="polite">
+  <div class="radio-empty"><span>◌</span><b>آرشیو در انتظار صداست</b><p>هنوز فایل صوتیِ عمومی و دارای اجازهٔ انتشار به این بخش اضافه نشده است.</p></div>
+ </div>
+ <div class="radio-submit">
+  <div><b>می‌خواهید روایتی را به یادمان بسپارید؟</b><p>فقط فایل‌هایی منتشر می‌شوند که صاحب صدا یا خانواده، با انتشار عمومی آن موافقت کرده باشند.</p></div>
+  <a class="btn" href="mailto:echo1819@proton.me?subject=%D8%A7%D8%B1%D8%B3%D8%A7%D9%84%20%D8%B1%D9%88%D8%A7%DB%8C%D8%AA%20%D8%B5%D9%88%D8%AA%DB%8C">اطلاعات ارسال صدا</a>
+ </div>
+ <p class="note">برای حفظ حریم خصوصی، صداهای حساب‌های شخصی یا پیام‌های خصوصی بدون رضایت روشن صاحبان آن‌ها بازنشر نمی‌شوند. پخش‌کنندهٔ واقعی پس از ثبت منبع عمومی و مجاز هر فایل در این آرشیو قرار می‌گیرد.</p>
 </section>
 
 <section class="section" id="archive">
@@ -557,6 +615,36 @@ function stopAmbientMusic(){
  musicPlaying=false;musicToggle.setAttribute("aria-pressed","false");musicLabel.textContent="پخش موسیقی فضایی";
 }
 musicToggle.addEventListener("click",()=>musicPlaying?stopAmbientMusic():startAmbientMusic());
+
+
+const radioCategoryButtons=[...document.querySelectorAll(".radio-category")];
+const radioTitle=document.getElementById("radio-current-title");
+const radioDescription=document.getElementById("radio-current-description");
+const radioTag=document.getElementById("radio-current-tag");
+const radioList=document.getElementById("radio-list");
+const radioViews={
+ all:["آرشیو صوتی","همه روایت‌ها در یک‌جا","فهرست کامل صداهای ثبت‌شده."],
+ memorial:["صدای جاویدنام","نام و یاد","روایت‌ها و صداهای عمومی مرتبط با جاویدنامان."],
+ family:["صدای خانواده","روایت خانواده‌ها","صدای مادران، پدران، خواهران، برادران، دختران و پسران."],
+ message:["پیام‌های صوتی","پیام یادبود","پیام‌های صوتی عمومی و مجاز برای یادمان."]
+};
+radioCategoryButtons.forEach(button=>{
+ button.addEventListener("click",()=>{
+  radioCategoryButtons.forEach(item=>item.classList.toggle("active",item===button));
+  const view=radioViews[button.dataset.radio]||radioViews.all;
+  radioTag.textContent=view[0];
+  radioTitle.textContent=view[1];
+  radioDescription.textContent=view[2];
+  radioList.replaceChildren();
+  const empty=document.createElement("div");
+  empty.className="radio-empty";
+  const symbol=document.createElement("span");symbol.textContent="◌";
+  const heading=document.createElement("b");heading.textContent="هنوز صدایی در این دسته ثبت نشده";
+  const detail=document.createElement("p");detail.textContent="پس از فراهم شدن فایل عمومی و اجازهٔ انتشار، پخش‌کنندهٔ صدا در همین‌جا نمایش داده می‌شود.";
+  empty.append(symbol,heading,detail);
+  radioList.appendChild(empty);
+ });
+});
 
 const canvas=document.getElementById("space");
 const ctx=canvas.getContext("2d");
