@@ -31,9 +31,9 @@ h1{text-align:center;font-size:clamp(28px,7vw,42px);margin:12px 0 4px;color:#f3d
 .track time{color:var(--gold);font-size:13px;font-variant-numeric:tabular-nums}
 .track b{display:block;font-size:13px;line-height:1.8}
 .track small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
-.track a{font-size:11px;border:1px solid #6e6048;border-radius:20px;padding:7px 10px;white-space:nowrap}
+.queue-label{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:7px 10px;white-space:nowrap}
 .footer{text-align:center;color:#818da4;font-size:10px;line-height:2;margin:25px 0}
-@media(max-width:420px){.track{grid-template-columns:48px 1fr}.track a{grid-column:2;justify-self:start}.track b{font-size:12px}}
+@media(max-width:420px){.track{grid-template-columns:48px 1fr}.queue-label{grid-column:2;justify-self:start}.track b{font-size:12px}}
 </style>
 </head>
 <body>
@@ -46,17 +46,17 @@ h1{text-align:center;font-size:clamp(28px,7vw,42px);margin:12px 0 4px;color:#f3d
  <p class="timezone">به وقت تهران</p>
  <section class="now" aria-live="polite">
   <small>♫ برنامهٔ رادیو</small>
-  <h2>برای شنیدن، منبع هر برنامه را باز کنید</h2>
+  <h2>رادیوی ECHO1819</h2>
   <p>این نسخه، صفحهٔ زمان‌بندی و فهرست پخش است. پخش خودکار از این صفحه فعال نیست.</p>
  </section>
- <p class="notice">برای احترام به حقوق پدیدآورندگان، فایل‌های صوتی سایت‌های دیگر کپی یا میزبانی نشده‌اند. با انتخاب «منبع اصلی»، صفحهٔ مرجع باز می‌شود.</p>
+ <p class="notice">برای احترام به حقوق پدیدآورندگان، فایل‌های صوتی سایت‌های دیگر کپی یا میزبانی نشده‌اند. این صفحه داخل خود سایت ECHO1819 می‌ماند؛ پخش مستقیم بعد از افزودن فایل‌های صوتی مجاز فعال می‌شود.</p>
  <div class="section-title"><h3>فهرست برنامه‌ها</h3><span>زمان‌بندی نمونه</span></div>
  <section class="queue" aria-label="فهرست برنامه‌های رادیو">
-  <article class="track"><time>۱۶:۲۹</time><div><b>سخنرانی در برلین</b><small>شاهزاده رضا پهلوی</small></div><a href="https://1819.online/" target="_blank" rel="noopener noreferrer">منبع اصلی ↗</a></article>
-  <article class="track"><time>۱۶:۳۳</time><div><b>آزادی ایران</b><small>امیریوسف فیروزی</small></div><a href="https://1819.online/" target="_blank" rel="noopener noreferrer">منبع اصلی ↗</a></article>
-  <article class="track"><time>۱۶:۳۴</time><div><b>نه می‌بخشیم، نه فراموش می‌کنیم</b><small>آن شب</small></div><a href="https://1819.online/" target="_blank" rel="noopener noreferrer">منبع اصلی ↗</a></article>
-  <article class="track"><time>۱۶:۳۹</time><div><b>صبر ایوب</b><small>جواد یساری</small></div><a href="https://1819.online/" target="_blank" rel="noopener noreferrer">منبع اصلی ↗</a></article>
-  <article class="track"><time>۱۶:۴۴</time><div><b>بپاخیزید (دی ۱۴۰۴)</b><small>مصطفی کنعانیان</small></div><a href="https://1819.online/" target="_blank" rel="noopener noreferrer">منبع اصلی ↗</a></article>
+  <article class="track"><time>۱۶:۲۹</time><div><b>سخنرانی در برلین</b><small>شاهزاده رضا پهلوی</small></div><span class="queue-label">در فهرست برنامه</span></article>
+  <article class="track"><time>۱۶:۳۳</time><div><b>آزادی ایران</b><small>امیریوسف فیروزی</small></div><span class="queue-label">در فهرست برنامه</span></article>
+  <article class="track"><time>۱۶:۳۴</time><div><b>نه می‌بخشیم، نه فراموش می‌کنیم</b><small>آن شب</small></div><span class="queue-label">در فهرست برنامه</span></article>
+  <article class="track"><time>۱۶:۳۹</time><div><b>صبر ایوب</b><small>جواد یساری</small></div><span class="queue-label">در فهرست برنامه</span></article>
+  <article class="track"><time>۱۶:۴۴</time><div><b>بپاخیزید (دی ۱۴۰۴)</b><small>مصطفی کنعانیان</small></div><span class="queue-label">در فهرست برنامه</span></article>
  </section>
  <p class="footer">ECHO1819 · صفحهٔ رادیو مستقل<br>زمان ساعت از تنظیمات دستگاه و منطقهٔ زمانی تهران نمایش داده می‌شود.</p>
 </main>
