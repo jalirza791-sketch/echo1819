@@ -501,6 +501,23 @@ header{
 .support-status p{font-size:12px;margin:5px 0 0}
 @media(max-width:650px){.support-grid{grid-template-columns:1fr}}
 
+
+/* رابط دونیت؛ انتخاب مبلغ نمایشی تا اتصال درگاه مجاز */
+.donate-panel{position:relative;margin:20px auto 0;max-width:680px;padding:20px;border:1px solid #756548;border-radius:16px;background:linear-gradient(145deg,#0b1220,#171b29);text-align:center}
+.donate-panel h3{margin:0;color:#f2dfbb;font-size:19px}
+.donate-panel>p{font-size:12px;margin:5px 0 15px}
+.donate-amounts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.donate-amount,.donate-submit{font:inherit;border-radius:11px;padding:11px 9px}
+.donate-amount{border:1px solid #6b604b;background:#101a2b;color:#f2dfbb;cursor:pointer}
+.donate-amount.selected{background:#3a3040;border-color:#e4c78c;box-shadow:0 0 0 1px #e4c78c55}
+.donate-custom-label{display:block;text-align:right;color:#c9cddd;font-size:12px;margin:15px 0 5px}
+.donate-custom{width:100%;padding:12px;border:1px solid #46516b;border-radius:10px;background:#080e1b;color:#fff;font:inherit}
+.donate-summary{margin:14px 0;color:#c9cddd;font-size:13px}
+.donate-summary strong{color:#f2d9a8}
+.donate-submit{width:100%;border:1px solid #6b604b;background:#303342;color:#c4c6ce;cursor:not-allowed}
+.donate-footnote{font-size:11px!important;line-height:1.8;margin:12px 0 0!important}
+@media(max-width:420px){.donate-panel{padding:14px}.donate-amount{font-size:12px}}
+
 </style>
 </head>
 
@@ -645,25 +662,27 @@ header{
  <div class="support-heading">
   <div class="support-symbol" aria-hidden="true">♡</div>
   <h2>حمایت مالی ECHO1819</h2>
-  <p class="note">حمایت داوطلبانه برای کمک‌رسانی دستی و شفاف به افراد نیازمند</p>
+  <p class="note">مثل دونیت؛ انتخاب مبلغ دلخواه برای حمایت داوطلبانه</p>
  </div>
  <div class="support-grid">
-  <div class="support-point">
-   <b>هدف کمک‌ها</b>
-   <p>بخشی از کمک‌های دریافتی، پس از هماهنگی و بررسی، برای پشتیبانی از افراد نیازمند اختصاص می‌یابد.</p>
-  </div>
-  <div class="support-point">
-   <b>شفافیت مالی</b>
-   <p>مبلغ دریافتی، هزینه‌ها و مبالغ اختصاص‌یافته باید همراه با رسید قابل بررسی گزارش شوند.</p>
-  </div>
-  <div class="support-point">
-   <b>حفظ احترام</b>
-   <p>اطلاعات و تصاویر افراد دریافت‌کننده کمک بدون رضایت و ضرورت منتشر نخواهد شد.</p>
-  </div>
+  <div class="support-point"><b>کمک‌رسانی</b><p>کمک‌ها پس از بررسی و هماهنگی، برای پشتیبانی از افراد نیازمند اختصاص می‌یابند.</p></div>
+  <div class="support-point"><b>گزارش شفاف</b><p>دریافتی‌ها و هزینه‌کردها باید همراه با رسید و گزارش قابل بررسی منتشر شوند.</p></div>
+  <div class="support-point"><b>حفظ حریم خصوصی</b><p>اطلاعات دریافت‌کنندگان کمک بدون رضایت و ضرورت منتشر نخواهد شد.</p></div>
  </div>
- <div class="support-status" role="status">
-  <b>بخش حمایت مالی به‌زودی فعال می‌شود</b>
-  <p>پس از تأیید شرایط دریافت کمک، مسئول بزرگسال و روش امن پرداخت، امکان حمایت مالی فراهم می‌شود. کمک‌ها به‌صورت دستی و با گزارش شفاف هزینه خواهند شد. فعلاً پرداختی انجام ندهید.</p>
+ <div class="donate-panel">
+  <h3>مبلغ حمایتت رو انتخاب کن</h3>
+  <p>مبالغ به تومان هستند. فعلاً این بخش نمایشی است و هیچ پرداختی انجام نمی‌دهد.</p>
+  <div class="donate-amounts" role="group" aria-label="انتخاب مبلغ حمایت">
+   <button type="button" class="donate-amount" data-amount="50000">۵۰ هزار تومان</button>
+   <button type="button" class="donate-amount" data-amount="100000">۱۰۰ هزار تومان</button>
+   <button type="button" class="donate-amount" data-amount="200000">۲۰۰ هزار تومان</button>
+   <button type="button" class="donate-amount" data-amount="500000">۵۰۰ هزار تومان</button>
+  </div>
+  <label class="donate-custom-label" for="donateCustom">یا مبلغ دلخواه (تومان)</label>
+  <input id="donateCustom" class="donate-custom" type="number" inputmode="numeric" min="1000" max="100000000" step="1000" placeholder="مثلاً ۱۵۰۰۰۰">
+  <div class="donate-summary">مبلغ انتخاب‌شده: <strong id="donateSelected">هنوز انتخاب نشده</strong></div>
+  <button type="button" class="donate-submit" disabled aria-disabled="true">درگاه پرداخت هنوز فعال نشده</button>
+  <p class="donate-footnote">برای فعال‌سازی پرداخت واقعی، ابتدا سرویس پرداخت و حساب تسویهٔ مجازِ مسئول بزرگسال باید تأیید شوند. لطفاً فعلاً پولی واریز نکنید.</p>
  </div>
 </section>
 
@@ -737,6 +756,24 @@ function stopAmbientMusic(){
 }
 musicToggle.addEventListener("click",()=>musicPlaying?stopAmbientMusic():startAmbientMusic());
 
+
+
+/* انتخاب مبلغ دونیت نمایشی؛ هیچ تراکنش یا اطلاعات بانکی دریافت نمی‌شود */
+const donateButtons=[...document.querySelectorAll(".donate-amount")];
+const donateCustom=document.getElementById("donateCustom");
+const donateSelected=document.getElementById("donateSelected");
+const donateFormat=value=>Number(value).toLocaleString("fa-IR")+" تومان";
+function setDonateAmount(value,source){
+ donateButtons.forEach(button=>button.classList.toggle("selected",source==="preset"&&Number(button.dataset.amount)===value));
+ if(source==="preset")donateCustom.value="";
+ donateSelected.textContent=value>=1000?donateFormat(value):"مبلغ معتبر وارد کن";
+}
+donateButtons.forEach(button=>button.addEventListener("click",()=>setDonateAmount(Number(button.dataset.amount),"preset")));
+donateCustom.addEventListener("input",()=>{
+ donateButtons.forEach(button=>button.classList.remove("selected"));
+ const value=Number(donateCustom.value);
+ setDonateAmount(value,"custom");
+});
 
 const radioCategoryButtons=[...document.querySelectorAll(".radio-category")];
 const radioTitle=document.getElementById("radio-current-title");
