@@ -162,7 +162,7 @@ audio{width:100%;display:block;min-height:42px}
    <article class="slot" data-start="18" data-end="21" data-category="history"><time>۱۸–۲۱</time><div><b>روایت تاریخ</b><small>گفتارها و پیام‌های تاریخی</small></div><span class="label">تاریخ</span></article>
    <article class="slot" data-start="21" data-end="24" data-category="memorial"><time>۲۱–۲۴</time><div><b>چراغ یادمان</b><small>سرودها و آثار آرشیوی یادبود</small></div><span class="label">یادمان</span></article>
   </div>
-  <p id="scheduleNow" class="subtitle" role="status" style="margin:14px 0 0;font-size:11px">برنامه بر اساس ساعت تهران تنظیم می‌شود.</p>
+  <p id="scheduleNow" class="subtitle" role="status" style="margin:14px 0 0;font-size:11px">برنامه بر اساس ساعت تهران انتخاب می‌شود؛ برای شروع پخش، دکمهٔ زمان‌بندی را لمس کن و صفحهٔ رادیو را باز نگه دار.</p>
  </section>
 
  <section class="panel" aria-labelledby="shareTitle">
@@ -272,6 +272,10 @@ audio{width:100%;display:block;min-height:42px}
    const title=document.createElement('b');title.textContent=track.title;
    const artist=document.createElement('small');artist.textContent=track.artist||'آرشیو ECHO1819';
    details.append(title,artist);
+   if(track.source){
+    const source=document.createElement('a');source.href=track.source;source.target='_blank';source.rel='noopener noreferrer';
+    source.textContent='مشاهدهٔ منبع و مجوز';source.style.display='inline-block';source.style.fontSize='10px';source.style.marginTop='4px';details.append(source);
+   }
    const play=document.createElement('button');play.type='button';play.className='share';play.textContent='پخش';
    play.addEventListener('click',()=>{activeIndex=index;setCurrentTrack(track,true);autoStatus.textContent='در حال پخش: '+track.title;});
    row.append(time,details,play);list.append(row);
