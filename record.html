@@ -153,6 +153,22 @@ footer{
 @media(prefers-reduced-motion:reduce){
  .stars{animation:none}
 }
+
+/* طراحی اختصاصی پرونده یادمان */
+.record-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.record-mark{color:#d8bd8b;font-size:11px;letter-spacing:2px}
+.record-image-wrap{position:relative;margin:8px 0 24px;padding:8px;border:1px solid #6c604b;border-radius:18px;background:linear-gradient(135deg,#d8bd8b20,#10192a)}
+.record-image{display:block;width:100%;max-height:520px;object-fit:contain;border-radius:12px;background:#080d19}
+.record-image-caption{font-size:10px;text-align:center;margin:7px 0 0;color:#9da9bd}
+.record-intro{font-size:14px;color:#d0d5df;line-height:2.2}
+.record-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.record-details .info{margin:0;padding:15px;border:1px solid #303b55;border-radius:13px;background:#0a1120aa}
+.record-details .info p{margin:5px 0 0}
+.record-details .info.wide{grid-column:1/-1}
+.record-seal{display:flex;align-items:center;gap:10px;margin-top:24px;padding:13px 15px;border:1px solid #53617b;border-radius:12px;background:#ffffff05;color:#c5cfdf;font-size:12px}
+.record-seal span{color:#dfc18a;font-size:18px}
+@media(max-width:600px){.record-details{grid-template-columns:1fr}.record-details .info.wide{grid-column:auto}.record-image{max-height:390px}}
+
 </style>
 </head>
 <body>
@@ -209,34 +225,52 @@ async function loadRecord(){
    return;
   }
 
-  addText(content,"div","eyebrow","✦ ECHO1819 · ARCHIVE ✦");
+  const top=document.createElement("div");
+  top.className="record-top";
+  addText(top,"div","eyebrow","✦ ECHO1819 · ARCHIVE ✦");
+  addText(top,"div","record-mark","یادمان با احترام");
+  content.appendChild(top);
+
+  const imageURL=typeof record.image_url==="string"?record.image_url.trim():"";
+  if(imageURL){
+   try{
+    const url=new URL(imageURL);
+    if(url.protocol==="https:"){
+     const wrap=document.createElement("div");
+     wrap.className="record-image-wrap";
+     const img=document.createElement("img");
+     img.className="record-image";
+     img.src=url.href;
+     img.alt="تصویر مربوط به پرونده "+(record.name||"یادمان");
+     img.referrerPolicy="no-referrer";
+     img.loading="eager";
+     wrap.appendChild(img);
+     addText(wrap,"p","record-image-caption","تصویر ثبت‌شده برای این پرونده");
+     content.appendChild(wrap);
+    }
+   }catch{}
+  }
+
   addText(content,"h1","",record.name||"بدون نام");
+  if(record.description)addText(content,"p","record-intro",record.description);
+
+  const details=document.createElement("div");
+  details.className="record-details";
 
   if(record.event_date){
    const info=document.createElement("section");
    info.className="info";
-   addText(info,"div","label","تاریخ");
+   addText(info,"div","label","تاریخ ثبت‌شده");
    addText(info,"p","",record.event_date);
-   content.appendChild(info);
-  }
-
-  if(record.description){
-   const info=document.createElement("section");
-   info.className="info";
-   addText(info,"div","label","روایت و توضیحات");
-   addText(info,"p","",record.description);
-   content.appendChild(info);
+   details.appendChild(info);
   }
 
   if(record.source||record.source_url){
    const info=document.createElement("section");
    info.className="info";
-   addText(info,"div","label","منبع ثبت‌شده");
-
-   if(record.source){
-    addText(info,"p","",record.source);
-   }
-
+   info.classList.add("wide");
+   addText(info,"div","label","منبع و ارجاع");
+   if(record.source)addText(info,"p","",record.source);
    if(record.source_url){
     try{
      const url=new URL(record.source_url);
@@ -251,11 +285,16 @@ async function loadRecord(){
      }
     }catch{}
    }
-
-   content.appendChild(info);
+   details.appendChild(info);
   }
 
-  addText(content,"div","status","● منتشرشده در آرشیو");
+  if(details.childElementCount)content.appendChild(details);
+  const seal=document.createElement("div");
+  seal.className="record-seal";
+  addText(seal,"span","","✦");
+  addText(seal,"div","","این پرونده از میان موارد تأییدشده برای انتشار در آرشیو نمایش داده می‌شود.");
+  content.appendChild(seal);
+  document.title=(record.name||"پرونده یادمان")+" | ECHO1819";
 
  }catch(error){
   content.replaceChildren();
