@@ -980,7 +980,7 @@ const silenceStatus=document.getElementById("silenceStatus");
 const silenceStart=document.getElementById("silenceStart");
 const silenceReset=document.getElementById("silenceReset");
 let silenceRemaining=60,silenceInterval=null;
-const persianDigits=value=>String(value).replace(/\\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
+const persianDigits=value=>String(value).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
 function paintSilence(){
  const m=Math.floor(silenceRemaining/60),s=silenceRemaining%60;
  silenceClock.textContent=persianDigits(String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"));
