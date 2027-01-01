@@ -571,6 +571,12 @@ header{
 .record:focus-visible{outline:2px solid #dfc18a;outline-offset:3px}
 @media(max-width:600px){.records{gap:12px}.record-image,.record-image-placeholder{height:190px}}
 
+
+.donor-details{margin-top:18px;padding:15px;text-align:right;border:1px solid #46516b;border-radius:12px;background:#080e1b}
+.donor-details h4{margin:0;color:#f2dfbb;font-size:15px}
+.donor-details textarea{resize:vertical;min-height:84px}
+.donor-consent{display:flex;align-items:flex-start;gap:9px;margin-top:12px;color:#c9cddd;font-size:12px;line-height:1.9}
+.donor-consent input{margin-top:7px;accent-color:#d8bd8b;flex:0 0 auto}
 </style>
 </head>
 
@@ -733,6 +739,15 @@ header{
   </div>
   <label class="donate-custom-label" for="donateCustom">یا مبلغ دلخواه (تومان)</label>
   <input id="donateCustom" class="donate-custom" type="number" inputmode="numeric" min="1000" max="100000000" step="1000" placeholder="مثلاً ۱۵۰۰۰۰">
+  <div class="donor-details">
+   <h4>پیام همراه دونیت</h4>
+   <label class="donate-custom-label" for="donorName">نام نمایشی (اختیاری)</label>
+   <input id="donorName" class="donate-custom" type="text" maxlength="40" autocomplete="nickname" placeholder="مثلاً یک حامی">
+   <label class="donate-custom-label" for="donorMessage">پیام کوتاه (اختیاری)</label>
+   <textarea id="donorMessage" class="donate-custom" maxlength="180" rows="3" placeholder="پیامت رو بنویس..."></textarea>
+   <label class="donor-consent"><input id="donorConsent" type="checkbox"> اگر پرداخت فعال شد، اجازه می‌دهم نام نمایشی و پیامم پس از بررسی روی دیوار دونیت منتشر شود.</label>
+   <p class="donate-footnote">این اطلاعات فعلاً فقط در همین صفحه وارد می‌شوند و جایی ذخیره یا ارسال نمی‌شوند. بعد از اتصال قانونی درگاه، امکان ثبت پیام و انتخاب رضایت انتشار اضافه خواهد شد.</p>
+  </div>
   <div class="donate-summary">مبلغ انتخاب‌شده: <strong id="donateSelected">هنوز انتخاب نشده</strong></div>
   <button type="button" class="donate-submit" disabled aria-disabled="true">درگاه پرداخت هنوز فعال نشده</button>
   <p class="donate-footnote">برای فعال‌سازی پرداخت واقعی، ابتدا سرویس پرداخت و حساب تسویهٔ مجازِ مسئول بزرگسال باید تأیید شوند. لطفاً فعلاً پولی واریز نکنید.</p>
